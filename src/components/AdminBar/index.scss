@@ -1,7 +1,9 @@
-@import '~@payloadcms/ui/scss';
+/* Remove the import entirely --- scss loader issue */
+/* @import '~@payloadcms/ui/scss'; */
 
 .admin-bar {
-  @include small-break {
+  /* Replace '@include small-break' with standard CSS */
+  @media (max-width: 768px) {
     display: none;
   }
 }

@@ -7,8 +7,10 @@ import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
+import { TimeLineBlock } from './TimeLineBlock/Component'
 
 const blockComponents = {
+  timelinefeed: TimeLineBlock,
   archive: ArchiveBlock,
   content: ContentBlock,
   cta: CallToActionBlock,

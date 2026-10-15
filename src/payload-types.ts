@@ -201,7 +201,7 @@ export interface Page {
       | null;
     media?: (string | null) | Media;
   };
-  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
+  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock | TimeLineBlock)[];
   meta?: {
     title?: string | null;
     /**
@@ -783,6 +783,61 @@ export interface Form {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TimeLineBlock".
+ */
+export interface TimeLineBlock {
+  addJobToTimeline?:
+    | {
+        position?: string | null;
+        company?: string | null;
+        roleOverview?: string | null;
+        skillsApplied?: string | null;
+        jobYear?: string | null;
+        startMonth?: string | null;
+        endingMonth?: string | null;
+        jobLocation?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  timelineJSON:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: string | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'outline') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'timelinefeed';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1089,6 +1144,7 @@ export interface PagesSelect<T extends boolean = true> {
         mediaBlock?: T | MediaBlockSelect<T>;
         archive?: T | ArchiveBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
+        timelinefeed?: T | TimeLineBlockSelect<T>;
       };
   meta?:
     | T
@@ -1185,6 +1241,43 @@ export interface FormBlockSelect<T extends boolean = true> {
   form?: T;
   enableIntro?: T;
   introContent?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TimeLineBlock_select".
+ */
+export interface TimeLineBlockSelect<T extends boolean = true> {
+  addJobToTimeline?:
+    | T
+    | {
+        position?: T;
+        company?: T;
+        roleOverview?: T;
+        skillsApplied?: T;
+        jobYear?: T;
+        startMonth?: T;
+        endingMonth?: T;
+        jobLocation?: T;
+        id?: T;
+      };
+  timelineJSON?: T;
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+            };
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }

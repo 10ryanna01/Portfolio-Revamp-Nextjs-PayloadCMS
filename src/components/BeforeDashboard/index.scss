@@ -1,7 +1,7 @@
-@import '~@payloadcms/ui/scss';
+// @use '~@payloadcms/ui/scss';
 
 .dashboard .before-dashboard {
-  margin-bottom: base(1.5);
+  // margin-bottom: base(1.5);
 
   &__banner {
     & h4 {
@@ -11,7 +11,7 @@
 
   &__instructions {
     list-style: decimal;
-    margin-bottom: base(0.5);
+    // margin-bottom: base(0.5);
 
     & li {
       width: 100%;

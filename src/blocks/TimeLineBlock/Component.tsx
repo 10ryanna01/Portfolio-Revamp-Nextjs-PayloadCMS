@@ -1,0 +1,207 @@
+'use client'
+
+import React, { Activity, useState } from 'react'
+import DOMPurify from 'isomorphic-dompurify'
+import type { TimeLineBlock as TimeLineBlockProps } from '@/payload-types'
+import './custom.scss'
+
+import TimelineDataFeed from './TimelineData.json'
+interface TimelineItem {
+  id: string | number
+  jobyear: Array<{ name: string }>
+  name?: string
+  namecompany?: string
+  roleoverview?: string
+  skillsapplied?: string
+  startmonth?: Array<{ name: string | undefined }>
+  endingmonth?: Array<{ name: string | undefined }>
+  joblocation?: Array<{ name: string | undefined }>
+}
+
+export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
+  const addJobToTimeline = props.addJobToTimeline || []
+  // added user job data from  this components input fields
+  const timelineJSON = props.timelineJSON as TimelineItem[]
+  // 'timelineJSON' object is loaded form custom json inputfield in payload custom json input field
+  // const  {timelineJSON, links} = TimelineDataFeed
+  // TODO put this object into state into state to use filltering
+
+  const [isUserGeneratedJson, setIsUserGeneratedJson] = useState(false)
+  const [state, setState] = useState(TimelineDataFeed)
+  const [toggleOrder, setToggleOrder] = useState<any>('')
+
+  // purify DOM is used so that HTML/links content in json feed is safe to render with dangerouslySetInnerHTML
+  function SafeHTML({ content }: { content: string }) {
+    const sanitizedContent = DOMPurify.sanitize(content, {
+      USE_PROFILES: { html: true },
+      ALLOWED_TAGS: ['p', 'b', 'i', 'em', 'strong', 'a', 'ul', 'ol', 'li', 'br', 'u'],
+      ALLOWED_ATTR: ['href', 'target', 'rel'],
+    })
+    return (
+      <>
+        <div dangerouslySetInnerHTML={{ __html: sanitizedContent }} />
+      </>
+    )
+  }
+
+  const handleSortByYear = (type: any) => {
+    const listData = [...state]
+    if (type === 'byAsc') {
+      listData.sort((a, b) => Number(a.jobyear[0].name) - Number(b.jobyear[0].name))
+    }
+    if (type === 'byDec') {
+      listData.sort((a, b) => Number(b.jobyear[0].name) - Number(a.jobyear[0].name))
+    }
+
+    setState(listData)
+  }
+
+  console.log(toggleOrder, 'order is toggled')
+
+  console.log(timelineJSON, 'timelineJSON object is loaded from the custom json field in payload')
+  return (
+    <div className="UI">
+      <div className="container UI__timeline">
+        {addJobToTimeline.length > 0 && (
+          <div className="border-2 border-blue-500 p-4 mb-4">
+            <h2 className="text-xl font-bold mb-2">Add Job to Timeline</h2>
+            {addJobToTimeline.map((job, index) => (
+              <div key={index} className="mb-4">
+                <p>
+                  <strong>Position:</strong> {job.position}
+                </p>
+                <p>
+                  <strong>Company:</strong> {job.company}
+                </p>
+
+                <p>
+                  <strong>Role Overview:</strong> {job.roleOverview}
+                </p>
+
+                <p>
+                  <strong>Skills Applied:</strong> {job.skillsApplied}
+                </p>
+
+                <p>
+                  <strong>Job Year:</strong> {job.jobYear}
+                </p>
+
+                <p>
+                  <strong>Start Month:</strong> {job.startMonth}
+                </p>
+
+                <p>
+                  <strong>Ending Month:</strong> {job.endingMonth}
+                </p>
+
+                <p>
+                  <strong>Job Location:</strong> {job.jobLocation}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <button
+          onClick={() => setIsUserGeneratedJson(!isUserGeneratedJson)}
+          className="border-2 rounded-md  border-neutral-500 hover:border-red-500 p-2 cursor-pointer"
+        >
+          Toggle user generated data from payload
+        </button>
+
+        <Activity mode={isUserGeneratedJson ? 'visible' : 'hidden'}>
+          <div className="flex flex-col gap-4 border-2 border-red-500 p-4">
+            {timelineJSON?.map((jobitem: TimelineItem) => (
+              <div key={jobitem.id}>
+                {jobitem.jobyear[0]?.name ? jobitem.jobyear[0]?.name : 'no year provided'}
+                <SafeHTML content={jobitem.name || ''} />
+                {jobitem.startmonth?.[0]?.name ?? 'no start month provided'} -
+                {jobitem.endingmonth?.[0]?.name ?? 'no end month provided'}
+                <SafeHTML content={jobitem.namecompany || ''} />
+                <SafeHTML content={jobitem.roleoverview || ''} />
+                <SafeHTML content={jobitem.skillsapplied || ''} />
+                {jobitem.joblocation?.[0]?.name && (
+                  <div className="text-sm text-muted-foreground">
+                    Location: {jobitem.joblocation[0].name}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </Activity>
+
+        <div className="bg-card rounded border-border border-2 py-4 flex flex-col md:flex-row md:justify-between md:items-center">
+          <div className="flex flex-col align-center  gap-8">
+            <div className="flex md:flex-row flex-col align-center  gap-8 text-center">
+              <button
+                onClick={() => setToggleOrder('2015')}
+                className="border-2 rounded-md  border-neutral-500 hover:border-red-500 p-2 cursor-pointer md:w-fit  w-full "
+              >
+                sortby2015
+              </button>
+              <div
+                onClick={() => handleSortByYear('byAsc')}
+                className="border-2 rounded-md  border-neutral-500 hover:border-red-500 p-2 cursor-pointer md:w-fit  w-full"
+              >
+                sort by year Asc
+              </div>
+              <div
+                onClick={() => handleSortByYear('byDec')}
+                className="border-2 rounded-md  border-neutral-500 hover:border-red-500 p-2 cursor-pointer md:w-fit  w-full"
+              >
+                sort by year Desc
+              </div>
+            </div>
+            <p>Old Timeline from static json import </p>
+            {state
+              .filter((job) =>
+                job.jobyear[0]?.name ? job.jobyear[0]?.name.includes(toggleOrder) : job,
+              )
+              .map((job) => {
+                return (
+                  <div key={job.id}>
+                    {job.jobyear[0]?.name}
+                    <SafeHTML content={job.name || ''} />
+                    <SafeHTML content={job.namecompany || ''} />
+                    {job.startmonth[0].name} - {job.endingmonth[0].name}
+                    <SafeHTML content={job.roleoverview || ''} />
+                    <SafeHTML content={job.skillsapplied || ''} />
+                    {job.joblocation?.[0]?.name && (
+                      <div className="text-sm text-muted-foreground">
+                        Location: {job.joblocation[0].name}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+            {/* {(TimelineDataFeed || []).map(
+            ({ name, roleoverview, id, jobyear, startmonth, joblocation, endingmonth }, index) => {
+              return (
+                <div key={id}>
+                  {jobyear.map(({ name }, index) => {
+                    return <div>{name}</div>
+                  })}
+
+                  {startmonth.map(({ name }, index) => {
+                    return <div>{name}</div>
+                  })}
+                  {endingmonth.map(({ name }, index) => {
+                    return <div>{name}</div>
+                  })}
+                  {joblocation.map(({ name }, index) => {
+                    return <div>{name}</div>
+                  })}
+                  <details>
+                    <summary></summary>
+                    {name}: {roleoverview}
+                  </details>
+                </div>
+              )
+            },
+          )} */}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

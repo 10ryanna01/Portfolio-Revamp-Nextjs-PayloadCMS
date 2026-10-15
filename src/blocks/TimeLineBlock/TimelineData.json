@@ -1,0 +1,1996 @@
+[
+  {
+    "id": "-c4bdf26c-f005-5c1f-b774-0d2f5f28f58b",
+    "name": "Front-End Development ",
+    "skillsapplied": "Working in Modern Javascript with Typescript, React & Formik to update, add/remove payload items to form objects across bespoke brand journeys. Applied iterative improvements/sanitized and tested payload values inline with API acceptance criteria. Applied optimized mobile support with SCSS, as well as hosted screen Demo's to highlight wins in Accessibility Enhancements and Frontend rendering in Lighthouse. Enjoyed applying my experience in Frontend React to help investigate bugs, resolve knowledge gaps, be they urgent, unscoped or BAU tasks, as well as setting up new workflows and tooling for new joiners.",
+    "skillslearned": null,
+    "roleoverview": "Brought onto support the Web Team's Pet Insurance Quote & Buy Journeys for their newer clients such as Tesco, M&S and John Lewis as well as supporting existing client tech stacks in React JS & Formik. Worked closely across the Web Team, Design Team, Test Team and Marketing Team's consensus to augment new features/new UI as well as lead implementation of WCAG guideline compliance ahead of the European Accessibility Act (EAA) requirements across the PPU Brand Stack.",
+    "namecompany": "Pinnacle Pet UK ",
+    "companyoutline": "Pinnacle Pet UK offers insurance for cats, dogs, and rabbits, featuring unlimited 24/7 access  to veterinary care.",
+    "startmonth": [
+      {
+        "name": "May"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Dec"
+      }
+    ],
+    "slug": {
+      "current": "pinnacle-pet-uk"
+    },
+    "joblocation": [
+      {
+        "id": "-6cd395f2-801f-5f84-bad2-1b818a5f0ee2",
+        "name": "Remote (WFH)"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-008a68b8-2655-5557-99f1-aff8b7fa546a",
+        "name": "2025"
+      }
+    ]
+  },
+  {
+    "id": "-18f2cc41-ead4-5af4-a510-fde74e25fbce",
+    "name": "Front-End Development ",
+    "skillsapplied": "Working in React, Typescript and Storybook to implement MUI Overrides with Styled Component approach with SCSS in developing the Frontend UI look and feel. Skilled up on React-Query for API lead features and paired with Developers and Designers to curb Scope Creep for a feature request or when scoping out\ncomponent architecture. Hosted Demo’s for new Frontend features and reviewed Pull Requests via feature branches.",
+    "skillslearned": null,
+    "roleoverview": "Supported the Dev Team and Product Team’s push for enhancing the Frontend features of their Accessibility Tool and aid in the implementation of WCAG Guidelines. Focusing on Google’s MUI Component Library Architecture and contributing to Sprint Planning sessions, feature shaping and deploying code to various test environments in support of the Testing Team.",
+    "namecompany": "ReciteMe",
+    "companyoutline": "Make your website accessible with the Recite Me assistive toolbar. Allow users to customize your website in a way that works for them.",
+    "startmonth": [
+      {
+        "name": "July"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Dec"
+      }
+    ],
+    "slug": {
+      "current": "reciteme"
+    },
+    "joblocation": [
+      {
+        "id": "-6cd395f2-801f-5f84-bad2-1b818a5f0ee2",
+        "name": "Remote (WFH)"
+      },
+      {
+        "id": "-301b7ad1-a665-5cca-ae7a-7eef9610cd1d",
+        "name": "Newcastle, UK"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-037e6fd8-8d5f-5943-a496-3726b10e9871",
+        "name": "2023"
+      }
+    ]
+  },
+  {
+    "id": "-fa5aff10-ac7a-557a-b54d-1d5f16cef5aa",
+    "name": "Front-End Development",
+    "skillsapplied": "\n  Built crucial Front End UI with  <a href=\"https://beta.reactjs.org/reference/react\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn about React Hooks\">React Hooks</a>  in the   <a href=\"https://www.gatsbyjs.com/\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn more about Gatsby Framework\"> Gatsby Framework</a>\n\n  . Used   <a href=\"https://medium.com/@WeAreMobile1st/atomic-design-getting-started-916bc81bad0e\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn about Atomic approaches\">Atomic approach</a> to\nwriting   <a href=\"https://www.linkedin.com/pulse/what-does-scalable-component-mean-daniel-ram\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn about  accessible and scalable approaches\">accessible and scalable</a>\n browser compliant components. Composed and maintained component styling with\nBEM & SCSS. Paired closely with Backend and Design Team to deliver sign off on a  <a href=\"https://www.leadingagile.com/2017/02/definition-of-done/\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn about  a Definition of Done\">\"Definition of Done\"</a> for the\ndaily/weekly milestones. Working remotely made highly effective with the Dev team's utilization of <a href=\"https://www.upsilonit.com/blog/what-is-a-slack-bot-and-how-you-can-use-it-for-business\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn about   Slackbots\">Slackbots</a> for daily\nPull Requests and progress reports published to the team's Slack Dev channel",
+    "skillslearned": null,
+    "roleoverview": "Brought into the Dev Team to focus building out Front End UI for Protokol's  <a href=\"https://logos.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn about the DAO Exchange\">DAO Exchange</a>\n project.\nHosted weekly progress review Demos to Stakeholders, Dev and Design Teams whilst feilding feedback to gauge\nconsensus for improvements on Front End feature functionality.",
+    "namecompany": "Protokol",
+    "companyoutline": "Protokol are experts in Web3 and blockchain technology – building custom solutions and products through our consulting and development services",
+    "startmonth": [
+      {
+        "name": "May"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "July"
+      }
+    ],
+    "slug": {
+      "current": "protokol"
+    },
+    "joblocation": [
+      {
+        "id": "-6cd395f2-801f-5f84-bad2-1b818a5f0ee2",
+        "name": "Remote (WFH)"
+      },
+      {
+        "id": "-84877c00-047c-591d-856f-e561779b6807",
+        "name": "Amsterdam, Netherlands"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-6998d594-aeeb-59c2-b8c9-05d0c3f4bf06",
+        "name": "2022"
+      }
+    ]
+  },
+  {
+    "id": "-13cae542-d9db-57bc-a18c-57e36e8ba6d6",
+    "name": "Front-End Development",
+    "skillsapplied": "Typical page builds consisted of HTML5 <a href=\"https://www.javatpoint.com/what-is-vanilla-javascript\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn about  Vanilla Javascript \"> Vanilla Javascript </a> and BEM SCSS. Utilized <a href=\"https://acss.io/\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn about Atomic CSS  approaches \">Atomic CSS </a> class structure for tweaking differentiated page builds. Built on and expanded upon unique namespace SCSS component classes to avoid any conflicts with the salesforce content platform. Contributed these standards and practices to the Dev Team’s <a href=\"https://github.com/\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn about GitHub \">Git repo</a> \nfor future builds and quicker turn arounds.",
+    "skillslearned": null,
+    "roleoverview": "Joined the Dev Team to field the development of custom Feature Pages as well build out <a href=\"https://medium.com/@Vincentxia77/what-is-mobile-first-design-why-its-important-how-to-make-it-7d3cf2e29d00\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn about  Appcentric Mobile First approach to web development\">Appcentric Mobile First</a>\n campaigns. Liaised with Marketing, Trading, Copy and Design teams to develop, shape and push out content  in accordance with delivery timelines. Applied development solutions in order to scale or simplify build complexity. ",
+    "namecompany": "Uniqlo",
+    "companyoutline": "Women's, Men's & Children's Clothing.",
+    "startmonth": [
+      {
+        "name": "Feb"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "April"
+      }
+    ],
+    "slug": {
+      "current": "uniqlo"
+    },
+    "joblocation": [
+      {
+        "id": "-6cd395f2-801f-5f84-bad2-1b818a5f0ee2",
+        "name": "Remote (WFH)"
+      },
+      {
+        "id": "-0cca4cc2-4c56-5d18-92ff-30f0011effbd",
+        "name": "Oxford Circus, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-6998d594-aeeb-59c2-b8c9-05d0c3f4bf06",
+        "name": "2022"
+      }
+    ]
+  },
+  {
+    "id": "-7c5a6cd8-8f70-5746-a7d0-1fb63009f898",
+    "name": "Front-End Development",
+    "skillsapplied": "Using <a href =\"https://dev.to/ash_bergs/a-quick-guide-to-understanding-react-hooks-4o1\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn about react hooks\">React Hook approach to rendering out UI form elements and their interactive requirements in Typescript/TSX. Implemented styled components using SCSS & <a href=\"https://emotion.sh/docs/styled\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn styled components\"> Emotion</a> for responsive support across all view ports. Used <a href=\"https://testing-library.com/docs/react-testing-library/intro/\"  target=\"_blank\" rel=\"noopener noreferrer\" title=\"Click here to learn about react testing library\"> React Testing Library</a> for creating relevant tests for UI components. Various Front-End code commits spanned across multiple repositories. Final Code Reviews completed with Github.",
+    "skillslearned": null,
+    "roleoverview": "Assisted the Dev Team in building out new Front-End components from piped endpoints using Redux and React.js. Worked with FullStack Developers to maintain and write tests for Front-End UI.",
+    "namecompany": "Origin Broadband",
+    "companyoutline": "Great Value Broadband Packages - Keeping broadband simple.",
+    "startmonth": [
+      {
+        "name": "Nov"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Jan"
+      }
+    ],
+    "slug": {
+      "current": "origin-broadband"
+    },
+    "joblocation": [
+      {
+        "id": "-e14e69c8-ebb7-58ab-86c5-77dd303733d8",
+        "name": "Sheffield, UK"
+      },
+      {
+        "id": "-6cd395f2-801f-5f84-bad2-1b818a5f0ee2",
+        "name": "Remote (WFH)"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-6998d594-aeeb-59c2-b8c9-05d0c3f4bf06",
+        "name": "2022"
+      },
+      {
+        "id": "-9725534c-65d5-5895-8f46-0d50dd9031c7",
+        "name": "2021"
+      }
+    ]
+  },
+  {
+    "id": "-f49217dc-8c40-5464-b1a0-1c96b45b1128",
+    "name": "Front-End Development",
+    "skillsapplied": "With the initial early stages of Project built marked up in SCSS & <a href=\"https://tailwindui.com/\" title=\"click here to learn more about Tailwind UI\" target=\"_blank\" rel=\"noopener noreferrer\">Tailwind UI</a>, I implemented a single class BEM method to unify and simplify the Front-End layout across components. Introduced animation for form validation warnings and tested <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-within\" target=\"_blank\" title=\"click here to learn more about accessibility features\" rel=\"noopener noreferrer\">accessibility features</a> across devices using <a href=\"https://www.browserstack.com/\" target=\"_blank\" title=\"click here to learn more about Browser Stack\" rel=\"noopener noreferrer\">Browser Stack</a>. Worked across the multidisciplinary team of Back End developers, Testers and Marketers to qualify new UI look and feel when tackling branding of new or existing UI components. ",
+    "skillslearned": null,
+    "roleoverview": "Brought in to an internal software development project based in <a href=\"https://angularjs.org/\" target=\"_blank\" title=\"click herre to learn more about Angular.js\" rel=\"noopener noreferrer\">Angular.js</a>. Focused on creating a HR portal. Tasked with refining and developing the Front-End UI to be accessible, compliant and robust enough for the feature set/scaling set of features intended to be rolled out.\n",
+    "namecompany": "Zentive",
+    "companyoutline": "Excellence Through Innovation.\n",
+    "startmonth": [
+      {
+        "name": "July"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Oct"
+      }
+    ],
+    "slug": {
+      "current": "zentive2"
+    },
+    "joblocation": [
+      {
+        "id": "-c87b5393-463c-52f2-8f2a-3c014477dec2",
+        "name": "Southampton, UK"
+      },
+      {
+        "id": "-6cd395f2-801f-5f84-bad2-1b818a5f0ee2",
+        "name": "Remote (WFH)"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-9725534c-65d5-5895-8f46-0d50dd9031c7",
+        "name": "2021"
+      }
+    ]
+  },
+  {
+    "id": "-49e3721d-163b-5542-9a5a-115418282635",
+    "name": "Front-End Development",
+    "skillsapplied": "Developed solid Front-End UI in React.JS, using State Management Hooks (useState/useRef/useEffect). Worked in Typescript for newer builds and Vanilla JS in React for ongoing legacy builds. Used BEM & SCSS for consistent responsive brand theming. When it came to “Form Validation” i used React Hooks initially, but later sourced <a href=\"https://react-hook-form.com/\" target=\"_blank\" title=\"click here to learn more about  React Hook Form\" rel=\"noopener noreferrer\">React Hook Form</a> for a more robust scalable solution. Also Implemented Front-End UI for: an Image Crop Tool, Darkmode, and embellished the Front End UI with some fun-funky GSAP animations for immersive UI/UX.",
+    "skillslearned": null,
+    "roleoverview": "Working Remote here in London & Liaising with tight knit agile Dev Team, I help deliver an <a href=\"https://medium.com/@ClrMobile/planning-a-minimum-viable-product-a-step-by-step-guide-6f387d657870\" title=\"click here to learn about MVP Projects\" target=\"_blank\" rel=\"noopener noreferrer\">MVP project</a> for their client Vodafone Based in Cologne, Germany. After the MVP handover, I joined a newly formed Front-End team within Vodafone to work on other internal infrastructure projects and for ongoing maintenance. Our Dev Team also took part in a Hackathon building out a dashboard solution for support maintenance servicing.",
+    "namecompany": "Zentive",
+    "companyoutline": "Excellence Through Innovation.\n",
+    "startmonth": [
+      {
+        "name": "Dec"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "June"
+      }
+    ],
+    "slug": {
+      "current": "zentive"
+    },
+    "joblocation": [
+      {
+        "id": "-6cd395f2-801f-5f84-bad2-1b818a5f0ee2",
+        "name": "Remote (WFH)"
+      },
+      {
+        "id": "-83c35355-a471-586a-9a08-59626a63b830",
+        "name": "Cologne, Germany"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-d8eeabbe-845d-5d5c-ad8a-1b9472c1fe58",
+        "name": "2020"
+      },
+      {
+        "id": "-9725534c-65d5-5895-8f46-0d50dd9031c7",
+        "name": "2021"
+      }
+    ]
+  },
+  {
+    "id": "-4985ee77-97ab-516c-b3a1-58e9fb3e7445",
+    "name": "Front-End Development",
+    "skillsapplied": "Gained experience <a href=\"https://pugjs.org/api/getting-started.html\" title=\"click here to learn more about PUG\" rel=\"noopener noreferrer\">PUG Templating Engine</a> pulling json data from Google Docs (API). Built and maintained responsive atomic components in PUG & BEM CSS methodologies as well as Functional CSS techniques for speed and flexibility. Utilized Gulp.js task runner & Git feature branches. Also trained up other team members onsite and in Austin, to build and maintain projects with this workflow.",
+    "skillslearned": null,
+    "roleoverview": "Worked with the Creative & Marketing Teams based here in London and Austin Texas, to develop, test and deliver <a href=\"https://medium.com/@Vincentxia77/what-is-mobile-first-design-why-its-important-how-to-make-it-7d3cf2e29d00\" title=\"click here to learn more about Mobile First web development\" target=\"_blank\" rel=\"noopener noreferrer\">Mobile First</a> \n and Responsive content for their Agile Marketing Campaigns in the run-up to the global launch of the Vrbo brand.",
+    "namecompany": "Vrbo",
+    "companyoutline": "With over 2 million bookable vacation rentals, Vrbo connects homeowners with families\nand vacationers looking for something more than a hotel for their trip.\n",
+    "startmonth": [
+      {
+        "name": "July"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Sept"
+      }
+    ],
+    "slug": {
+      "current": "vrbo"
+    },
+    "joblocation": [
+      {
+        "id": "-8f5195ae-5670-5326-b3ba-bbbfff250c10",
+        "name": "Victoria, London"
+      },
+      {
+        "id": "-ea6f5755-b80f-5ff8-ae61-758d4fe4f7e3",
+        "name": "Austin, Texas, USA"
+      },
+      {
+        "id": "-6cd395f2-801f-5f84-bad2-1b818a5f0ee2",
+        "name": "Remote (WFH)"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-eb017ab5-dcc0-51ed-a308-e62a6c751d35",
+        "name": "2019"
+      },
+      {
+        "id": "-d8eeabbe-845d-5d5c-ad8a-1b9472c1fe58",
+        "name": "2020"
+      }
+    ]
+  },
+  {
+    "id": "-bb85e402-af28-55e1-ba3d-f51f16b27dab",
+    "name": "Front-End Development",
+    "skillsapplied": "Built out Web Components with HTML5, BEM SASS inside a Node.js & Gulp.js workflow. Created functional, accessible and reusable UI with HTML5 & CSS. Emphasis on using <a href=\"https://vanillajstoolkit.com/reference/\" target=\"_blank\" title=\"click here to learn more about Vanilla JS\" rel=\"noopener noreferrer\">Vanilla JS</a> in place of jQuery methods. Used peer review, paired programming and mentoring developers in the use of Git where necessary. Site accessibility tools like Axe and Site Improve were also used to test against site compliance and possible accessibility issues",
+    "skillslearned": null,
+    "roleoverview": "Joined the Dev Team to refactor, improve mobile support, and fix UI/UX in component features based interpreted from the UAL Design System/<a href=\"https://css-tricks.com/lets-define-exactly-atomic-css/\" title=\"click here to learn about Atomic Design Systems in CSS\" target=\"_blank\" rel=\"noopener noreferrer\">Atomic Design System</a>. Worked with Digital Design Lead and Back End Developers for sign off and platform integration.",
+    "namecompany": "University of the Arts London",
+    "companyoutline": "UAL is a world Top 2 university for Art and Design according to the QS World University Rankings and Europe's largest specialist University for Art and Design.",
+    "startmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "July"
+      }
+    ],
+    "slug": {
+      "current": "university-of-the-arts-london"
+    },
+    "joblocation": [
+      {
+        "id": "-383b6c1e-d14a-58d5-afbf-b40f48df6aea",
+        "name": "Holborn, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-eb017ab5-dcc0-51ed-a308-e62a6c751d35",
+        "name": "2019"
+      }
+    ]
+  },
+  {
+    "id": "-77dcfb19-c503-59d0-8a87-4011be1f08bf",
+    "name": "Front-End Development",
+    "skillsapplied": "Set up a templating engineusing Nunjucks.js , tied in withthe capability to output to static pages using Node/Gulp.js. Marked upresponsive HTML5 & SCSS components based on <a href=\"https://www.lullabot.com/articles/bem-atomic-design-a-css-architecture-worth-loving\" title=\"click here to learn more about BEM and Atomic Design principles\" target=\"_blank\" rel=\"noopener noreferrer\">BEM & Atomic Design</a> methodologies. Built on and extended Bootstrap 4 classes wrapped with a custom namespace for rapid prototyping. Used CSS Grid fallbacks for E10/IE11 where necessary. Contributed to a Git repo for QA/Handover.",
+    "skillslearned": null,
+    "roleoverview": " Brought in to liaise with UX and Digital Designer’s to build out a responsive <a href=\"http://styleguides.io/examples.html\" title=\"click here to learn more about Style guides and pattern libraries\" target=\"_blank\" rel=\"noopener noreferrer\">Pattern Library/Style Guide</a> that can be used/reused as the building blocks for a wider project based in Vue.js ",
+    "namecompany": "The Scouts Association",
+    "companyoutline": "As Scouts we prepare young people with skills for life. Do more. Learn more. Be more.",
+    "startmonth": [
+      {
+        "name": "Oct"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Dec"
+      }
+    ],
+    "slug": {
+      "current": "the-scouts-association"
+    },
+    "joblocation": [
+      {
+        "id": "-fd834372-e53d-59ec-b841-b141d2e2896a",
+        "name": "Chingford, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-d64e3a42-34af-51a7-8018-ceab0c93c573",
+        "name": "2018"
+      }
+    ]
+  },
+  {
+    "id": "-b836a5a9-a6eb-5ebc-b3ae-844ac5b20b19",
+    "name": "Front-End Development",
+    "skillsapplied": "Using a typical Git workflow based in node and gulp.js with VS Code as my local IDE. Used Semantic HTML5 and <a href=\"http://youmightnotneedjquery.com/\" target=\"_blank\" title=\"click here to learn more about modern Javascript\" rel=\"noopener noreferrer\">modern JS</a> methods (ES6+) for UI interaction where necessary. CSS3/SCSS methods implied knowledge and understanding of responsive conventions outside a CSS framework.",
+    "skillslearned": null,
+    "roleoverview": "Joined the Dev Team to assist <a href=\"https://cheil.uk/\" title=\"click here to go to Cheils new website\" target=\"_blank\" rel=\"noopener noreferrer\">Cheil's new website</a> build. Tasked with implementing the remainder of design changes into the Front End.",
+    "namecompany": "Cheil",
+    "companyoutline": "A Digital Marketing & Advertising Agency.",
+    "startmonth": [
+      {
+        "name": "Oct"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Oct"
+      }
+    ],
+    "slug": {
+      "current": "cheil"
+    },
+    "joblocation": [
+      {
+        "id": "-a0d8ed48-469c-5e8a-b204-a0eefb0dfd8a",
+        "name": "Southwark, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-d64e3a42-34af-51a7-8018-ceab0c93c573",
+        "name": "2018"
+      }
+    ]
+  },
+  {
+    "id": "-10f6e95f-78ca-5601-9422-f50ffbb7431c",
+    "name": "Front-End Development",
+    "skillsapplied": "Exposure to rendering out UI elements via json feeds powered Handelbars.js. Standard Front-End workflow based compiled from <a href=\"https://gulpjs.com/\" title=\"click here to learn more about Gulp.js\" target=\"_blank\" rel=\"noopener noreferrer\">Gulp.js</a>, using LESS CSS with BEM classes and a focus on atomically styled Web Compo nents/UI elements. Git and Slack used for sharing PR's and code reviews.",
+    "skillslearned": null,
+    "roleoverview": "Brought into the dev team to assist the build out new <a href=\"https://www.usability.gov/how-to-and-tools/methods/user-interface-elements.html\" title=\"click here to learn more about UI Elements\" target=\"_blank\" rel=\"noopener noreferrer\">UI elements</a> , semantic page template layouts and optimize Front End rendering for device and browser support.",
+    "namecompany": "Scott Dunn",
+    "companyoutline": "Award-winning Tailor-made Luxury Travel.",
+    "startmonth": [
+      {
+        "name": "June"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "July"
+      }
+    ],
+    "slug": {
+      "current": "scott-dunn"
+    },
+    "joblocation": [
+      {
+        "id": "-bca28198-ec00-5226-9c5d-33757dacfffa",
+        "name": "Putney Bridge, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-d64e3a42-34af-51a7-8018-ceab0c93c573",
+        "name": "2018"
+      }
+    ]
+  },
+  {
+    "id": "-a35c6a19-94a9-5123-876f-c775e7b320c3",
+    "name": "Front-End Development",
+    "skillsapplied": "Exposure to a build connected to the Hybris E-commerce platform. Gained experience with page layouts centered around the new 'CSS Grid' display property. Workflow tools comprised of node.js Webpack & ESlint. Working with a HTML5. Worked between <a href=\"https://preactjs.com/\" title=\"click here to learn more about Preact.js\" target=\"_blank\" rel=\"noopener noreferrer\">Preact.js</a> and JSP/TAG templates for component fixes and layout tweaks. Used team working tools such as Jira, Git, and Slack for code reviews and pull request signoff.",
+    "skillslearned": null,
+    "roleoverview": "Joined the dev team effort for the launch of the new <a href=\"https://www.rapha.cc/\" title=\"click here to go to Rapha.cc\" target=\"_blank\" rel=\"noopener noreferrer\">Rapha.cc</a> website. Liaised with PO's and of Dev Lead for feedback for the on-going snag list of fixes to features and locale’s for MVP.",
+    "namecompany": "Rapha",
+    "companyoutline": "The World’s Finest Cycling Clothing and Accessories.",
+    "startmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "June"
+      }
+    ],
+    "slug": {
+      "current": "rapha"
+    },
+    "joblocation": [
+      {
+        "id": "-cb0a6dab-00c3-58f4-9088-bf9aa41e895e",
+        "name": "Caledonian & Barnsbury, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-d64e3a42-34af-51a7-8018-ceab0c93c573",
+        "name": "2018"
+      }
+    ]
+  },
+  {
+    "id": "-23ecef05-2b75-5f09-bb19-fd3c5b21df83",
+    "name": "Front-End Development",
+    "skillsapplied": "Used their bespoke Node & JS based powered templating system to compile out brand, themes and regions from our modular feature set build approach. Introduced and maintained new template partials with HTML5 & LESS CSS & BEM. Emphasis on updating and improving styling inheritance and legacy browser support with Bootstrap 3.",
+    "skillslearned": null,
+    "roleoverview": "Brought up to speed with their modular JS and <a href=\"https://www.copterlabs.com/json-what-it-is-how-it-works-how-to-use-it/\" title=\"click here to learn more about JSON Templating\" rel=\"noopener noreferrer\">JSON fed templating system</a>. The Front-End development focused on supporting and maintaining a E-commerce client site. Our tested and approved changes were then pushed to the clients repo for integration into a <a href=\"https://www.hybris.com/en/\" title=\"click here to learn more about Hybris\" target=\"_blank\" rel=\"noopener noreferrer\">Hybris enterprise platform</a> at a later time.",
+    "namecompany": "Thisplace",
+    "companyoutline": "Digital design and user experience studio that helps global brands build products & services for the digital economy.",
+    "startmonth": [
+      {
+        "name": "Feb"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "slug": {
+      "current": "thisplace"
+    },
+    "joblocation": [
+      {
+        "id": "-681def06-ae81-523d-ba13-ef4e0065f035",
+        "name": "Liverpool Street, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-d64e3a42-34af-51a7-8018-ceab0c93c573",
+        "name": "2018"
+      }
+    ]
+  },
+  {
+    "id": "-b2d49e9e-c54d-5824-a655-d65754d39182",
+    "name": "Front-End Development",
+    "skillsapplied": "Exposure to using the frontend friendly PHP <a href=\"https://twig.symfony.com/\" title=\"click here to learn more about twig templating engine\" target=\"_blank\" rel=\"noopener noreferrer\">Twig templating</a> engine in a Wordpress context for marking up and theming mobile first BEM based SASS components with HTML5. Workflow toolkit based in Node.js, Webpack, Gulp.js and strict linting with ESlint. Emphasis on paired programming for stepping into new tickets for bug fixes and code reviews. Utilised collaborative tools such as with Jira, Slack and Invision.",
+    "skillslearned": null,
+    "roleoverview": "Joined the developer team working in agile sprints for ongoing maintenance, tech debt and bug fixes to client sites such as <a href=\"https://www.radiotimes.com/\" title=\"click here to go to Radio Times\" target=\"_blank\" rel=\"noopener noreferrer\">radiotimes.com</a> and <a href=\"https://www.gardenersworld.com/\" target=\"_blank\" title=\"click here to go to Gardeners World\" rel=\"noopener noreferrer\">gardenersworld.com</a>.",
+    "namecompany": "Immediate Media",
+    "companyoutline": " The special interest content and platform company.",
+    "startmonth": [
+      {
+        "name": "Oct"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Feb"
+      }
+    ],
+    "slug": {
+      "current": "immediate-media"
+    },
+    "joblocation": [
+      {
+        "id": "-3c727aff-42a5-515a-b665-9f7a4f7e3b1f",
+        "name": "Hammersmith, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-9016cc97-5c9b-5a60-993e-b19fe2c9399e",
+        "name": "2017"
+      },
+      {
+        "id": "-d64e3a42-34af-51a7-8018-ceab0c93c573",
+        "name": "2018"
+      }
+    ]
+  },
+  {
+    "id": "-8c76ed27-6fa3-5a0c-aed2-22fdef38251d",
+    "name": "Front-End Development",
+    "skillsapplied": "Rapidly prototyped screens and user scenarios were implemented with HTML5 & Bootstrap 4, with BEM & SASS for maintaining the themed component library. Used Node.js and Gulp.js task runner workflow for browser support and distribution packaging. Emphasis on IE11 support and <a href =\"https://spin.atomicobject.com/2014/07/29/css-multiple-style-classes/\" title=\"click here to learn more about extending CSS3\" target=\"_blank\" rel=\"noopener noreferrer\">extending CSS3</a> as far as possible marked up and themed components could be handed over for an Angular.JS based solution.",
+    "skillslearned": null,
+    "roleoverview": "Brought on to implement the frontend browser device and accessibility support for an internal risk management tool. The tool would be based on <a href=\"https://atomicdesign.bradfrost.com/chapter-2/\" title=\"click here to learn more about Atomic Design Patterns\" target=\"_blank\" rel=\"noopener noreferrer\">design patterns</a> and principles of the WTW branding guidelines and features from stakeholder feedback gathered by the UX team.",
+    "namecompany": "Willis Towers Watson",
+    "companyoutline": "Willis Towers Watson is a leading global advisory, broking and solutions company that helps clients around the world turn risk into a path for growth.",
+    "startmonth": [
+      {
+        "name": "Aug"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Oct"
+      }
+    ],
+    "slug": {
+      "current": "willis-towers-watson"
+    },
+    "joblocation": [
+      {
+        "id": "-681def06-ae81-523d-ba13-ef4e0065f035",
+        "name": "Liverpool Street, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-9016cc97-5c9b-5a60-993e-b19fe2c9399e",
+        "name": "2017"
+      }
+    ]
+  },
+  {
+    "id": "-a185865c-af3a-53e7-9944-24ec0051a7c0",
+    "name": "Front-End Development",
+    "skillsapplied": "Work flow this time around was based in Node Package Manager, Gulp.js and Bower. Introduced and implemented the use of SASS Placeholders for common layout components analyzed from the <a href=\"https://www.sketch.com/\" title=\"click here to learn more about Sketch\" target=\"_blank\" rel=\"noopener noreferrer\">Sketch/Marvel App</a> designs. Favored BEM Methodology for grouped selectors where HTML5 Markup could not be unified. Layout and Mobile/Tablet Breakpoints based on Foundation’s standard. Commits to repo made with GitBash/Git.",
+    "skillslearned": null,
+    "roleoverview": "Rejoined the Dev and Design/UX Team to build out a new skin for a White Label product. Tasked with skinning the Responsive Desktop/Mobile sites.",
+    "namecompany": "Spacebar Media",
+    "companyoutline": "We dream, develop and market really awesome games for our customers and have a great time doing it.",
+    "startmonth": [
+      {
+        "name": "June"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "July"
+      }
+    ],
+    "slug": {
+      "current": "spacebar-media3"
+    },
+    "joblocation": [
+      {
+        "id": "-daf2d2c7-3a9f-5fdd-9db5-da4a994eadb4",
+        "name": "Kentish Town, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-9016cc97-5c9b-5a60-993e-b19fe2c9399e",
+        "name": "2017"
+      }
+    ]
+  },
+  {
+    "id": "-e4e108ac-5ed5-5c29-8a5f-921d355e7135",
+    "name": "Front-End Development",
+    "skillsapplied": "Using a base Bootstrap Grid for Layout and <a href=\"https://lesscss.org/\" target=\"_blank\" title=\"click here to learn more about LESS CSS\" rel=\"noopener noreferrer\">LESS/CSS3</a> to style out screen UX/UI. Conforming component markup to HTML5 standard. Basing identified UI components loosely on Material UI standards for intuitive interaction. Refactoring component styling/markup where needed. Liaising with React developers for functional specification and Testing Team for bugs and defects. Commits via Feature Branches and peer reviewed pull requests. Front End toolkit based in Webpack/Yarn/NPM & Git Bash.",
+    "skillslearned": null,
+    "roleoverview": "Worked onsite at Deutsche Bank in Frankfurt Germany with Dev Team, focused on delivering a built with <a href=\"https://reactjs.org/\" title=\"click here to learn more about React.js\" target=\"_blank\" rel=\"noopener noreferrer\">React.js</a> to support desktop and tablet browser compliance.",
+    "namecompany": "HCL Technologies",
+    "companyoutline": "Software, Technical & Global Core IT Solution Providers.",
+    "startmonth": [
+      {
+        "name": "Jan"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "June"
+      }
+    ],
+    "slug": {
+      "current": "hcl-technologies"
+    },
+    "joblocation": [
+      {
+        "id": "-1fe0a978-63ef-5285-8ab1-9c49032ecfc7",
+        "name": "Frankfurt, Germany"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-9016cc97-5c9b-5a60-993e-b19fe2c9399e",
+        "name": "2017"
+      }
+    ]
+  },
+  {
+    "id": "-4e9b691b-e200-5c25-a002-edc0faf0c1ba",
+    "name": "Front-End Development",
+    "skillsapplied": "Interpreted ‘The Skin’ in Sketch and introduced the use of <a href=\"https://medium.com/@linker21/scss-placeholders-vs-mixins-fe79b9dbb6d5\" title=\"click here to learn more about SASS Placeholders\" target=\"_blank\" rel=\"noopener noreferrer\">SASS placeholders</a> to grouped selectors using BEM Methodology as an approach to skinning for this project. Differing to marking up modular HTML5 components would have been unusable as markup structure varied considerably. Used existing Foundation grid where necessary and writing my own utilities where needed. Commits done with SVN.",
+    "skillslearned": null,
+    "roleoverview": "Joined the Dev and Design Team to build out a new skin for a White Label product. Tasked with skinning the Responsive Desktop/Mobile sites as well as the bingo game client for <a href=\"https://www.givebackbingo.com/\" title=\"click here to learn more about Give Back Bingo\" target=\"_blank\" rel=\"noopener noreferrer\">GiveBackBingo.com</a>. Main prerequisite was keep the HTML5 markup structure ‘as is’.",
+    "namecompany": "Spacebar Media",
+    "companyoutline": "We dream, develop and market really awesome games for our customers and have a great time doing it.",
+    "startmonth": [
+      {
+        "name": "Sept"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Dec"
+      }
+    ],
+    "slug": {
+      "current": "spacebar-media"
+    },
+    "joblocation": [
+      {
+        "id": "-daf2d2c7-3a9f-5fdd-9db5-da4a994eadb4",
+        "name": "Kentish Town, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-1df9bc61-00ce-5bff-bcd4-8e8906de60dc",
+        "name": "2016"
+      }
+    ]
+  },
+  {
+    "id": "-2b9c4b08-55ca-5cef-b231-caa1d482cd63",
+    "name": "Front-End Development",
+    "skillsapplied": "<a href=\"https://www.atlassian.com/git/tutorials/git-bash\" title=\"click here to learn more about Git and Bash Terminal\" target=\"_blank\" rel=\"noopener noreferrer\">Git/Git Bash</a> Node.js and Gulp.js & SASS toolset for workflow. Introduced Bootstrap to the Frontend with Bower.js for more a more maintainable HTML5 stack over the existing codebase. Integrated jQuery ‘if / else statements’ approach to adapt UI to the progress of User Experience.",
+    "skillslearned": null,
+    "roleoverview": "Brought on board to develop and code up a bespoke prototype User Experience for an ongoing client project. Liaised with the Tech Lead and the Dev Team on nailing down deliverables for the prototype. Emphasis on touch device support and tablet <a href=\"https://getbootstrap.com/docs/5.0/layout/breakpoints/\" title=\"click here to learn more about CSS Breakpoints\" target=\"\"_blank\" rel=\"noopener noreferrer\">breakpoints</a>.",
+    "namecompany": "Wardour",
+    "companyoutline": "A marketing and communications agency with content at our heart.",
+    "startmonth": [
+      {
+        "name": "Sept"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Oct"
+      }
+    ],
+    "slug": {
+      "current": "wardour"
+    },
+    "joblocation": [
+      {
+        "id": "-f6104b1b-9d09-56d2-82fd-ce0af6ee788c",
+        "name": "Covent Garden, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-1df9bc61-00ce-5bff-bcd4-8e8906de60dc",
+        "name": "2016"
+      }
+    ]
+  },
+  {
+    "id": "-d3b6f419-1443-5c9b-90af-995b944e38b5",
+    "name": "Front-End Development",
+    "skillsapplied": "Working with the Backend Ruby development team to reproduce re-branded layouts using a <a href=\"https://www.npmjs.com/package/gulp-ruby-sass\" title=\"click here to learn more about Ruby SASS\" target=\"_blank\" rel=\"noopener noreferrer\">Ruby SASS</a> compiler and the Foundation framework for complete device support and rapid layout prototyping. Applying jQuery for component customization and committing branches to Git Lab ready for handover to QA.",
+    "skillslearned": null,
+    "roleoverview": "Joined this startup property rental platform to assist in the Front end development of UI/UX user journeys and re-branding, bringing it to an initial private beta launch.",
+    "namecompany": "Propoly",
+    "companyoutline": "Propoly connects Landlords and Tenants.",
+    "startmonth": [
+      {
+        "name": "May"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Aug"
+      }
+    ],
+    "slug": {
+      "current": "propoly"
+    },
+    "joblocation": [
+      {
+        "id": "-0e04538d-272a-5476-b2b4-290b36b48bd9",
+        "name": "Brick Lane, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-1df9bc61-00ce-5bff-bcd4-8e8906de60dc",
+        "name": "2016"
+      }
+    ]
+  },
+  {
+    "id": "-c4c36b5f-d6c4-5a9a-8a61-b5a6e053c055",
+    "name": "Front-End Development",
+    "skillsapplied": "To rapidly deliver a responsive site with solid device support we used the <a href=\"https://solid.buzzfeed.com/responsive.html\" title=\"click here to learn more about The Solid Responsive Framework\" target=\"_blank\" rel=\"noopener noreferrer\">Buzzfeed's responsive css framework</a>. Dividing up the work and designs from Sketch and sorting them into responsive/mobile ready components. Our workflow was built around Git, Node.js Grunt Bower , using bespoke JavaScript and jQuery sparingly, whilst markup and layout were handled with HTML5 & SASS.",
+    "skillslearned": null,
+    "roleoverview": "Brought in to join their design and UX team to rapidly prototype a master template set of components for their client Louis Vuitton. as part of a two man Front End team we took point from the product owner on deliverables.",
+    "namecompany": "Spring Studios",
+    "companyoutline": "Spring offers a complete end-to-end content, event, production and post-production service.",
+    "startmonth": [
+      {
+        "name": "May"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "May"
+      }
+    ],
+    "slug": {
+      "current": "spring-studios"
+    },
+    "joblocation": [
+      {
+        "id": "-daf2d2c7-3a9f-5fdd-9db5-da4a994eadb4",
+        "name": "Kentish Town, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-1df9bc61-00ce-5bff-bcd4-8e8906de60dc",
+        "name": "2016"
+      }
+    ]
+  },
+  {
+    "id": "-1644c7f5-a73c-5c2a-8000-875ef344b12f",
+    "name": "Front-End Development",
+    "skillsapplied": "Interpreting designs and styling out HTML5 and CSS3 coupled with parallax interaction animation (on scroll) using the lightweight <a href=\"https://wowjs.uk/\" title=\"click here to learn more about Wow.js\" target=\"_blank\" rel=\"noopener noreferrer\">Wow.js</a> library for timed animations. Liaised with back end developers to setup a local virtual environment. Git and Sublime were used as part of our workflow.",
+    "skillslearned": null,
+    "roleoverview": "Brought in to assist in rolling out new bespoke themed and interactive pages based on their prospective client work for their <a href=\"https://www.drupal.org/\" title=\"click here to learn more about Drupal CMS\" target=\"_blank\" rel=\"noopener noreferrer\">Drupal CMS</a>.",
+    "namecompany": "Qubit",
+    "companyoutline": "Qubit offers a blank canvas for businesses to deliver their big ideas. Whether it’s acting on data science or creating highly targeted personalizations, we fuel innovation and ensure marketers are able to meet the demands of today’s consumer.",
+    "startmonth": [
+      {
+        "name": "April"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "April"
+      }
+    ],
+    "slug": {
+      "current": "qubit"
+    },
+    "joblocation": [
+      {
+        "id": "-f6104b1b-9d09-56d2-82fd-ce0af6ee788c",
+        "name": "Covent Garden, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-1df9bc61-00ce-5bff-bcd4-8e8906de60dc",
+        "name": "2016"
+      }
+    ]
+  },
+  {
+    "id": "-c4a59832-786e-5399-b4e0-5960c217962d",
+    "name": "Front-End Development",
+    "skillsapplied": "Worked with Gulp & SASS to build out new page layouts to work alongside the existing <a href=\"https://www.joomla.org/\" title=\"click here to learn more about Joomla CMS\" target=\"_blank\" rel=\"noopener noreferrer\">Joomla CMS</a> and Bootstrap Markup structure. Worked closely with the designers and PMs to make sure the UX and layouts matched the wireframes. jQuery library used to achieve accordion functionality. Updated markup and styles for staging were pushed to Git.",
+    "skillslearned": null,
+    "roleoverview": "Joined the Design team to markup new assets and produce new front end functionality for the run up to the relaunch of <a href=\"http://www.committedtocure.org/\" title=\"click here to learn more about Committed  To Cure .org\" target=\"_blank\" rel=\"noopener noreferrer\">CommittedToCure.org</a>",
+    "namecompany": "Bisqit",
+    "companyoutline": "An international branding and design business. We help companies compete and communicate successfully. We do this with our thinking, our strategies and our expertise.",
+    "startmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "slug": {
+      "current": "bisqit"
+    },
+    "joblocation": [
+      {
+        "id": "-d0eaed45-18e3-5093-b5ce-56556605b0c6",
+        "name": "Farringdon, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-1df9bc61-00ce-5bff-bcd4-8e8906de60dc",
+        "name": "2016"
+      }
+    ]
+  },
+  {
+    "id": "-a9762754-1024-5893-af11-39b9c8373b16",
+    "name": "Front-End Development",
+    "skillsapplied": "Using Grunt with SASS based on Bootstrap in a <a href=\"https://en.bem.info/methodology/\" title=\"click here to learn more about BEM Methodology\" target=\"_blank\" rel=\"noopener noreferrer\">BEM Methodology</a>. Emphasis on using placeholders to create standalone themeable components for their component library. Theming Drupal Entity Forms required a local Vagrant environment. Code reviews done with the Lead Front End Developers and UX specification brief with the onsite designers. Final working components were pushed to Git and submitted as a pull request.",
+    "skillslearned": null,
+    "roleoverview": "Brought on to join the Back End Drupal team to build out mobile first Front End components for their Engage project.",
+    "namecompany": "PWC",
+    "companyoutline": "Building relationships, creating value.",
+    "startmonth": [
+      {
+        "name": "Jan"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "slug": {
+      "current": "pwc"
+    },
+    "joblocation": [
+      {
+        "id": "-bf784fd0-6ea1-5d42-9af4-c28c68f3b8b6",
+        "name": "London Bridge, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-1df9bc61-00ce-5bff-bcd4-8e8906de60dc",
+        "name": "2016"
+      }
+    ]
+  },
+  {
+    "id": "-974c88ad-1bf8-56d6-8975-8434738ed4a1",
+    "name": "Front-End Development",
+    "skillsapplied": "Exposure to creating layouts with the <a href=\"https://handlebarsjs.com/\" target=\"_blank\"  title=\"click here to learn more about Handlebars.js\" rel=\"noopener noreferrer\">Handlebars.js Framework</a>. Architecting fundamental layout content with the linked JSON file. Campaigns were tested on Litmus before pushing to the Bronto CRM platform. Git command line was used to back up the repository of campaigns.",
+    "skillslearned": null,
+    "roleoverview": "Brought in to hit the ground running with the CRM and Creative Team. Tasked with developing responsive Email layouts using NOTHS bespoke  <a href=\"https://nodejs.org/en/\" target=\"_blank\" title=\"click here to learn more about Node.js\" rel=\"noopener noreferrer\">Node.js based templating system.</a> The Black Friday, Christmas and New Year period typically involve a great deal of unique one-off promotional content. Experience in Agile Development and planning around tight delivery deadlines proved invaluable here.",
+    "namecompany": "Not On The High Street",
+    "companyoutline": "Unique Gift Ideas and Personalized Gifts.",
+    "startmonth": [
+      {
+        "name": "Oct"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Dec"
+      }
+    ],
+    "slug": {
+      "current": "not-on-the-high-street"
+    },
+    "joblocation": [
+      {
+        "id": "-0049029d-d221-596d-afb0-6306ad0e8d60",
+        "name": "Richmond, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-717ec717-cd2d-5db3-a36d-ff316d449f98",
+        "name": "2015"
+      }
+    ]
+  },
+  {
+    "id": "-d1087943-1b32-5bc4-a48b-ee1efb0fa3d0",
+    "name": "Front-End Development",
+    "skillsapplied": "CSS3 and knowledge of table markup for selecting and optimizing responsive templates for each campaign. Media queries were used for desktop/mobile friendly client rendering. Exposure to Matches Fashion’s newer email platform Sailthru allowed for dynamic product, price and image links.",
+    "skillslearned": null,
+    "roleoverview": "Covering for a developer on the CRM Team and maintaining day-to-day/week-to-week campaign volume. I liaised with the CRM Team to generate mobile first responsive layouts for this period.",
+    "namecompany": "Matches Fashion",
+    "companyoutline": "Designer Clothing, Women's and Men's Luxury Designer Clothes.",
+    "startmonth": [
+      {
+        "name": "Sept"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Oct"
+      }
+    ],
+    "slug": {
+      "current": "matches-fashion2"
+    },
+    "joblocation": [
+      {
+        "id": "-35e2f4db-ff2e-5257-881c-fd6bb7b418a4",
+        "name": "Clapham Common, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-717ec717-cd2d-5db3-a36d-ff316d449f98",
+        "name": "2015"
+      }
+    ]
+  },
+  {
+    "id": "-f6d4728c-a7af-5ffa-b1f2-8a8dad0c52b2",
+    "name": "Front-End Development",
+    "skillsapplied": "Became versed in pushing content across from Local to Dev to Alpha environments via Jira assigned tasks and tickets. Utilised Node.js based Development Tools such as <a href=\"https://gruntjs.com/\" title=\"click here to learn more about Grunt.js\" target=\"_blank\" rel=\"noopener noreferrer\">Grunt</a> for compiling SASS and JS to build out HTML5 content and from Design Assets . Used TortoiseHg to commit code back to the main Dev branch",
+    "skillslearned": null,
+    "roleoverview": "To maintain, reskin and optimise a number of GameAccount Network's Casino based clientele. Experience in JSP templating frameworks and <a href=\"https://css-tricks.com/approaches-media-queries-sass/\" title=\"click here to learn more about SASS Media Queries\" target=\"_blank\" rel=\"noopener noreferrer\">Responsive SASS based layouts were a crucial to fit working alongside the Front End Development Team.",
+    "namecompany": "GameAccount Network",
+    "companyoutline": "​GameAccount Network Delivering your Business Online.",
+    "startmonth": [
+      {
+        "name": "June"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Aug"
+      }
+    ],
+    "slug": {
+      "current": "gameaccount-network"
+    },
+    "joblocation": [
+      {
+        "id": "-9a77c56b-bda7-5e48-9784-a02959374750",
+        "name": "Notting Hill Gate, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-717ec717-cd2d-5db3-a36d-ff316d449f98",
+        "name": "2015"
+      }
+    ]
+  },
+  {
+    "id": "-2f662f9d-b2b4-5969-b153-6b5641ef08ad",
+    "name": "Front-End Development",
+    "skillsapplied": "Gained exposure to Kanban development. Used team working tools such as Slack and Fogbugz to alert PM’s on development targets reached. Used Koala Sass Compiler to for local builds of the new theme PSD’s. Source Tree was used to commit changes daily and updates to Github. IE9+ compatibility achieved using Browser Stack testing.",
+    "skillslearned": null,
+    "roleoverview": "Brought into the Dennis Digital Team to revamp (skin and theme) the BuyaCar.co.uk website. The BuyaCar platform sits on a legacy JSP templating system, so being brought up to speed by their Java Developer on how the pages layouts were populated gave clear context for my Front­End skill set to assess how best to retheme the site.",
+    "namecompany": "Dennis Publishing",
+    "companyoutline": "Dennis Publishing is a dynamic 21st century media company that values its people above all else.",
+    "startmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "June"
+      }
+    ],
+    "slug": {
+      "current": "dennis-publishing"
+    },
+    "joblocation": [
+      {
+        "id": "-41b94e45-2386-5d39-bc19-34d1192c753a",
+        "name": "Goodge Street, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-717ec717-cd2d-5db3-a36d-ff316d449f98",
+        "name": "2015"
+      }
+    ]
+  },
+  {
+    "id": "-a644a067-d90d-55f7-92fe-f1ff5f96ef25",
+    "name": "Front-End Development",
+    "skillsapplied": "d: Hand coding CSS/SASS in Sublime. Working with the onsite a backend developer to set up a local version of their Ruby CMS. Adopted a <a href=\"https://csswizardry.com/2013/04/shame-css/\" target=\"_blank\" title=\"click here to learn more about Shame CSS\" rel=\"noopener noreferrer\">Shame CSS methodology</a> to manage the the Agile day to day delivery requirements. Knowledge of HTML stacking structure in context of page layouts to address Bootstrap breakpoints and apply optimisations in a timely manner.",
+    "skillslearned": null,
+    "roleoverview": "Optimizing a proprietary video stream platform for responsive applications in the run up for a soft launch. Worked with the Ready To Air team in auditing the initial platforms Front End look and feel in order to build out an initial specification. Having firm grasp of Responsive Development in SASS was crucial to successful delivery.",
+    "namecompany": "Ready To Air",
+    "companyoutline": "Ready to Air specialises in securely streaming video content to the world’s media.",
+    "startmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "slug": {
+      "current": "ready-to-air"
+    },
+    "joblocation": [
+      {
+        "id": "-d0eaed45-18e3-5093-b5ce-56556605b0c6",
+        "name": "Farringdon, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-717ec717-cd2d-5db3-a36d-ff316d449f98",
+        "name": "2015"
+      }
+    ]
+  },
+  {
+    "id": "-0f8a1437-c410-5c3b-a02c-cce6d3f0051e",
+    "name": "Front-End Development",
+    "skillsapplied": "Using the <a href=\"https://www.campaignmonitor.com/\" title=\"click here to learn more about Campaign Monitor\" target=\"_blank\" rel=\"noopener noreferrer\">Campaign Monitor</a> platform as a benchmark for accurate Web/Desktop/Responsive Email Client rendering. Templates were coded up using fluid HTML & CSS layout techniques where CSS3 Media Queries wouldn't typically be supported.",
+    "skillslearned": null,
+    "roleoverview": "​​​To develop eight Responsive Email Templates for a Moving Brands Client. Working with Designers and another Developer to interpret an implementation route for maximum 'live text' whilst preserving Design and Branding for delivery.",
+    "namecompany": "Moving Brands",
+    "companyoutline": "Moving Brands is an independent, global creative company",
+    "startmonth": [
+      {
+        "name": "Feb"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Feb"
+      }
+    ],
+    "slug": {
+      "current": "moving-brands"
+    },
+    "joblocation": [
+      {
+        "id": "-086f9293-ced4-51cc-a768-3cbec0c3ad5d",
+        "name": "Shoreditch Highstreet, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-717ec717-cd2d-5db3-a36d-ff316d449f98",
+        "name": "2015"
+      }
+    ]
+  },
+  {
+    "id": "-4767b382-6ca8-5ca4-8a12-2a46ecfe5765",
+    "name": "Front-End Development",
+    "skillsapplied": "Exposure to <a href=\"https://asana.com/\" target=\"_blank\" title=\"click here to learn more about Asana\" rel=\"noopener noreferrer\">Asana</a> ticketing system as a means to get sign­off and feedback from the Design, Trading and Copywriter Teams. Maintaining page build quality with hand coded HTML5 & CSS3, as well as keeping backup continuity between Staging and Live site publishing.",
+    "skillslearned": null,
+    "roleoverview": "Working on the Tesco/F&F Clothing Frontend development team for the run up to Black Friday and Xmas/New Year period. Typical Page builds covered Homepage/Womens Wear/Mens Wear/Kids Wear/Editorials as well as Header/Footer/Nav fixes depending on ticket scheduling via Asana (Teamwork without email).",
+    "namecompany": "Tesco (F&F)",
+    "companyoutline": "Tesco (F&F) ​Shop Online for the Latest Fashions and Styles.",
+    "startmonth": [
+      {
+        "name": "Oct"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Dec"
+      }
+    ],
+    "slug": {
+      "current": "tesco-f-and-f"
+    },
+    "joblocation": [
+      {
+        "id": "-ea771201-de9b-5fe0-8821-608b8a97c715",
+        "name": "Hatfield, Hertfordshire"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-26e14ac3-6230-5cfb-b693-c0c8c9f1c3be",
+        "name": "2014"
+      }
+    ]
+  },
+  {
+    "id": "-eafe6efb-14d5-5364-988a-d172e06df947",
+    "name": "Front-End Development",
+    "skillsapplied": "Projects worked on consisted of HTML5 builds, and those with richer UX utilised the HTML5 variant of the <a href=\"https://greensock.com/\" title=\"click here to learn more about Greensock\" target=\"_blank\" rel=\"noopener noreferrer\">GreenSock</a> animation framework for more consistent browser support (IE9). Quick turn around often required utilising the teams commercial code repository for typical build. For Microsite development the Github variant of Beanstalk was used to push content live, whilst with ad module builds the Pictela platform was used to test and preview ads on campaign pages.",
+    "skillslearned": null,
+    "roleoverview": "Working along side their commercial team, I took care of building out content for campaign pages/Microsites and developing advertisement modules (MPU, Bulletin Boards, Leader Boards etc) depending on the each weeks sprint.",
+    "namecompany": "Hearst Magazines UK",
+    "companyoutline": "Hearst Magazines UK is the largest digital publisher in the UK. Our reach extends to 1 in 3 UK women and 1 in 4 UK adults through our portfolio of 19 magazines and 26 websites.",
+    "startmonth": [
+      {
+        "name": "Aug"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Oct"
+      }
+    ],
+    "slug": {
+      "current": "hearst-magazines-uk"
+    },
+    "joblocation": [
+      {
+        "id": "-0cca4cc2-4c56-5d18-92ff-30f0011effbd",
+        "name": "Oxford Circus, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-26e14ac3-6230-5cfb-b693-c0c8c9f1c3be",
+        "name": "2014"
+      }
+    ]
+  },
+  {
+    "id": "-9670c787-44d6-5518-91d9-f29fe291006e",
+    "name": "Front-End Development",
+    "skillsapplied": "Using the <a href=\"https://getbootstrap.com/\" title=\"click here to learn more about the Bootstrap Framework\" target=\"_blank\" rel=\"noopener noreferrer\">Bootstrap Framework</a> as a start point, a custom navigation menu was developed specifically for this project. jQuery, CSS3 and HTML5 were coded with a Mobile First priority in order to support as many devices as possible. Once this was completed, it could be integrated into each page of the microsite. The remaining Responsive Page Builds were integrated into Contiki’s Ruby On Rails based CMS. Extensive device testing was done via BrowserStack, and Custom Javascript and jQuery functions were implemented to disable video playback for tablets and to support simple form validation functionality.",
+    "skillslearned": null,
+    "roleoverview": "With <a href=\"https://www.vidcon.com/\" target=\"_blank\" title=\"click here to learn more about Vidcon\" rel=\"noopener noreferrer\">VidCon 2014</a> set to launch on June 26th over in California, this Front end contract role had me working with Lead Designers at BS&T to build out the bespoke HTML5, CSS, UI/UX and Mobile support for Contiki's Adventure Travel RoadTrip Microsite. Brought on board in early June The aim was to have it go live by the time Vicon was underway.",
+    "namecompany": "​Blood, Sweat & Tears (​BS&T​)",
+    "companyoutline": "A Digital Agency that offers a wide range of solutions for publications, websites and digital media.",
+    "startmonth": [
+      {
+        "name": "June"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "July"
+      }
+    ],
+    "slug": {
+      "current": "blood-sweat-and-tears-bs-and-t2"
+    },
+    "joblocation": [
+      {
+        "id": "-3821890a-e08d-53c0-93cb-a32ecb5222ff",
+        "name": "Bromley South, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-26e14ac3-6230-5cfb-b693-c0c8c9f1c3be",
+        "name": "2014"
+      }
+    ]
+  },
+  {
+    "id": "-250a2dcf-1396-506d-ac06-19a4d1fa88c1",
+    "name": "Front-End Development",
+    "skillsapplied": "Page Content was hand coded in Sublime Text editor using XHTML/HTML5 with sourced jQuery snippets and custom CSS for Bespoke & layouts optimizations. Local browsers such as Chrome/FF/IE were used for cruder development tests. Sliced PSD Assets were hosted live via <a href=\"https://cyberduck.io/\" title=\"click here to learn more about CyberDuck\" target=\"_blank\" rel=\"noopener noreferrer\">CyberDuck </a>.",
+    "skillslearned": null,
+    "roleoverview": "Implementing Front­End Page Builds from PSD's for Desktop and Mobile. Day to day development was prioritized via the weekly page build schedule, i.e. Editorials, Womens/Mens Wear and Landing Pages were developed in Matches Staging environment and pushed to Live in the Quantive .Net CMS Platform. Email Marketing Campaigns were managed via the The Lyris Email Marketing Platform.",
+    "namecompany": "Matches Fashion",
+    "companyoutline": "Matchesfashion.com is a luxury fashion retailer for men and women. ",
+    "startmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "June"
+      }
+    ],
+    "slug": {
+      "current": "matches-fashion"
+    },
+    "joblocation": [
+      {
+        "id": "-35e2f4db-ff2e-5257-881c-fd6bb7b418a4",
+        "name": "Clapham Common, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-26e14ac3-6230-5cfb-b693-c0c8c9f1c3be",
+        "name": "2014"
+      }
+    ]
+  },
+  {
+    "id": "-cbf52f43-6916-5601-a5d1-7b3072223637",
+    "name": "Front-End Development",
+    "skillsapplied": "Using Bootstrap The Responsive Framework, I was able to quickly implement CSS Classes and Div stacking to the site wide standard to achieve the base of the responsive layout. Where Bootstrap didn’t suffice I had to develop custom Classes and CSS Media Queries to achieve the desired page layout for mobile, tablet and desktop continuity. For dynamic aspects of the page SmoothScroll.js & <a href=\"https://github.com/jackmoore/colorbox\" title=\"click here to learn more about Colorbox.js\" target=\"_blank\" rel=\"noopener noreferrer\">Colorbox.js</a> were sourced. I was also tasked with developing a time sensitive price switch function in jQuery for a separate campaign page on the site.",
+    "skillslearned": null,
+    "roleoverview": "​Worked in the design and development team to launch the campaign #NOREGRETS Adventure Challenge for <a href=\"https://www.contiki.com\" title=\"go to Contiki.com\" title=\"_blank\" rel=\"noopener noreferrer\">Contiki.com</a>. Developing for a mobile first strategy I came on board to mark up the final approved design into a HTML5 Responsive campaign Landing Page. I also assisted in scoping out the Mobile UI requirements as well as cross browser/device testing in BrowserStack.",
+    "namecompany": "Blood, Sweat & Tears​ (​BS&T​)",
+    "companyoutline": "​ A Digital Agency that offers a wide range of solutions for publications, websites and digital media.",
+    "startmonth": [
+      {
+        "name": "Jan"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Feb"
+      }
+    ],
+    "slug": {
+      "current": "blood-sweat-and-tears-bs-and-t"
+    },
+    "joblocation": [
+      {
+        "id": "-3821890a-e08d-53c0-93cb-a32ecb5222ff",
+        "name": "Bromley South, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-26e14ac3-6230-5cfb-b693-c0c8c9f1c3be",
+        "name": "2014"
+      }
+    ]
+  },
+  {
+    "id": "-e9dadbb9-d873-587a-82a8-52e028d96550",
+    "name": "Front-End Development",
+    "skillsapplied": "​Using Sublime Text to develop bespoke HTML and CSS locally. Code was integrated into a <a href=\"https://www.infoworld.com/article/2076174/jsp-templates.html\" target=\"_blank\" title=\"click here to learn more about JSP Templating\" rel=\"noopener noreferrer\">JSP template</a>for testing on staging. jQuery was used to trigger LightBox functionality where required. Testing the markup required legacy browser compliance testing (down to IE7). HTML and CSS3 Media Queries were used to support Mobile devices when marking up responsive email templates.",
+    "skillslearned": null,
+    "roleoverview": "Working alongside Molton Brown's creative team, I liaised with their E­commerce team to produce Front­end markup for their Oracle ATG CMS. For Responsive Email development I worked closely with their CRM team to produce templates for their YesMail email marketing platform.",
+    "namecompany": "Molton Brown",
+    "companyoutline": "Iconic British brand Molton Brown, create fragrant bath and body treats, luxurious skincare and more to pamper your body and your senses.",
+    "startmonth": [
+      {
+        "name": "Sept"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Nov"
+      }
+    ],
+    "slug": {
+      "current": "molton-brown"
+    },
+    "joblocation": [
+      {
+        "id": "-589a0cd8-ccd3-5834-a2bd-2e9fb3e93f21",
+        "name": "Leicester Square, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-c8bb1e46-4f92-57cb-8f7a-1882cb60fccc",
+        "name": "2013"
+      }
+    ]
+  },
+  {
+    "id": "-6fbdb3e9-bac3-57c4-8f34-1533def1486a",
+    "name": "Front-End Development",
+    "skillsapplied": "Notepad ++/Sublime to hand code HTML/CSS project files. CSS3 and Chrome Devtools for tweaking tablet theme/design and customizing transitions to spec. SVN to commit completed tablet slides to repository. Basic exposure to SalesForce for adding new project slides. Where required I was able to integrate the <a href=\"https://github.com/cubiq/iscroll\" target=\"_blank\" title=\"click here to learn more about iScroll plugin\" rel=\"noopener noreferrer\">iScroll plugin</a> to enable IPad X/Y Scrolling functionality.",
+    "skillslearned": null,
+    "roleoverview": "​Localizing an interactive Product User Manual for a Healthcare Client for the German market via a Tablet (iPad) Specification. Provided with the UX as well as copy and Design Assets, I liaised with Nitrogen's in house team in interpreting the specification as for pushing content to Tablets for Testing and Review Stages.",
+    "namecompany": "Nitrogen",
+    "companyoutline": " A Strategic Brand Experience Agency",
+    "startmonth": [
+      {
+        "name": "May"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "May"
+      }
+    ],
+    "slug": {
+      "current": "nitrogen"
+    },
+    "joblocation": [
+      {
+        "id": "-1f5331ad-31e4-5051-b621-ac58e815bcc9",
+        "name": "Turnham Green, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-c8bb1e46-4f92-57cb-8f7a-1882cb60fccc",
+        "name": "2013"
+      }
+    ]
+  },
+  {
+    "id": "-00e64f4d-b562-552c-a076-b8d4e78908ff",
+    "name": "Front-End Development",
+    "skillsapplied": "A clear understanding of CSS/HTML conventions in context of the <a href=\"https://www.adobe.io/apis/experiencecloud/aem.html\" target=\"_blank\" title=\" click here to learn more about Adobe CQ5 CMS\" rel=\"noopener noreferrer\">Adobe CQ5 CMS</a> development environment, to produce and configure page builds from the components sidekick. Referring to PSD's and CMS Documentation on hand to produce page build consisting for various use case scenarios.",
+    "skillslearned": null,
+    "roleoverview": "As the sole Front­end Developer onsite, i was required to assist page production and complete remedial work for one of Grey Health's Clients. Using Adobe CQ5 CMS.",
+    "namecompany": "Grey Healthcare Group",
+    "companyoutline": "Full Service Integrated Advertising Agency",
+    "startmonth": [
+      {
+        "name": "May"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "May"
+      }
+    ],
+    "slug": {
+      "current": "grey-healthcare-group"
+    },
+    "joblocation": [
+      {
+        "id": "-707ebf13-b295-555e-a56a-6c443488d990",
+        "name": "Eutson Square, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-c8bb1e46-4f92-57cb-8f7a-1882cb60fccc",
+        "name": "2013"
+      }
+    ]
+  },
+  {
+    "id": "-39b61b66-d144-554b-846c-bae6657e5a0d",
+    "name": "Front-End Development",
+    "skillsapplied": "Notepad ++ to hand the Responsive Menu component. CSS2/3 techniques of \"Max­width\" percentages to make sure menu proportions were constrained when scaling to minimum tablet resolution and viewports. IE/Chrome/FireFox/Devtool's for testing/debugging and Tablet spec was tested with the ever useful IpadPeek web app. A \"PHP Includes\" technique was used to call the separate HTML file where the menu could sit independently from the WordPress site for easy maintenance and reusability to other projects/bits of UI if needed.",
+    "skillslearned": null,
+    "roleoverview": "Working Remotely and liaising with another Developer via Skype I was tasked with developing a responsive (tablet compatible) menu component for Parker FitzGerald's Website.",
+    "namecompany": "Parker­Fitzgerald",
+    "companyoutline": "​A Financial Services Firm Based in London",
+    "startmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "slug": {
+      "current": "parker-fitzgerald"
+    },
+    "joblocation": [
+      {
+        "id": "-6cd395f2-801f-5f84-bad2-1b818a5f0ee2",
+        "name": "Remote (WFH)"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-c8bb1e46-4f92-57cb-8f7a-1882cb60fccc",
+        "name": "2013"
+      }
+    ]
+  },
+  {
+    "id": "-3910a86c-a3d7-5c09-a886-7f4f444f278f",
+    "name": "Front-End Development",
+    "skillsapplied": "Creating WordPress Templates with HTML and CSS/CSS3 techniques. Mocking up demo content running jQuery UI functionality for testing. Setting up and testing Paypal Checkout features, analyzing User Journeys/UX and detailing functionality of content to corresponding pages i.e. coding up layouts for subscription page/manage subscriptions registration page ect.",
+    "skillslearned": null,
+    "roleoverview": "Working alongside an in house Front­end Developer, I was tasked with integrating a Booking System, and Login Plugin for WordPress CMS for their client London Print Studio. User Journeys/UX were presented face to face with the client when specification of content had been developed tested and updated onto the live site. The successfully Integrated plugins ultimately allowed the site's users/subscribers and administrators to adequately engage and manage their experience with maximum autonomy and automation.",
+    "namecompany": "Think Publishing",
+    "companyoutline": "​We create engaging and effective multiplatform content for our clients ",
+    "startmonth": [
+      {
+        "name": "Feb"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Feb"
+      }
+    ],
+    "slug": {
+      "current": "think-publishing"
+    },
+    "joblocation": [
+      {
+        "id": "-f2e7f241-6090-5a30-b3cc-2ed842edfd15",
+        "name": "Kensal Rise, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-c8bb1e46-4f92-57cb-8f7a-1882cb60fccc",
+        "name": "2013"
+      }
+    ]
+  },
+  {
+    "id": "-34ebc618-6106-52d5-8350-56006a2d7574",
+    "name": "Front-End Development",
+    "skillsapplied": "Hand coding e-commerce layouts in HTML/CSS in relative and absolute positioning context for optimal browser support . Integrating the <a href=\"https://cssglobe.com/lab/easyslider1.7/03.html\" title=\"click here to learn more about Easy Slider\" target=\"_blank\" rel=\"noopener noreferrer\">EasySlider</a> jquery plugin where needed for revolving content on the homepage. Liaising with the Graphics team for asset handover & specificity. Development tools allocated to me for this role was Adobe Dreamweaver and the Firebug developer tool.",
+    "skillslearned": null,
+    "roleoverview": "Joined the Marketing team to produce custom front-end layouts and promotional content for the start of Q4's high traffic and performant critical winter holiday/new year period.",
+    "namecompany": "River Island",
+    "companyoutline": "Retail/E commerce ­ Fashion Clothing for Women, Men, Boys and Girls",
+    "startmonth": [
+      {
+        "name": "Dec"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Jan"
+      }
+    ],
+    "slug": {
+      "current": "river-island"
+    },
+    "joblocation": [
+      {
+        "id": "-eb5a6ba7-af4a-5c48-bcdb-7fe8fe8c1ee5",
+        "name": "Hanger Lane, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-182e8a5d-e1ad-5d35-96c2-6f04aef1649a",
+        "name": "2012"
+      },
+      {
+        "id": "-c8bb1e46-4f92-57cb-8f7a-1882cb60fccc",
+        "name": "2013"
+      }
+    ]
+  },
+  {
+    "id": "-03306e6d-cb90-5387-be25-b5d67e521751",
+    "name": "Front-End Development",
+    "skillsapplied": "Hand coding HTML/CSS3 Using Notepad ++. Integrating and modifying the Jquery Galleriffic content slider for additional interactivity such as location diagram identifiers and floor map navigation elements. Inline CSS for testing. Fully referencing a font into the theme for maximum browser compliance (IE9/chrome/Firefox/Safari). Additional iPad Testing was done via Ipadpeek which emulates accurate CSS rendering and screen size.",
+    "skillslearned": null,
+    "roleoverview": null,
+    "namecompany": "OutfitCreate",
+    "companyoutline": "Outfit is a creative design agency based in East London",
+    "startmonth": [
+      {
+        "name": "Dec"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Dec"
+      }
+    ],
+    "slug": {
+      "current": "outfitcreate"
+    },
+    "joblocation": [
+      {
+        "id": "-6cd395f2-801f-5f84-bad2-1b818a5f0ee2",
+        "name": "Remote (WFH)"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-182e8a5d-e1ad-5d35-96c2-6f04aef1649a",
+        "name": "2012"
+      }
+    ]
+  },
+  {
+    "id": "-f7f63d9a-5fed-5ebd-b9ca-7b2f77f5cbb3",
+    "name": "Front-End Development",
+    "skillsapplied": "Hand coding Limited testing capabilities required me to research Email Marketing tools such as Campaign Monitor, whom provide base line templates for which to build out campaigns from. Using this as a comparability start point, I used Inline Styled CSS and Table HTML tags to build out the required design with relative ease.",
+    "skillslearned": null,
+    "roleoverview": null,
+    "namecompany": "The Good Agency",
+    "companyoutline": "A Digital Communications Agency based in London",
+    "startmonth": [
+      {
+        "name": "Nov"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Nov"
+      }
+    ],
+    "slug": {
+      "current": "the-good-agency"
+    },
+    "joblocation": [
+      {
+        "id": "-6cd395f2-801f-5f84-bad2-1b818a5f0ee2",
+        "name": "Remote (WFH)"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-182e8a5d-e1ad-5d35-96c2-6f04aef1649a",
+        "name": "2012"
+      }
+    ]
+  },
+  {
+    "id": "-683ad243-2ff6-5383-9914-32414d47a8f8",
+    "name": "Front-End Development",
+    "skillsapplied": "Hand coding HTML/CSS3 Using Notepad ++. Integrating and modifying the Jquery Gallerific content slider for additional interactivity such as location diagram identifiers and floor map navigation elements. Inline CSS for testing. Fully referencing a font into the theme for maximum browser compliance (IE9/chrome/Firefox/Safari). Additional iPad Testing was done via Ipadpeek which emulates accurate CSS rendering and screen size.",
+    "skillslearned": null,
+    "roleoverview": null,
+    "namecompany": "Karmarama",
+    "companyoutline": "Karmarama is an independently owned creative British advertising agency Skills",
+    "startmonth": [
+      {
+        "name": "Nov"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Nov"
+      }
+    ],
+    "slug": {
+      "current": "karmarama"
+    },
+    "joblocation": [
+      {
+        "id": "-d0eaed45-18e3-5093-b5ce-56556605b0c6",
+        "name": "Farringdon, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-182e8a5d-e1ad-5d35-96c2-6f04aef1649a",
+        "name": "2012"
+      }
+    ]
+  },
+  {
+    "id": "-f018ee2a-abfc-5ba7-a02f-8a489cc03c01",
+    "name": "Front-End Development",
+    "skillsapplied": "W3C standard HTML & CSS. Image replacement for form buttons gradients to ensure consistence branding across all browsers",
+    "skillslearned": null,
+    "roleoverview": "Brought in to the Agile team to work on producing Web Compliant markup for one of their gaming products. Focusing on Terms of Service & Legal disclosure content of one of their public facing websites.",
+    "namecompany": "Pokerstars",
+    "companyoutline": "A Digital Communications Agency based in London",
+    "startmonth": [
+      {
+        "name": "Sept"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Sept"
+      }
+    ],
+    "slug": {
+      "current": "pokerstars"
+    },
+    "joblocation": [
+      {
+        "id": "-589a0cd8-ccd3-5834-a2bd-2e9fb3e93f21",
+        "name": "Leicester Square, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-182e8a5d-e1ad-5d35-96c2-6f04aef1649a",
+        "name": "2012"
+      }
+    ]
+  },
+  {
+    "id": "-4b48feed-608b-5cb7-9004-795d2bee2459",
+    "name": "Front-End Development",
+    "skillsapplied": "Primarily setting up the theming/stylesheet directory to correspond with the local devsite. Using HTML & CSS Google Chrome's developer tool to test, and get sign off for implementation of proposed layout adjustments",
+    "skillslearned": null,
+    "roleoverview": "​",
+    "namecompany": "Dewynters",
+    "companyoutline": "Full service live arts and entertainment advertising agency",
+    "startmonth": [
+      {
+        "name": "Sept"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Sept"
+      }
+    ],
+    "slug": {
+      "current": "dewynters"
+    },
+    "joblocation": [
+      {
+        "id": "-589a0cd8-ccd3-5834-a2bd-2e9fb3e93f21",
+        "name": "Leicester Square, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-182e8a5d-e1ad-5d35-96c2-6f04aef1649a",
+        "name": "2012"
+      }
+    ]
+  },
+  {
+    "id": "-93bf5118-7c61-5226-8652-3f2391b6f253",
+    "name": "Front-End Development",
+    "skillsapplied": "Primarily I worked on coding (HTML/CSS) updates for client sites; CottonUSA (both English and localised Italian version), as well as providing documentation for Bandstands client Seller Property Group on how to use their Wordpress CMS. I also produced Wire Frame Topography for the development of Park House project that bandstand was involved in.",
+    "skillslearned": null,
+    "roleoverview": "Brought into the Creative team to maintain and complete Front-end client work in a variety of projects.",
+    "namecompany": "Bandstand",
+    "companyoutline": "Bandstand are a brand driven design and marketing agency based in London",
+    "startmonth": [
+      {
+        "name": "Aug"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Aug"
+      }
+    ],
+    "slug": {
+      "current": "bandstand"
+    },
+    "joblocation": [
+      {
+        "id": "-0cca4cc2-4c56-5d18-92ff-30f0011effbd",
+        "name": "Oxford Circus, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-182e8a5d-e1ad-5d35-96c2-6f04aef1649a",
+        "name": "2012"
+      }
+    ]
+  },
+  {
+    "id": "-1532a2e8-651e-5378-901f-2c647c4aa0c3",
+    "name": "Front-End Development",
+    "skillsapplied": "Hand coding in Notepad++, using browser testing/development tools such as Firebug/Chrome Developer tool for fluid layout scaling. jQuery was sourced specifically for toggling hidden configuration panel’s and for bespoke combo­box styling across IE and FF. Additionally CSS3 styles were sourced to add iPhone centric toggle/button sliders effects.",
+    "skillslearned": null,
+    "roleoverview": "Tasked with coding up and  Converting a static PhotoShop Design, into a responsive Front End prototype. Working alongside Their Front-End Team regarding testing and wider browser support where needed.",
+    "namecompany": " Bureau for Visual Affairs",
+    "companyoutline": "Bureau for Visual Affairs develops communication tools for businesses ",
+    "startmonth": [
+      {
+        "name": "April"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "April"
+      }
+    ],
+    "slug": {
+      "current": "bureau-for-visual-affairs"
+    },
+    "joblocation": [
+      {
+        "id": "-a0d8ed48-469c-5e8a-b204-a0eefb0dfd8a",
+        "name": "Southwark, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-182e8a5d-e1ad-5d35-96c2-6f04aef1649a",
+        "name": "2012"
+      }
+    ]
+  },
+  {
+    "id": "-4d8fcf5b-e6db-53fe-a31b-5bfc0ea39e6b",
+    "name": "Front-End Development",
+    "skillsapplied": "Using in Notepad++ in Hand coding HTML/HTML5 techniques and pushing for CSS3 standards when support was available. Referring to PSD' slices designs for initial layout/element sizes. Sourcing jQuery components for carousel functionality. Testing fluid layouts on a range of mobile and tablet devices.",
+    "skillslearned": null,
+    "roleoverview": "Brought into the Dev Team to create responsive HTML5  & CSS3 carousel components compliant with tablet/touch devices intended for inflight entertainment systems. Working to a tight deadline to be ready for a live demonstration hosted at convention based in mainland Europe.",
+    "namecompany": "Neutral",
+    "companyoutline": "Neutral specializes in integrated communication design and technology solutions",
+    "startmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "March"
+      }
+    ],
+    "slug": {
+      "current": "neutral"
+    },
+    "joblocation": [
+      {
+        "id": "-42470b09-9df4-51a1-88b2-6fab24e0949b",
+        "name": "Hoxton, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-182e8a5d-e1ad-5d35-96c2-6f04aef1649a",
+        "name": "2012"
+      }
+    ]
+  },
+  {
+    "id": "-3b51467e-7da2-5936-a7ce-d82bedd44878",
+    "name": "Front-End Development",
+    "skillsapplied": "Using Visual Studio to hand code HTML and CSS, working within the open sourced Umbraco CMS platform. Using Tortoise SVN for committing completed work to the project file repository.",
+    "skillslearned": null,
+    "roleoverview": "Brought into the Dev team  to work closely with Project Managers and Copywriters to produce Web Compliant (W3C) and browser compatible markup for one of their clients financial reporting systems. This high priority project goal was to be ready in time for the publishing of their client's annual financial figures year going live to the public.",
+    "namecompany": "Merchant Cantos",
+    "companyoutline": "​A ​UK­ based international Design and Communication Agency",
+    "startmonth": [
+      {
+        "name": "Feb"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Feb"
+      }
+    ],
+    "slug": {
+      "current": "merchant-cantos"
+    },
+    "joblocation": [
+      {
+        "id": "-383b6c1e-d14a-58d5-afbf-b40f48df6aea",
+        "name": "Holborn, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-182e8a5d-e1ad-5d35-96c2-6f04aef1649a",
+        "name": "2012"
+      }
+    ]
+  },
+  {
+    "id": "-2a4f1483-b441-5ca3-b32d-9ba5d7af0dad",
+    "name": "Front-End Development",
+    "skillsapplied": "Styling HTML/5 with CSS to <a href=\"https://www.w3.org/standards/\" title=\"click here to learn more about  W3C standards\" target=\"_blank\" rel=\"noopener noreferrer\">W3C standards</a>. Working to style content within the Wordpress SQL Loop calls, I.e. what Categories and what number of Posts (eg \"cat=3&showposts=5\") the PHP query should to display a custom Wordpress Page Template",
+    "skillslearned": null,
+    "roleoverview": "Theming Wordpress and configuring plugin functionality format layout for number of sites including but not limited to:  <a href=\"http://www.comparejuniorisa.com\" rel=\"noopener noreferrer\" title=\"click here to learn more about comparejuniorisa\" target=\"_blank\">comparejuniorisa.com</a> <a href=\"http://www.pensioncalculator.org\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"click here to learn more about pension calculator\">pensioncalculator.org</a>",
+    "namecompany": "iProspermedia",
+    "companyoutline": "A ​UK­ based international Design and Communication Agency",
+    "startmonth": [
+      {
+        "name": "Nov"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Feb"
+      }
+    ],
+    "slug": {
+      "current": "iprospermedia"
+    },
+    "joblocation": [
+      {
+        "id": "-b1487b8a-3af6-56fb-a879-0f746d6e03ce",
+        "name": "Moorgate, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-d47d146b-fc53-5f98-bdf5-591e770323de",
+        "name": "2011"
+      },
+      {
+        "id": "-182e8a5d-e1ad-5d35-96c2-6f04aef1649a",
+        "name": "2012"
+      }
+    ]
+  },
+  {
+    "id": "-bb95e865-f14c-58f2-aa3f-341c79cd8cfe",
+    "name": "Front-End Development",
+    "skillsapplied": "XHTML/CSS, W3C Accessibility techniques.  Using a CRM like <a href=\"https://www.campaignmonitor.com/\" title=\"click here to learn more about Campaign Monitor\" target=\"_blank\" rel=\"noopener noreferrer\">Campaign Monitor</a> to preview/test tweak customize and schedule Email Campaigns templates.",
+    "skillslearned": null,
+    "roleoverview": "Hand coding, testing and developing testable/browser compliant code for promotional campaigns (web & email)",
+    "namecompany": "Governor Technology Ltd",
+    "companyoutline": "An agile, independent web design and development company",
+    "startmonth": [
+      {
+        "name": "Feb"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Aug"
+      }
+    ],
+    "slug": {
+      "current": "governor-technology-ltd"
+    },
+    "joblocation": [
+      {
+        "id": "-a0d8ed48-469c-5e8a-b204-a0eefb0dfd8a",
+        "name": "Southwark, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-d47d146b-fc53-5f98-bdf5-591e770323de",
+        "name": "2011"
+      }
+    ]
+  },
+  {
+    "id": "-38263e3b-5aac-5328-95f1-112dd0c21f62",
+    "name": "Front-End Development",
+    "skillsapplied": "Remote Client Management, HTML/CSS for browser compatibility and knowledge of the WordPress back end PHP file/page structure for theme and plugin development for the front-end UI.",
+    "skillslearned": null,
+    "roleoverview": "Build a custom themed Portfolio based in Wordpress",
+    "namecompany": "Freelancer Portfolio Project",
+    "companyoutline": "A Freelancer specializing in video production",
+    "startmonth": [
+      {
+        "name": "Jan"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Feb"
+      }
+    ],
+    "slug": {
+      "current": "freelancer-portfolio-project"
+    },
+    "joblocation": [
+      {
+        "id": "-6cd395f2-801f-5f84-bad2-1b818a5f0ee2",
+        "name": "Remote (WFH)"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-d47d146b-fc53-5f98-bdf5-591e770323de",
+        "name": "2011"
+      }
+    ]
+  },
+  {
+    "id": "-52f74731-0e74-5095-b541-fad234ca9ae7",
+    "name": "Front-End Development",
+    "skillsapplied": "​Hand coding In Dreamweaver using HTML and CSS to update company and conference event newsletter templates. Photoshop was also used for finalizing event sponsor logos.",
+    "skillslearned": null,
+    "roleoverview": "Occasionally I was asked to Update live ASP pages(via Dreamweaver) with new content such as event information or new logo designs made from the print department. Responsibilities and tasks for the day varied as amendments are constantly reviewed and new jobs come through via on the companies intranet job bulletin board.",
+    "namecompany": "World Trade Group (WTG)",
+    "companyoutline": "A corporate events & media company",
+    "startmonth": [
+      {
+        "name": "Dec"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Dec"
+      }
+    ],
+    "slug": {
+      "current": "world-trade-group-wtg"
+    },
+    "joblocation": [
+      {
+        "id": "-a0d8ed48-469c-5e8a-b204-a0eefb0dfd8a",
+        "name": "Southwark, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-68340460-b690-5377-8470-a436d1531398",
+        "name": "2010"
+      }
+    ]
+  },
+  {
+    "id": "-72163969-3580-5903-a394-fc65fbcd30a5",
+    "name": "Front-End Development",
+    "skillsapplied": "Researching and collating Brand logo Meta information required for a product database. Researched logo information would be exported via XML into a Flash Application.",
+    "skillslearned": null,
+    "roleoverview": "Researching and collating Brand logo information required for product database. Researched logo information would be exported via XML into a Flash Application.",
+    "namecompany": "JWT (J Walter Thompson)",
+    "companyoutline": "JWT London is an integrated creative agency of international imagination.",
+    "startmonth": [
+      {
+        "name": "Oct"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Oct"
+      }
+    ],
+    "slug": {
+      "current": "jwt-j-walter-thompson"
+    },
+    "joblocation": [
+      {
+        "id": "-f013bc6a-1f06-5850-a2c5-a0be0215a3c4",
+        "name": "Knightsbridge, London"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-68340460-b690-5377-8470-a436d1531398",
+        "name": "2010"
+      }
+    ]
+  },
+  {
+    "id": "-ef801625-976d-5546-9bb0-be246f60cc08",
+    "name": "Front-End Developer",
+    "skillsapplied": "XHTML/CSS, SEO Friendly techniques, configuring Server­-side/Client-side scripting.",
+    "skillslearned": null,
+    "roleoverview": "Joined the Dev Team to refactor, improve mobile support, and fix UI/UX in component features based interpreted from the UAL Design System/Atomic Design System. Worked with Digital Design Lead and Back End Developers for sign off and platform integration",
+    "namecompany": "Digital Snowball",
+    "companyoutline": "London­ based media production company specializing in web design, corporate video production and digital marketing",
+    "startmonth": [
+      {
+        "name": "July"
+      }
+    ],
+    "endingmonth": [
+      {
+        "name": "Aug"
+      }
+    ],
+    "slug": {
+      "current": "digital-snowball"
+    },
+    "joblocation": [
+      {
+        "id": "-6cd395f2-801f-5f84-bad2-1b818a5f0ee2",
+        "name": "Remote (WFH)"
+      }
+    ],
+    "jobyear": [
+      {
+        "id": "-68340460-b690-5377-8470-a436d1531398",
+        "name": "2010"
+      }
+    ]
+  }
+]
