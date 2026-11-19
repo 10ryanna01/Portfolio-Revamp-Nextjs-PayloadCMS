@@ -1,7 +1,7 @@
 import type { Block, Field } from 'payload'
 
 import { linkGroup } from '../../fields/linkGroup'
-
+import { Locations } from '../../collections/Locations'
 const AddJobToTimeline: Field = {
   // ...
   name: 'addJobToTimeline',
@@ -37,7 +37,31 @@ const AddJobToTimeline: Field = {
       name: 'endingMonth',
       type: 'text',
     },
-    { name: 'jobLocation', type: 'text' },
+    // { name: 'jobLocation', type: 'text' },
+
+    {
+      name: 'jobLocation',
+      type: 'select',
+      options: [{ label: 'Remote', value: 'remote' }],
+      defaultValue: 'remote',
+      hasMany: true, // Set to true for multiple selections
+      admin: {
+        isClearable: true,
+      },
+    },
+
+    {
+      name: 'locations',
+      type: 'relationship',
+      relationTo: 'locations',
+      hasMany: true,
+    },
+    // Virtual field to display category titles
+    // {
+    //   name: 'locationTitles',
+    //   type: 'text',
+    //   virtual: 'locations.title', // Returns ['Tech', 'News', 'Updates']
+    // },
 
     // ...
   ],

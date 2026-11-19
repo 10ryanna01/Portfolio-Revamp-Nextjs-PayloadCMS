@@ -97,6 +97,10 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 <p>
                   <strong>Job Location:</strong> {job.jobLocation}
                 </p>
+                <p>
+                  <strong>Location Titles:</strong>{' '}
+                  {job.locations?.map((location: any) => location.title).join(', ')}
+                </p>
               </div>
             ))}
           </div>
