@@ -95,11 +95,29 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 </p>
 
                 <p>
-                  <strong>Job Location:</strong> {job.jobLocation}
+                  <strong>Job Location:</strong>{' '}
+                  {job.jobLocation ? job.jobLocation.join(', ') : 'No job location provided'}
                 </p>
                 <p>
                   <strong>Location Titles:</strong>{' '}
                   {job.locations?.map((location: any) => location.title).join(', ')}
+                </p>
+                <p>
+                  <strong>Job Month Start Dates:</strong>{' '}
+                  {job.jobMonthStartDate?.map((jobMonth: any) => jobMonth.title).join(', ')}
+                </p>
+
+                <p>
+                  <strong>Job Year Start Dates:</strong>{' '}
+                  {job.jobYearStartDate?.map((jobYear: any) => jobYear.title).join(', ')}
+                </p>
+                <p>
+                  <p>
+                    <strong>Job Month End Dates:</strong>{' '}
+                    {job.jobMonthEndDate?.map((jobMonth: any) => jobMonth.title).join(', ')}
+                  </p>
+                  <strong>Job Year End Dates:</strong>{' '}
+                  {job.jobYearEndDate?.map((jobYear: any) => jobYear.title).join(', ')}
                 </p>
               </div>
             ))}

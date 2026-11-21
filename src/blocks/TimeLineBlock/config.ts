@@ -1,7 +1,7 @@
-import type { Block, Field } from 'payload'
+import type { Block, CollectionSlug, Field } from 'payload'
 
 import { linkGroup } from '../../fields/linkGroup'
-import { Locations } from '../../collections/Locations'
+
 const AddJobToTimeline: Field = {
   // ...
   name: 'addJobToTimeline',
@@ -56,12 +56,39 @@ const AddJobToTimeline: Field = {
       relationTo: 'locations',
       hasMany: true,
     },
+
+    {
+      name: 'jobMonthStartDate',
+      type: 'relationship',
+      relationTo: 'jobMonthDate',
+      hasMany: true,
+    },
+    {
+      name: 'jobYearStartDate',
+      type: 'relationship',
+      relationTo: 'jobYearDate',
+      hasMany: true,
+    },
+
+    {
+      name: 'jobMonthEndDate',
+      type: 'relationship',
+      relationTo: 'jobMonthDate',
+      hasMany: true,
+    },
+
+    {
+      name: 'jobYearEndDate',
+      type: 'relationship',
+      relationTo: 'jobYearDate',
+      hasMany: true,
+    },
+
     // Virtual field to display category titles
-    // {
-    //   name: 'locationTitles',
-    //   type: 'text',
-    //   virtual: 'locations.title', // Returns ['Tech', 'News', 'Updates']
-    // },
+    // todo -- add these fields as  dynamic from custom collections
+    //  Job Year: test job year  eg: Job Years
+    // Start Month: test start month  eg: Job Calender month
+    // Ending Month: test Endingmonth  eg: Job Calender month
 
     // ...
   ],

@@ -4,6 +4,9 @@ import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
+import { JobTitles } from './collections/JobTitles'
+import { JobYearDate } from './collections/JobYearDate'
+import { JobMonthDate } from './collections/JobMonthDate'
 import { Categories } from './collections/Categories'
 import { Locations } from './collections/Locations'
 import { Media } from './collections/Media'
@@ -61,7 +64,17 @@ export default buildConfig({
   db: mongooseAdapter({
     url: process.env.DATABASE_URL || '',
   }),
-  collections: [Pages, Posts, Media, Categories, Locations, Users],
+  collections: [
+    Pages,
+    Posts,
+    Media,
+    Categories,
+    Locations,
+    Users,
+    JobTitles,
+    JobYearDate,
+    JobMonthDate,
+  ],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins,

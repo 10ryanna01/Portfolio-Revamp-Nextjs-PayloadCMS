@@ -73,6 +73,9 @@ export interface Config {
     categories: Category;
     locations: Location;
     users: User;
+    'job-titles': JobTitle;
+    jobYearDate: JobYearDate;
+    jobMonthDate: JobMonthDate;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -96,6 +99,9 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'job-titles': JobTitlesSelect<false> | JobTitlesSelect<true>;
+    jobYearDate: JobYearDateSelect<false> | JobYearDateSelect<true>;
+    jobMonthDate: JobMonthDateSelect<false> | JobMonthDateSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -799,6 +805,10 @@ export interface TimeLineBlock {
         endingMonth?: string | null;
         jobLocation?: 'remote'[] | null;
         locations?: (string | Location)[] | null;
+        jobMonthStartDate?: (string | JobMonthDate)[] | null;
+        jobYearStartDate?: (string | JobYearDate)[] | null;
+        jobMonthEndDate?: (string | JobMonthDate)[] | null;
+        jobYearEndDate?: (string | JobYearDate)[] | null;
         id?: string | null;
       }[]
     | null;
@@ -844,6 +854,51 @@ export interface TimeLineBlock {
  * via the `definition` "locations".
  */
 export interface Location {
+  id: string;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobMonthDate".
+ */
+export interface JobMonthDate {
+  id: string;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobYearDate".
+ */
+export interface JobYearDate {
+  id: string;
+  title: number;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-titles".
+ */
+export interface JobTitle {
   id: string;
   title: string;
   /**
@@ -1069,6 +1124,18 @@ export interface PayloadLockedDocument {
         value: string | User;
       } | null)
     | ({
+        relationTo: 'job-titles';
+        value: string | JobTitle;
+      } | null)
+    | ({
+        relationTo: 'jobYearDate';
+        value: string | JobYearDate;
+      } | null)
+    | ({
+        relationTo: 'jobMonthDate';
+        value: string | JobMonthDate;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: string | Redirect;
       } | null)
@@ -1283,6 +1350,10 @@ export interface TimeLineBlockSelect<T extends boolean = true> {
         endingMonth?: T;
         jobLocation?: T;
         locations?: T;
+        jobMonthStartDate?: T;
+        jobYearStartDate?: T;
+        jobMonthEndDate?: T;
+        jobYearEndDate?: T;
         id?: T;
       };
   timelineJSON?: T;
@@ -1482,6 +1553,39 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-titles_select".
+ */
+export interface JobTitlesSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobYearDate_select".
+ */
+export interface JobYearDateSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobMonthDate_select".
+ */
+export interface JobMonthDateSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

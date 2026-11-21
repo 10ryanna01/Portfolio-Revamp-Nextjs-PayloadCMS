@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "strict": true,
-    "baseUrl": ".",
+    // "baseUrl": ".",
     "esModuleInterop": true,
     "target": "ES2022",
     "lib": [
@@ -45,7 +45,7 @@
     "next.config.js",
     "next-sitemap.config.cjs",
     ".next/dev/types/**/*.ts",
- 
+
   ],
   "exclude": [
     "node_modules"
