@@ -73,7 +73,7 @@ export interface Config {
     categories: Category;
     locations: Location;
     users: User;
-    'job-titles': JobTitle;
+    jobtitlesposition: Jobtitlesposition;
     jobYearDate: JobYearDate;
     jobMonthDate: JobMonthDate;
     redirects: Redirect;
@@ -99,7 +99,7 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
-    'job-titles': JobTitlesSelect<false> | JobTitlesSelect<true>;
+    jobtitlesposition: JobtitlespositionSelect<false> | JobtitlespositionSelect<true>;
     jobYearDate: JobYearDateSelect<false> | JobYearDateSelect<true>;
     jobMonthDate: JobMonthDateSelect<false> | JobMonthDateSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -796,7 +796,7 @@ export interface Form {
 export interface TimeLineBlock {
   addJobToTimeline?:
     | {
-        position?: string | null;
+        jobTitleRole?: (string | Jobtitlesposition)[] | null;
         company?: string | null;
         roleOverview?: string | null;
         skillsApplied?: string | null;
@@ -851,6 +851,21 @@ export interface TimeLineBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobtitlesposition".
+ */
+export interface Jobtitlesposition {
+  id: string;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "locations".
  */
 export interface Location {
@@ -886,21 +901,6 @@ export interface JobMonthDate {
 export interface JobYearDate {
   id: string;
   title: number;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "job-titles".
- */
-export interface JobTitle {
-  id: string;
-  title: string;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -1124,8 +1124,8 @@ export interface PayloadLockedDocument {
         value: string | User;
       } | null)
     | ({
-        relationTo: 'job-titles';
-        value: string | JobTitle;
+        relationTo: 'jobtitlesposition';
+        value: string | Jobtitlesposition;
       } | null)
     | ({
         relationTo: 'jobYearDate';
@@ -1341,7 +1341,7 @@ export interface TimeLineBlockSelect<T extends boolean = true> {
   addJobToTimeline?:
     | T
     | {
-        position?: T;
+        jobTitleRole?: T;
         company?: T;
         roleOverview?: T;
         skillsApplied?: T;
@@ -1556,9 +1556,9 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "job-titles_select".
+ * via the `definition` "jobtitlesposition_select".
  */
-export interface JobTitlesSelect<T extends boolean = true> {
+export interface JobtitlespositionSelect<T extends boolean = true> {
   title?: T;
   generateSlug?: T;
   slug?: T;

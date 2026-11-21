@@ -5,7 +5,7 @@ import { authenticated } from '../access/authenticated'
 import { slugField } from 'payload'
 
 export const JobTitles: CollectionConfig = {
-  slug: 'job-titles',
+  slug: 'jobtitlesposition',
   access: {
     create: authenticated,
     delete: authenticated,

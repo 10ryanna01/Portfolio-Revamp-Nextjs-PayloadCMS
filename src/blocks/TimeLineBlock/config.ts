@@ -12,9 +12,15 @@ const AddJobToTimeline: Field = {
     plural: 'Add Jobs to Timeline',
   },
   fields: [
+    // {
+    //   name: 'position',
+    //   type: 'text',
+    // },
     {
-      name: 'position',
-      type: 'text',
+      name: 'jobTitleRole',
+      type: 'relationship',
+      relationTo: 'jobtitlesposition',
+      hasMany: true,
     },
     {
       name: 'company',

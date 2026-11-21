@@ -10,9 +10,11 @@ interface TimelineItem {
   id: string | number
   jobyear: Array<{ name: string }>
   name?: string
+  position?: string
   namecompany?: string
   roleoverview?: string
   skillsapplied?: string
+  jobTitleRole: Array<{ name: string | undefined }>
   startmonth?: Array<{ name: string | undefined }>
   endingmonth?: Array<{ name: string | undefined }>
   joblocation?: Array<{ name: string | undefined }>
@@ -68,30 +70,35 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
             {addJobToTimeline.map((job, index) => (
               <div key={index} className="mb-4">
                 <p>
-                  <strong>Position:</strong> {job.position}
+                  <strong>Position:</strong>{' '}
+                  {job.jobTitleRole?.map((role: any) => role?.title).join(', ')}
                 </p>
                 <p>
-                  <strong>Company:</strong> {job.company}
-                </p>
-
-                <p>
-                  <strong>Role Overview:</strong> {job.roleOverview}
+                  <strong>Company:</strong> {job.company ? job.company : 'No company provided'}
                 </p>
 
                 <p>
-                  <strong>Skills Applied:</strong> {job.skillsApplied}
+                  <strong>Role Overview:</strong>{' '}
+                  {job.roleOverview ? job.roleOverview : 'No role overview provided'}
                 </p>
 
                 <p>
-                  <strong>Job Year:</strong> {job.jobYear}
+                  <strong>Skills Applied:</strong>{' '}
+                  {job.skillsApplied ? job.skillsApplied : 'No skills applied provided'}
                 </p>
 
                 <p>
-                  <strong>Start Month:</strong> {job.startMonth}
+                  <strong>Job Year:</strong> {job.jobYear ? job.jobYear : 'No job year provided'}
                 </p>
 
                 <p>
-                  <strong>Ending Month:</strong> {job.endingMonth}
+                  <strong>Start Month:</strong>{' '}
+                  {job.startMonth ? job.startMonth : 'No start month provided'}
+                </p>
+
+                <p>
+                  <strong>Ending Month:</strong>{' '}
+                  {job.endingMonth ? job.endingMonth : 'No ending month provided'}
                 </p>
 
                 <p>
@@ -111,11 +118,12 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   <strong>Job Year Start Dates:</strong>{' '}
                   {job.jobYearStartDate?.map((jobYear: any) => jobYear.title).join(', ')}
                 </p>
+
                 <p>
-                  <p>
-                    <strong>Job Month End Dates:</strong>{' '}
-                    {job.jobMonthEndDate?.map((jobMonth: any) => jobMonth.title).join(', ')}
-                  </p>
+                  <strong>Job Month End Dates:</strong>{' '}
+                  {job.jobMonthEndDate?.map((jobMonth: any) => jobMonth.title).join(', ')}
+                </p>
+                <p>
                   <strong>Job Year End Dates:</strong>{' '}
                   {job.jobYearEndDate?.map((jobYear: any) => jobYear.title).join(', ')}
                 </p>
