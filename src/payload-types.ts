@@ -804,6 +804,21 @@ export interface TimeLineBlock {
         startMonth?: string | null;
         endingMonth?: string | null;
         jobLocation?: 'remote'[] | null;
+        additionalSkillsContent: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        };
         locations?: (string | Location)[] | null;
         jobMonthStartDate?: (string | JobMonthDate)[] | null;
         jobYearStartDate?: (string | JobYearDate)[] | null;
@@ -812,7 +827,7 @@ export interface TimeLineBlock {
         id?: string | null;
       }[]
     | null;
-  timelineJSON:
+  timelineJSON?:
     | {
         [k: string]: unknown;
       }
@@ -820,30 +835,6 @@ export interface TimeLineBlock {
     | string
     | number
     | boolean
-    | null;
-  links?:
-    | {
-        link: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: string | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: string | Post;
-              } | null);
-          url?: string | null;
-          label: string;
-          /**
-           * Choose how the link should be rendered.
-           */
-          appearance?: ('default' | 'outline') | null;
-        };
-        id?: string | null;
-      }[]
     | null;
   id?: string | null;
   blockName?: string | null;
@@ -1349,6 +1340,7 @@ export interface TimeLineBlockSelect<T extends boolean = true> {
         startMonth?: T;
         endingMonth?: T;
         jobLocation?: T;
+        additionalSkillsContent?: T;
         locations?: T;
         jobMonthStartDate?: T;
         jobYearStartDate?: T;
@@ -1357,21 +1349,6 @@ export interface TimeLineBlockSelect<T extends boolean = true> {
         id?: T;
       };
   timelineJSON?: T;
-  links?:
-    | T
-    | {
-        link?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
-              label?: T;
-              appearance?: T;
-            };
-        id?: T;
-      };
   id?: T;
   blockName?: T;
 }

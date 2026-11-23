@@ -1,6 +1,15 @@
-import type { Block, CollectionSlug, Field } from 'payload'
+import type { Block, Field, CollectionConfig } from 'payload'
 
 import { linkGroup } from '../../fields/linkGroup'
+
+import {
+  BlocksFeature,
+  FixedToolbarFeature,
+  InlineToolbarFeature,
+  lexicalEditor,
+  lexicalHTMLField,
+  InlineCodeFeature,
+} from '@payloadcms/richtext-lexical'
 
 const AddJobToTimeline: Field = {
   // ...
@@ -57,6 +66,23 @@ const AddJobToTimeline: Field = {
     },
 
     {
+      name: 'additionalSkillsContent',
+      type: 'richText',
+      editor: lexicalEditor({
+        features: ({ rootFeatures }) => {
+          return [
+            ...rootFeatures,
+            FixedToolbarFeature(),
+            InlineToolbarFeature(),
+            InlineCodeFeature(),
+          ]
+        },
+      }),
+      label: 'Add Additional Skills Content',
+      required: true,
+    },
+
+    {
       name: 'locations',
       type: 'relationship',
       relationTo: 'locations',
@@ -109,15 +135,15 @@ export const TimeLineBlock: Block = {
     {
       name: 'timelineJSON', // required
       type: 'json', // required
-      required: true,
+      // required: true,
     },
 
-    linkGroup({
-      appearances: ['default', 'outline'],
-      overrides: {
-        maxRows: 2,
-      },
-    }),
+    // linkGroup({
+    //   appearances: ['default', 'outline'],
+    //   overrides: {
+    //     maxRows: 1,
+    //   },
+    // }),
   ],
   labels: {
     plural: 'Timeline Block Label',

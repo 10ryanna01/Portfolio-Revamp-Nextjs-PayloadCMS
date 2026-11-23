@@ -1,8 +1,11 @@
 'use client'
 
+import type { TimeLineBlock as TimeLineBlockProps } from '@/payload-types'
+import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
+import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html'
 import React, { Activity, useState } from 'react'
 import DOMPurify from 'isomorphic-dompurify'
-import type { TimeLineBlock as TimeLineBlockProps } from '@/payload-types'
+import { RichText } from '@payloadcms/richtext-lexical/react'
 import './custom.scss'
 
 import TimelineDataFeed from './TimelineData.json'
@@ -14,6 +17,8 @@ interface TimelineItem {
   namecompany?: string
   roleoverview?: string
   skillsapplied?: string
+  additionalSkillsContent?: string
+  additionalSkillsContent_html?: string
   jobTitleRole: Array<{ name: string | undefined }>
   startmonth?: Array<{ name: string | undefined }>
   endingmonth?: Array<{ name: string | undefined }>
@@ -21,6 +26,12 @@ interface TimelineItem {
 }
 
 export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
+  const MyComponent = ({ data }: { data: any }) => {
+    const html = convertLexicalToHTML({ data })
+
+    return <div dangerouslySetInnerHTML={{ __html: html }} />
+  }
+
   const addJobToTimeline = props.addJobToTimeline || []
   // added user job data from  this components input fields
   const timelineJSON = props.timelineJSON as TimelineItem[]
@@ -33,6 +44,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   const [toggleOrder, setToggleOrder] = useState<any>('')
 
   // purify DOM is used so that HTML/links content in json feed is safe to render with dangerouslySetInnerHTML
+
   function SafeHTML({ content }: { content: string }) {
     const sanitizedContent = DOMPurify.sanitize(content, {
       USE_PROFILES: { html: true },
@@ -86,6 +98,12 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   <strong>Skills Applied:</strong>{' '}
                   {job.skillsApplied ? job.skillsApplied : 'No skills applied provided'}
                 </p>
+
+                <div>
+                  <strong>Additional Skills Content:</strong>
+
+                  <RichText data={job.additionalSkillsContent} />
+                </div>
 
                 <p>
                   <strong>Job Year:</strong> {job.jobYear ? job.jobYear : 'No job year provided'}
