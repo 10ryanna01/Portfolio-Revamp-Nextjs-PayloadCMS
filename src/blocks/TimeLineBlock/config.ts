@@ -1,5 +1,4 @@
 import type { Block, Field, CollectionConfig } from 'payload'
-
 import { linkGroup } from '../../fields/linkGroup'
 
 import {
@@ -12,61 +11,71 @@ import {
 } from '@payloadcms/richtext-lexical'
 
 const AddJobToTimeline: Field = {
-  // ...
   name: 'addJobToTimeline',
   type: 'array',
-  label: 'Add Job to Timeline',
+  label: 'Add Job to Timeline ',
   labels: {
-    singular: 'Add Job to Timeline',
     plural: 'Add Jobs to Timeline',
+    singular: 'Add Job ',
   },
+
   fields: [
-    // {
-    //   name: 'position',
-    //   type: 'text',
-    // },
     {
-      name: 'jobTitleRole',
-      type: 'relationship',
-      relationTo: 'jobtitlesposition',
-      hasMany: true,
+      type: 'row',
+      fields: [
+        {
+          name: 'jobTitleRole',
+          type: 'relationship',
+          relationTo: 'jobtitlesposition',
+          hasMany: true,
+          label: 'Job Title / Role',
+        },
+        {
+          name: 'company',
+          type: 'text',
+          label: 'Company Name',
+        },
+      ],
     },
     {
-      name: 'company',
-      type: 'text',
-    },
-    {
-      name: 'roleOverview',
-      type: 'text',
-    },
-    {
-      name: 'skillsApplied',
-      type: 'text',
-    },
-    {
-      name: 'jobYear',
-      type: 'text',
-    },
-    { name: 'startMonth', type: 'text' },
-    {
-      name: 'endingMonth',
-      type: 'text',
-    },
-    // { name: 'jobLocation', type: 'text' },
-
-    {
-      name: 'jobLocation',
-      type: 'select',
-      options: [{ label: 'Remote', value: 'remote' }],
-      defaultValue: 'remote',
-      hasMany: true, // Set to true for multiple selections
-      admin: {
-        isClearable: true,
-      },
+      type: 'row',
+      fields: [
+        {
+          name: 'jobMonthStartDate',
+          type: 'relationship',
+          relationTo: 'jobMonthDate',
+          hasMany: true,
+        },
+        {
+          name: 'jobYearStartDate',
+          type: 'relationship',
+          relationTo: 'jobYearDate',
+          hasMany: true,
+        },
+      ],
     },
 
     {
-      name: 'additionalSkillsContent',
+      type: 'row',
+      fields: [
+        {
+          name: 'jobMonthEndDate',
+          type: 'relationship',
+          relationTo: 'jobMonthDate',
+          hasMany: true,
+        },
+
+        {
+          name: 'jobYearEndDate',
+          type: 'relationship',
+          relationTo: 'jobYearDate',
+          hasMany: true,
+        },
+      ],
+    },
+
+    {
+      name: 'companyProfile',
       type: 'richText',
       editor: lexicalEditor({
         features: ({ rootFeatures }) => {
@@ -78,41 +87,55 @@ const AddJobToTimeline: Field = {
           ]
         },
       }),
-      label: 'Add Additional Skills Content',
-      required: true,
+      label: 'Add About Company Profile',
     },
+    {
+      name: 'roleOverview',
+      type: 'richText',
+      editor: lexicalEditor({
+        features: ({ rootFeatures }) => {
+          return [
+            ...rootFeatures,
+            FixedToolbarFeature(),
+            InlineToolbarFeature(),
+            InlineCodeFeature(),
+          ]
+        },
+      }),
+      label: 'Add Project Outline Content',
+    },
+    {
+      name: 'skillsApplied',
+      type: 'richText',
+      editor: lexicalEditor({
+        features: ({ rootFeatures }) => {
+          return [
+            ...rootFeatures,
+            FixedToolbarFeature(),
+            InlineToolbarFeature(),
+            InlineCodeFeature(),
+          ]
+        },
+      }),
+      label: 'Add Skills Applied Content',
+    },
+
+    // {
+    //   name: 'jobLocation',
+    //   type: 'select',
+    //   options: [{ label: 'Remote', value: 'remote' }],
+    //   defaultValue: 'remote',
+    //   hasMany: true, // Set to true for multiple selections
+    //   admin: {
+    //     isClearable: true,
+    //   },
+    // },
 
     {
       name: 'locations',
       type: 'relationship',
       relationTo: 'locations',
-      hasMany: true,
-    },
 
-    {
-      name: 'jobMonthStartDate',
-      type: 'relationship',
-      relationTo: 'jobMonthDate',
-      hasMany: true,
-    },
-    {
-      name: 'jobYearStartDate',
-      type: 'relationship',
-      relationTo: 'jobYearDate',
-      hasMany: true,
-    },
-
-    {
-      name: 'jobMonthEndDate',
-      type: 'relationship',
-      relationTo: 'jobMonthDate',
-      hasMany: true,
-    },
-
-    {
-      name: 'jobYearEndDate',
-      type: 'relationship',
-      relationTo: 'jobYearDate',
       hasMany: true,
     },
 
@@ -129,24 +152,20 @@ const AddJobToTimeline: Field = {
 export const TimeLineBlock: Block = {
   slug: 'timelinefeed',
   interfaceName: 'TimeLineBlock',
+
   fields: [
     AddJobToTimeline,
 
     {
       name: 'timelineJSON', // required
-      type: 'json', // required
-      // required: true,
+      type: 'json',
+      admin: {
+        description: 'Add your timeline JSON here',
+      }, // required
     },
-
-    // linkGroup({
-    //   appearances: ['default', 'outline'],
-    //   overrides: {
-    //     maxRows: 1,
-    //   },
-    // }),
   ],
   labels: {
-    plural: 'Timeline Block Label',
+    plural: ' Timeline Block Label',
     singular: 'Timeline Block Label',
   },
 }

@@ -798,13 +798,11 @@ export interface TimeLineBlock {
     | {
         jobTitleRole?: (string | Jobtitlesposition)[] | null;
         company?: string | null;
-        roleOverview?: string | null;
-        skillsApplied?: string | null;
-        jobYear?: string | null;
-        startMonth?: string | null;
-        endingMonth?: string | null;
-        jobLocation?: 'remote'[] | null;
-        additionalSkillsContent: {
+        jobMonthStartDate?: (string | JobMonthDate)[] | null;
+        jobYearStartDate?: (string | JobYearDate)[] | null;
+        jobMonthEndDate?: (string | JobMonthDate)[] | null;
+        jobYearEndDate?: (string | JobYearDate)[] | null;
+        companyProfile?: {
           root: {
             type: string;
             children: {
@@ -818,15 +816,44 @@ export interface TimeLineBlock {
             version: number;
           };
           [k: string]: unknown;
-        };
+        } | null;
+        roleOverview?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        skillsApplied?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
         locations?: (string | Location)[] | null;
-        jobMonthStartDate?: (string | JobMonthDate)[] | null;
-        jobYearStartDate?: (string | JobYearDate)[] | null;
-        jobMonthEndDate?: (string | JobMonthDate)[] | null;
-        jobYearEndDate?: (string | JobYearDate)[] | null;
         id?: string | null;
       }[]
     | null;
+  /**
+   * Add your timeline JSON here
+   */
   timelineJSON?:
     | {
         [k: string]: unknown;
@@ -845,21 +872,6 @@ export interface TimeLineBlock {
  * via the `definition` "jobtitlesposition".
  */
 export interface Jobtitlesposition {
-  id: string;
-  title: string;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "locations".
- */
-export interface Location {
   id: string;
   title: string;
   /**
@@ -892,6 +904,21 @@ export interface JobMonthDate {
 export interface JobYearDate {
   id: string;
   title: number;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "locations".
+ */
+export interface Location {
+  id: string;
+  title: string;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -1334,18 +1361,14 @@ export interface TimeLineBlockSelect<T extends boolean = true> {
     | {
         jobTitleRole?: T;
         company?: T;
-        roleOverview?: T;
-        skillsApplied?: T;
-        jobYear?: T;
-        startMonth?: T;
-        endingMonth?: T;
-        jobLocation?: T;
-        additionalSkillsContent?: T;
-        locations?: T;
         jobMonthStartDate?: T;
         jobYearStartDate?: T;
         jobMonthEndDate?: T;
         jobYearEndDate?: T;
+        companyProfile?: T;
+        roleOverview?: T;
+        skillsApplied?: T;
+        locations?: T;
         id?: T;
       };
   timelineJSON?: T;

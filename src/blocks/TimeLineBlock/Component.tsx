@@ -1,13 +1,11 @@
 'use client'
 
 import type { TimeLineBlock as TimeLineBlockProps } from '@/payload-types'
-import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
-import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html'
 import React, { Activity, useState } from 'react'
 import DOMPurify from 'isomorphic-dompurify'
 import { RichText } from '@payloadcms/richtext-lexical/react'
-import './custom.scss'
 
+import './custom.scss'
 import TimelineDataFeed from './TimelineData.json'
 interface TimelineItem {
   id: string | number
@@ -18,7 +16,7 @@ interface TimelineItem {
   roleoverview?: string
   skillsapplied?: string
   additionalSkillsContent?: string
-  additionalSkillsContent_html?: string
+
   jobTitleRole: Array<{ name: string | undefined }>
   startmonth?: Array<{ name: string | undefined }>
   endingmonth?: Array<{ name: string | undefined }>
@@ -26,12 +24,6 @@ interface TimelineItem {
 }
 
 export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
-  const MyComponent = ({ data }: { data: any }) => {
-    const html = convertLexicalToHTML({ data })
-
-    return <div dangerouslySetInnerHTML={{ __html: html }} />
-  }
-
   const addJobToTimeline = props.addJobToTimeline || []
   // added user job data from  this components input fields
   const timelineJSON = props.timelineJSON as TimelineItem[]
@@ -73,6 +65,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   console.log(toggleOrder, 'order is toggled')
 
   console.log(timelineJSON, 'timelineJSON object is loaded from the custom json field in payload')
+  console.table(addJobToTimeline)
   return (
     <div className="UI">
       <div className="container UI__timeline">
@@ -82,47 +75,35 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
             {addJobToTimeline.map((job, index) => (
               <div key={index} className="mb-4">
                 <p>
-                  <strong>Position:</strong>{' '}
+                  <strong>position:</strong>{' '}
                   {job.jobTitleRole?.map((role: any) => role?.title).join(', ')}
                 </p>
                 <p>
-                  <strong>Company:</strong> {job.company ? job.company : 'No company provided'}
-                </p>
-
-                <p>
-                  <strong>Role Overview:</strong>{' '}
-                  {job.roleOverview ? job.roleOverview : 'No role overview provided'}
-                </p>
-
-                <p>
-                  <strong>Skills Applied:</strong>{' '}
-                  {job.skillsApplied ? job.skillsApplied : 'No skills applied provided'}
+                  <strong>company:</strong> {job.company ? job.company : 'No company provided'}
                 </p>
 
                 <div>
-                  <strong>Additional Skills Content:</strong>
-
-                  <RichText data={job.additionalSkillsContent} />
+                  <strong>company profile:</strong>{' '}
+                  {job.companyProfile ? (
+                    <RichText data={job.companyProfile} />
+                  ) : (
+                    'No company profile provided'
+                  )}
+                </div>
+                <div>
+                  <strong>project outline:</strong>{' '}
+                  {job.roleOverview ? (
+                    <RichText data={job.roleOverview} />
+                  ) : (
+                    'No role overview provided'
+                  )}
                 </div>
 
-                <p>
-                  <strong>Job Year:</strong> {job.jobYear ? job.jobYear : 'No job year provided'}
-                </p>
+                <div>
+                  <strong>skills applied:</strong>
+                  {job.skillsApplied && <RichText data={job.skillsApplied} />}
+                </div>
 
-                <p>
-                  <strong>Start Month:</strong>{' '}
-                  {job.startMonth ? job.startMonth : 'No start month provided'}
-                </p>
-
-                <p>
-                  <strong>Ending Month:</strong>{' '}
-                  {job.endingMonth ? job.endingMonth : 'No ending month provided'}
-                </p>
-
-                <p>
-                  <strong>Job Location:</strong>{' '}
-                  {job.jobLocation ? job.jobLocation.join(', ') : 'No job location provided'}
-                </p>
                 <p>
                   <strong>Location Titles:</strong>{' '}
                   {job.locations?.map((location: any) => location.title).join(', ')}
