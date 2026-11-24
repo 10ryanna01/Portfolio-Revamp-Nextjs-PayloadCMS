@@ -21,6 +21,45 @@ const AddJobToTimeline: Field = {
 
   fields: [
     {
+      name: 'companyNameinfo',
+      type: 'text',
+      label: 'Company Name',
+    },
+
+    {
+      name: 'showExtraField',
+      label: 'Show Extra Field link',
+      type: 'checkbox',
+      defaultValue: false,
+    },
+    {
+      name: 'extraDetails',
+      type: 'text',
+      admin: {
+        condition: (data, siblingData) => {
+          return Boolean(siblingData?.showExtraField)
+        },
+      },
+    },
+    // {
+    //   name: 'value',
+    //   type: 'checkbox',
+    //   label: 'Value',
+    //   required: true,
+    //   admin: {
+    //     condition: (_, siblingData) => siblingData.type !== 'rvalue',
+    //   },
+    // },
+    // {
+    //   name: 'rvalue',
+    //   type: 'text',
+    //   label: 'Value',
+    //   admin: {
+    //     condition: (_, siblingData) => siblingData.type === 'rvalue',
+    //   },
+    // },
+
+    {
       type: 'row',
       fields: [
         {
@@ -73,6 +112,19 @@ const AddJobToTimeline: Field = {
         },
       ],
     },
+    linkGroup({
+      overrides: {
+        maxRows: 2,
+      },
+    }),
+
+    {
+      name: 'locations',
+      type: 'relationship',
+      relationTo: 'locations',
+
+      hasMany: true,
+    },
 
     {
       name: 'companyProfile',
@@ -118,25 +170,6 @@ const AddJobToTimeline: Field = {
         },
       }),
       label: 'Add Skills Applied Content',
-    },
-
-    // {
-    //   name: 'jobLocation',
-    //   type: 'select',
-    //   options: [{ label: 'Remote', value: 'remote' }],
-    //   defaultValue: 'remote',
-    //   hasMany: true, // Set to true for multiple selections
-    //   admin: {
-    //     isClearable: true,
-    //   },
-    // },
-
-    {
-      name: 'locations',
-      type: 'relationship',
-      relationTo: 'locations',
-
-      hasMany: true,
     },
 
     // Virtual field to display category titles

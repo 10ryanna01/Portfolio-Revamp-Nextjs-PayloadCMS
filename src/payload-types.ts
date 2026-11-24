@@ -796,12 +796,40 @@ export interface Form {
 export interface TimeLineBlock {
   addJobToTimeline?:
     | {
+        companyNameinfo?: string | null;
+        showExtraField?: boolean | null;
+        extraDetails?: string | null;
         jobTitleRole?: (string | Jobtitlesposition)[] | null;
         company?: string | null;
         jobMonthStartDate?: (string | JobMonthDate)[] | null;
         jobYearStartDate?: (string | JobYearDate)[] | null;
         jobMonthEndDate?: (string | JobMonthDate)[] | null;
         jobYearEndDate?: (string | JobYearDate)[] | null;
+        links?:
+          | {
+              link: {
+                type?: ('reference' | 'custom') | null;
+                newTab?: boolean | null;
+                reference?:
+                  | ({
+                      relationTo: 'pages';
+                      value: string | Page;
+                    } | null)
+                  | ({
+                      relationTo: 'posts';
+                      value: string | Post;
+                    } | null);
+                url?: string | null;
+                label: string;
+                /**
+                 * Choose how the link should be rendered.
+                 */
+                appearance?: ('default' | 'outline') | null;
+              };
+              id?: string | null;
+            }[]
+          | null;
+        locations?: (string | Location)[] | null;
         companyProfile?: {
           root: {
             type: string;
@@ -847,7 +875,6 @@ export interface TimeLineBlock {
           };
           [k: string]: unknown;
         } | null;
-        locations?: (string | Location)[] | null;
         id?: string | null;
       }[]
     | null;
@@ -1359,16 +1386,34 @@ export interface TimeLineBlockSelect<T extends boolean = true> {
   addJobToTimeline?:
     | T
     | {
+        companyNameinfo?: T;
+        showExtraField?: T;
+        extraDetails?: T;
         jobTitleRole?: T;
         company?: T;
         jobMonthStartDate?: T;
         jobYearStartDate?: T;
         jobMonthEndDate?: T;
         jobYearEndDate?: T;
+        links?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+            };
+        locations?: T;
         companyProfile?: T;
         roleOverview?: T;
         skillsApplied?: T;
-        locations?: T;
         id?: T;
       };
   timelineJSON?: T;

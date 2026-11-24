@@ -7,6 +7,7 @@ import { RichText } from '@payloadcms/richtext-lexical/react'
 
 import './custom.scss'
 import TimelineDataFeed from './TimelineData.json'
+import { Link } from '@payloadcms/ui'
 interface TimelineItem {
   id: string | number
   jobyear: Array<{ name: string }>
@@ -16,7 +17,7 @@ interface TimelineItem {
   roleoverview?: string
   skillsapplied?: string
   additionalSkillsContent?: string
-
+  links?: Array<{ url: string; label: string }>
   jobTitleRole: Array<{ name: string | undefined }>
   startmonth?: Array<{ name: string | undefined }>
   endingmonth?: Array<{ name: string | undefined }>
@@ -82,6 +83,30 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   <strong>company:</strong> {job.company ? job.company : 'No company provided'}
                 </p>
 
+                {job.showExtraField ? (
+                  <div>
+                    <Link
+                      href={job.extraDetails ? job.extraDetails : '#'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {job.companyNameinfo || 'No extra details provided'}
+                    </Link>
+                  </div>
+                ) : (
+                  job.companyNameinfo
+                )}
+
+                <div>
+                  <strong>Links:</strong>
+                  <Link
+                    href={job.links?.[0]?.link?.url || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {job.links?.[0]?.link?.label || 'No links provided'}
+                  </Link>
+                </div>
                 <div>
                   <strong>company profile:</strong>{' '}
                   {job.companyProfile ? (
