@@ -804,30 +804,6 @@ export interface TimeLineBlock {
         jobYearStartDate?: (string | JobYearDate)[] | null;
         jobMonthEndDate?: (string | JobMonthDate)[] | null;
         jobYearEndDate?: (string | JobYearDate)[] | null;
-        links?:
-          | {
-              link: {
-                type?: ('reference' | 'custom') | null;
-                newTab?: boolean | null;
-                reference?:
-                  | ({
-                      relationTo: 'pages';
-                      value: string | Page;
-                    } | null)
-                  | ({
-                      relationTo: 'posts';
-                      value: string | Post;
-                    } | null);
-                url?: string | null;
-                label: string;
-                /**
-                 * Choose how the link should be rendered.
-                 */
-                appearance?: ('default' | 'outline') | null;
-              };
-              id?: string | null;
-            }[]
-          | null;
         locations?: (string | Location)[] | null;
         companyProfile?: {
           root: {
@@ -1393,21 +1369,6 @@ export interface TimeLineBlockSelect<T extends boolean = true> {
         jobYearStartDate?: T;
         jobMonthEndDate?: T;
         jobYearEndDate?: T;
-        links?:
-          | T
-          | {
-              link?:
-                | T
-                | {
-                    type?: T;
-                    newTab?: T;
-                    reference?: T;
-                    url?: T;
-                    label?: T;
-                    appearance?: T;
-                  };
-              id?: T;
-            };
         locations?: T;
         companyProfile?: T;
         roleOverview?: T;

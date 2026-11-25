@@ -13,10 +13,10 @@ import {
 const AddJobToTimeline: Field = {
   name: 'addJobToTimeline',
   type: 'array',
-  label: 'Add Job to Timeline',
+  label: '  Job to Timeline',
   labels: {
-    singular: 'Slide',
-    plural: 'Slides',
+    singular: 'Job to Timeline',
+    plural: 'Jobs to Timeline',
   },
 
   admin: {
@@ -119,11 +119,11 @@ const AddJobToTimeline: Field = {
         },
       ],
     },
-    linkGroup({
-      overrides: {
-        maxRows: 2,
-      },
-    }),
+    // linkGroup({
+    //   overrides: {
+    //     maxRows: 2,
+    //   },
+    // }),
 
     {
       name: 'locations',
