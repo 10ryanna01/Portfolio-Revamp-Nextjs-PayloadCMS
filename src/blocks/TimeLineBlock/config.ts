@@ -13,66 +13,59 @@ import {
 const AddJobToTimeline: Field = {
   name: 'addJobToTimeline',
   type: 'array',
-  label: 'Add Job to Timeline ',
+  label: 'Add Job to Timeline',
   labels: {
-    plural: 'Add Jobs to Timeline',
-    singular: 'Add Job ',
+    singular: 'Slide',
+    plural: 'Slides',
+  },
+
+  admin: {
+    components: {
+      RowLabel: {
+        path: 'src/components/TimelineCustomRowLabel/TimelineCustomRowLabel.tsx#TimelineCustomRowLabel',
+      },
+    },
   },
 
   fields: [
     {
-      name: 'companyNameinfo',
-      type: 'text',
-      label: 'Company Name',
-    },
-
-    {
-      name: 'showExtraField',
-      label: 'Show Extra Field link',
-      type: 'checkbox',
-      defaultValue: false,
-    },
-    {
-      name: 'extraDetails',
-      type: 'text',
-      admin: {
-        condition: (data, siblingData) => {
-          return Boolean(siblingData?.showExtraField)
-        },
-      },
-    },
-    // {
-    //   name: 'value',
-    //   type: 'checkbox',
-    //   label: 'Value',
-    //   required: true,
-    //   admin: {
-    //     condition: (_, siblingData) => siblingData.type !== 'rvalue',
-    //   },
-    // },
-    // {
-    //   name: 'rvalue',
-    //   type: 'text',
-    //   label: 'Value',
-    //   admin: {
-    //     condition: (_, siblingData) => siblingData.type === 'rvalue',
-    //   },
-    // },
-
-    {
       type: 'row',
       fields: [
+        {
+          name: 'companyNameinfo',
+          type: 'text',
+          label: 'Company Name',
+        },
         {
           name: 'jobTitleRole',
           type: 'relationship',
           relationTo: 'jobtitlesposition',
-          hasMany: true,
-          label: 'Job Title / Role',
+          hasMany: false,
+          label: 'Job Title  Role',
+        },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'showExtraField',
+          label: 'Add Link to Company Name',
+          type: 'checkbox',
+
+          defaultValue: false,
         },
         {
-          name: 'company',
+          name: 'extraDetails',
           type: 'text',
-          label: 'Company Name',
+          label: 'Link to Company Name',
+
+          admin: {
+            condition: (_, siblingData) => {
+              return Boolean(siblingData?.showExtraField)
+            },
+            width: '100%',
+          },
         },
       ],
     },
@@ -84,12 +77,19 @@ const AddJobToTimeline: Field = {
           type: 'relationship',
           relationTo: 'jobMonthDate',
           hasMany: true,
+          admin: {
+            allowEdit: false,
+            allowCreate: false,
+          },
         },
         {
           name: 'jobYearStartDate',
           type: 'relationship',
           relationTo: 'jobYearDate',
           hasMany: true,
+          admin: {
+            allowEdit: false,
+          },
         },
       ],
     },
@@ -102,6 +102,10 @@ const AddJobToTimeline: Field = {
           type: 'relationship',
           relationTo: 'jobMonthDate',
           hasMany: true,
+          admin: {
+            allowEdit: false,
+            allowCreate: false,
+          },
         },
 
         {
@@ -109,6 +113,9 @@ const AddJobToTimeline: Field = {
           type: 'relationship',
           relationTo: 'jobYearDate',
           hasMany: true,
+          admin: {
+            allowEdit: false,
+          },
         },
       ],
     },
@@ -122,7 +129,10 @@ const AddJobToTimeline: Field = {
       name: 'locations',
       type: 'relationship',
       relationTo: 'locations',
-
+      admin: {
+        allowEdit: false,
+        allowCreate: false,
+      },
       hasMany: true,
     },
 
@@ -171,14 +181,6 @@ const AddJobToTimeline: Field = {
       }),
       label: 'Add Skills Applied Content',
     },
-
-    // Virtual field to display category titles
-    // todo -- add these fields as  dynamic from custom collections
-    //  Job Year: test job year  eg: Job Years
-    // Start Month: test start month  eg: Job Calender month
-    // Ending Month: test Endingmonth  eg: Job Calender month
-
-    // ...
   ],
 }
 

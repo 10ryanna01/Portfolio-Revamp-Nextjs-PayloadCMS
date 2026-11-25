@@ -18,7 +18,7 @@ interface TimelineItem {
   skillsapplied?: string
   additionalSkillsContent?: string
   links?: Array<{ url: string; label: string }>
-  jobTitleRole: Array<{ name: string | undefined }>
+  jobTitleRole?: { title: string }
   startmonth?: Array<{ name: string | undefined }>
   endingmonth?: Array<{ name: string | undefined }>
   joblocation?: Array<{ name: string | undefined }>
@@ -77,10 +77,13 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
               <div key={index} className="mb-4">
                 <p>
                   <strong>position:</strong>{' '}
-                  {job.jobTitleRole?.map((role: any) => role?.title).join(', ')}
+                  {typeof job.jobTitleRole === 'object'
+                    ? job.jobTitleRole?.title
+                    : job.jobTitleRole}
                 </p>
                 <p>
-                  <strong>company:</strong> {job.company ? job.company : 'No company provided'}
+                  <strong>company:</strong>{' '}
+                  {job.companyNameinfo ? job.companyNameinfo : 'No company provided'}
                 </p>
 
                 {job.showExtraField ? (

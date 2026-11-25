@@ -797,10 +797,9 @@ export interface TimeLineBlock {
   addJobToTimeline?:
     | {
         companyNameinfo?: string | null;
+        jobTitleRole?: (string | null) | Jobtitlesposition;
         showExtraField?: boolean | null;
         extraDetails?: string | null;
-        jobTitleRole?: (string | Jobtitlesposition)[] | null;
-        company?: string | null;
         jobMonthStartDate?: (string | JobMonthDate)[] | null;
         jobYearStartDate?: (string | JobYearDate)[] | null;
         jobMonthEndDate?: (string | JobMonthDate)[] | null;
@@ -1387,10 +1386,9 @@ export interface TimeLineBlockSelect<T extends boolean = true> {
     | T
     | {
         companyNameinfo?: T;
+        jobTitleRole?: T;
         showExtraField?: T;
         extraDetails?: T;
-        jobTitleRole?: T;
-        company?: T;
         jobMonthStartDate?: T;
         jobYearStartDate?: T;
         jobMonthEndDate?: T;
