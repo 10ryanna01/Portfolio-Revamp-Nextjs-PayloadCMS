@@ -33,11 +33,12 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   // TODO put this object into state into state to use filltering
 
   const [isUserGeneratedJson, setIsUserGeneratedJson] = useState(false)
+  // const [state, setState] = useState(TimelineDataFeed)
   const [state, setState] = useState(TimelineDataFeed)
+  const [jobState, setJobState] = useState(addJobToTimeline)
   const [toggleOrder, setToggleOrder] = useState<any>('')
 
   // purify DOM is used so that HTML/links content in json feed is safe to render with dangerouslySetInnerHTML
-
   function SafeHTML({ content }: { content: string }) {
     const sanitizedContent = DOMPurify.sanitize(content, {
       USE_PROFILES: { html: true },
@@ -51,16 +52,21 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
     )
   }
 
-  const handleSortByYear = (type: any) => {
-    const listData = [...state]
-    if (type === 'byAsc') {
-      listData.sort((a, b) => Number(a.jobyear[0].name) - Number(b.jobyear[0].name))
-    }
-    if (type === 'byDec') {
-      listData.sort((a, b) => Number(b.jobyear[0].name) - Number(a.jobyear[0].name))
-    }
-
-    setState(listData)
+  const handleSortByYear = (type: 'byAsc' | 'byDec') => {
+    const direction = type === 'byAsc' ? 1 : -1
+    setState((items) =>
+      [...items].sort(
+        (a, b) => direction * (Number(a.jobyear[0]?.name) - Number(b.jobyear[0]?.name)),
+      ),
+    )
+    setJobState((jobs) => {
+      const getYear = (job: (typeof jobs)[number]) => {
+        const year = job.jobYearStartDate?.[0]
+        return Number(typeof year === 'string' ? year : year?.title)
+      }
+      return [...jobs].sort((a, b) => direction * (getYear(a) - getYear(b)))
+    })
+    setToggleOrder('')
   }
 
   console.log(toggleOrder, 'order is toggled')
@@ -71,91 +77,108 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
     <div className="UI">
       <div className="container UI__timeline">
         {addJobToTimeline.length > 0 && (
+          <div>
+            <h2>Jobs</h2>
+            {addJobToTimeline
+              .filter(
+                (item, index, self) =>
+                  self.findIndex((i) => i.jobYearStartDate?.[0] === item.jobYearStartDate?.[0]) ===
+                  index,
+              )
+              .map((job) => {
+                const year = job.jobYearStartDate?.[0]
+                return typeof year === 'string' ? year : year?.title || 'N/A'
+              })
+              .join(', ')}
+          </div>
+        )}
+        <select value={toggleOrder} onChange={(e) => setToggleOrder(e.target.value)}>
+          <option value={`${''}`}>All</option>
+          <option value="2010">2010</option>
+          <option value="2011">2011</option>
+        </select>
+        {jobState.length > 0 && (
           <div className="border-2 border-blue-500 p-4 mb-4">
             <h2 className="text-xl font-bold mb-2">Add Job to Timeline</h2>
-            {addJobToTimeline.map((job, index) => (
-              <div key={index} className="mb-4">
-                <p>
-                  <strong>position:</strong>{' '}
-                  {typeof job.jobTitleRole === 'object'
-                    ? job.jobTitleRole?.title
-                    : job.jobTitleRole}
-                </p>
-                <p>
-                  <strong>company:</strong>{' '}
-                  {job.companyNameinfo ? job.companyNameinfo : 'No company provided'}
-                </p>
+            {jobState
+              .filter((job) => {
+                const year = job.jobYearStartDate?.[0]
+                const yearValue = typeof year === 'string' ? year : year?.title
+                return yearValue ? String(yearValue).includes(toggleOrder) : true
+              })
+              .map((job, index) => (
+                <div key={index} className="mb-4">
+                  <p>
+                    <strong>position:</strong>{' '}
+                    {typeof job.jobTitleRole === 'object'
+                      ? job.jobTitleRole?.title
+                      : job.jobTitleRole}
+                  </p>
+                  <p>
+                    <strong>company:</strong>{' '}
+                    {job.companyNameinfo ? job.companyNameinfo : 'No company provided'}
+                  </p>
 
-                {job.showExtraField ? (
+                  {job.showExtraField ? (
+                    <div>
+                      <Link
+                        href={job.extraDetails ? job.extraDetails : '#'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {job.companyNameinfo || 'No extra details provided'}
+                      </Link>
+                    </div>
+                  ) : (
+                    job.companyNameinfo
+                  )}
+
                   <div>
-                    <Link
-                      href={job.extraDetails ? job.extraDetails : '#'}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {job.companyNameinfo || 'No extra details provided'}
-                    </Link>
+                    <strong>company profile:</strong>{' '}
+                    {job.companyProfile ? (
+                      <RichText data={job.companyProfile} />
+                    ) : (
+                      'No company profile provided'
+                    )}
                   </div>
-                ) : (
-                  job.companyNameinfo
-                )}
+                  <div>
+                    <strong>project outline:</strong>{' '}
+                    {job.roleOverview ? (
+                      <RichText data={job.roleOverview} />
+                    ) : (
+                      'No role overview provided'
+                    )}
+                  </div>
 
-                <div>
-                  <strong>Links:</strong>
-                  <Link
-                    href={job.links?.[0]?.link?.url || '#'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {job.links?.[0]?.link?.label || 'No links provided'}
-                  </Link>
+                  <div>
+                    <strong>skills applied:</strong>
+                    {job.skillsApplied && <RichText data={job.skillsApplied} />}
+                  </div>
+
+                  <p>
+                    <strong>Location Titles:</strong>{' '}
+                    {job.locations?.map((location: any) => location.title).join(', ')}
+                  </p>
+                  <p>
+                    <strong>Job Month Start Dates:</strong>{' '}
+                    {job.jobMonthStartDate?.map((jobMonth: any) => jobMonth.title).join(', ')}
+                  </p>
+
+                  <p>
+                    <strong>Job Year Start Dates:</strong>{' '}
+                    {job.jobYearStartDate?.map((jobYear: any) => jobYear.title).join(', ')}
+                  </p>
+
+                  <p>
+                    <strong>Job Month End Dates:</strong>{' '}
+                    {job.jobMonthEndDate?.map((jobMonth: any) => jobMonth.title).join(', ')}
+                  </p>
+                  <p>
+                    <strong>Job Year End Dates:</strong>{' '}
+                    {job.jobYearEndDate?.map((jobYear: any) => jobYear.title).join(', ')}
+                  </p>
                 </div>
-                <div>
-                  <strong>company profile:</strong>{' '}
-                  {job.companyProfile ? (
-                    <RichText data={job.companyProfile} />
-                  ) : (
-                    'No company profile provided'
-                  )}
-                </div>
-                <div>
-                  <strong>project outline:</strong>{' '}
-                  {job.roleOverview ? (
-                    <RichText data={job.roleOverview} />
-                  ) : (
-                    'No role overview provided'
-                  )}
-                </div>
-
-                <div>
-                  <strong>skills applied:</strong>
-                  {job.skillsApplied && <RichText data={job.skillsApplied} />}
-                </div>
-
-                <p>
-                  <strong>Location Titles:</strong>{' '}
-                  {job.locations?.map((location: any) => location.title).join(', ')}
-                </p>
-                <p>
-                  <strong>Job Month Start Dates:</strong>{' '}
-                  {job.jobMonthStartDate?.map((jobMonth: any) => jobMonth.title).join(', ')}
-                </p>
-
-                <p>
-                  <strong>Job Year Start Dates:</strong>{' '}
-                  {job.jobYearStartDate?.map((jobYear: any) => jobYear.title).join(', ')}
-                </p>
-
-                <p>
-                  <strong>Job Month End Dates:</strong>{' '}
-                  {job.jobMonthEndDate?.map((jobMonth: any) => jobMonth.title).join(', ')}
-                </p>
-                <p>
-                  <strong>Job Year End Dates:</strong>{' '}
-                  {job.jobYearEndDate?.map((jobYear: any) => jobYear.title).join(', ')}
-                </p>
-              </div>
-            ))}
+              ))}
           </div>
         )}
 
