@@ -79,24 +79,33 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
         {addJobToTimeline.length > 0 && (
           <div>
             <h2>Jobs</h2>
-            {addJobToTimeline
-              .filter(
-                (item, index, self) =>
-                  self.findIndex((i) => i.jobYearStartDate?.[0] === item.jobYearStartDate?.[0]) ===
-                  index,
-              )
-              .map((job) => {
-                const year = job.jobYearStartDate?.[0]
-                return typeof year === 'string' ? year : year?.title || 'N/A'
-              })
-              .join(', ')}
+
+            <select value={toggleOrder} onChange={(e) => setToggleOrder(e.target.value)}>
+              <option value={`${''}`}>All</option>
+              {addJobToTimeline
+                .filter(
+                  (item, index, self) =>
+                    self.findIndex(
+                      (i) => i.jobYearStartDate?.[0] === item.jobYearStartDate?.[0],
+                    ) === index,
+                )
+                .map((job) => {
+                  const year = job.jobYearStartDate?.[0]
+                  return typeof year === 'string' ? year : year?.title || 'N/A'
+                })
+                .map((year) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
+            </select>
           </div>
         )}
-        <select value={toggleOrder} onChange={(e) => setToggleOrder(e.target.value)}>
+        {/* <select value={toggleOrder} onChange={(e) => setToggleOrder(e.target.value)}>
           <option value={`${''}`}>All</option>
           <option value="2010">2010</option>
           <option value="2011">2011</option>
-        </select>
+        </select> */}
         {jobState.length > 0 && (
           <div className="border-2 border-blue-500 p-4 mb-4">
             <h2 className="text-xl font-bold mb-2">Add Job to Timeline</h2>
