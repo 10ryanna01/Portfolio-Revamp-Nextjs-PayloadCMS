@@ -37,6 +37,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   const [state, setState] = useState(TimelineDataFeed)
   const [jobState, setJobState] = useState(addJobToTimeline)
   const [toggleOrder, setToggleOrder] = useState<any>('')
+  const [yearRange, setYearRange] = useState('')
 
   // purify DOM is used so that HTML/links content in json feed is safe to render with dangerouslySetInnerHTML
   function SafeHTML({ content }: { content: string }) {
@@ -69,19 +70,44 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
     setToggleOrder('')
   }
 
+  const toggleYearRanges = (value: string) => {
+    setYearRange(value)
+    setJobState(
+      value === ''
+        ? addJobToTimeline
+        : addJobToTimeline.filter((job) => {
+            const year = job.jobYearStartDate?.[0]
+            const yearValue = typeof year === 'string' ? year : year?.title
+            if (!yearValue || !Number.isFinite(Number(yearValue))) return false
+
+            if (value === 'mid') {
+              return Number(yearValue) >= 2015 && Number(yearValue) < 2020
+            }
+            if (value === 'late') {
+              return Number(yearValue) >= 2020
+            }
+            if (value === 'early') {
+              return Number(yearValue) < 2015
+            }
+            return false
+          }),
+    )
+  }
+
   console.log(toggleOrder, 'order is toggled')
 
   console.log(timelineJSON, 'timelineJSON object is loaded from the custom json field in payload')
   console.table(addJobToTimeline)
+
   return (
     <div className="UI">
       <div className="container UI__timeline">
         {addJobToTimeline.length > 0 && (
           <div>
             <h2>Jobs</h2>
-
             <select value={toggleOrder} onChange={(e) => setToggleOrder(e.target.value)}>
               <option value={`${''}`}>All</option>
+
               {addJobToTimeline
                 .filter(
                   (item, index, self) =>
@@ -98,6 +124,12 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                     {year}
                   </option>
                 ))}
+            </select>
+            <select value={yearRange} onChange={(e) => toggleYearRanges(e.target.value)}>
+              <option value={`${''}`}>All</option>
+              <option value="early">Before 2015</option>
+              <option value="mid">2015 - 2019</option>
+              <option value="late">2020 and later</option>
             </select>
           </div>
         )}
