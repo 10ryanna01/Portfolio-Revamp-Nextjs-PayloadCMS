@@ -73,26 +73,34 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
 
   const toggleYearRanges = (value: string) => {
     setYearRange(value)
-    setJobState(
-      value === ''
-        ? addJobToTimeline
-        : addJobToTimeline.filter((job) => {
-            const year = job.jobYearStartDate?.[0]
-            const yearValue = typeof year === 'string' ? year : year?.title
-            if (!yearValue || !Number.isFinite(Number(yearValue))) return false
+    setJobState(() => {
+      if (value === '') return addJobToTimeline
+      const filteredJobs = addJobToTimeline.filter((job) => {
+        const year = job.jobYearStartDate?.[0]
+        const yearValue = typeof year === 'string' ? year : year?.title
 
-            if (value === 'mid') {
-              return Number(yearValue) >= 2015 && Number(yearValue) < 2020
-            }
-            if (value === 'late') {
-              return Number(yearValue) >= 2020
-            }
-            if (value === 'early') {
-              return Number(yearValue) < 2015
-            }
-            return false
-          }),
-    )
+        if (!yearValue || !Number.isFinite(Number(yearValue))) return false
+
+        if (value === 'mid') {
+          return Number(yearValue) >= 2015 && Number(yearValue) < 2020
+        }
+        if (value === 'late') {
+          return Number(yearValue) >= 2020
+        }
+        if (value === 'early') {
+          return Number(yearValue) < 2015
+        }
+        return false
+      })
+      if (value === 'mid' || value === 'late' || value === 'early') {
+        const getYear = (job: (typeof filteredJobs)[number]) => {
+          const year = job.jobYearStartDate?.[0]
+          return Number(typeof year === 'string' ? year : year?.title)
+        }
+        filteredJobs.sort((a, b) => getYear(b) - getYear(a))
+      }
+      return filteredJobs
+    })
   }
 
   const toggleLocationRanges = (value: string) => {
@@ -192,7 +200,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
               })
               .map((job, index) => (
                 // start card
-
+                //TODO add tool tip on load "scroll to go back in time"
                 <div key={index} className="job-card">
                   <div className="name">
                     <h1>
