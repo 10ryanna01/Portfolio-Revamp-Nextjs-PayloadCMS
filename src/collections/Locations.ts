@@ -21,6 +21,16 @@ export const Locations: CollectionConfig = {
       type: 'text',
       required: true,
     },
+    {
+      name: 'locationZone',
+      type: 'text',
+      maxLength: 1,
+      defaultValue: 'R',
+      admin: {
+        description:
+          'Tooltip: insert zones 1 through 8 for London, or R for Remote, and I for international',
+      },
+    },
     slugField({
       position: undefined,
     }),

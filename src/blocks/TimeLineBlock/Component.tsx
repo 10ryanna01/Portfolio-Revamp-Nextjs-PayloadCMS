@@ -104,7 +104,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   console.log(toggleOrder, 'order is toggled')
 
   console.log(timelineJSON, 'timelineJSON object is loaded from the custom json field in payload')
-  console.table(addJobToTimeline)
+  console.log(addJobToTimeline)
 
   return (
     <div className="UI">
@@ -170,6 +170,8 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   <div className="location">
                     <strong>location: </strong>
                     {job.locations?.map((location: any) => location.title).join(', ')}
+                    <strong>zone: </strong>
+                    {job.locations?.map((location: any) => location.locationZone).join(', ')}
                   </div>
 
                   <div className="date">

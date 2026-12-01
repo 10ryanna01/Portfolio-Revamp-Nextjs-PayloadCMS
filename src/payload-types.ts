@@ -73,7 +73,7 @@ export interface Config {
     categories: Category;
     locations: Location;
     users: User;
-    jobtitlesposition: Jobtitlesposition;
+    jobTitlesPosition: JobTitlesPosition;
     jobYearDate: JobYearDate;
     jobMonthDate: JobMonthDate;
     redirects: Redirect;
@@ -99,7 +99,7 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
-    jobtitlesposition: JobtitlespositionSelect<false> | JobtitlespositionSelect<true>;
+    jobTitlesPosition: JobTitlesPositionSelect<false> | JobTitlesPositionSelect<true>;
     jobYearDate: JobYearDateSelect<false> | JobYearDateSelect<true>;
     jobMonthDate: JobMonthDateSelect<false> | JobMonthDateSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -797,7 +797,7 @@ export interface TimeLineBlock {
   addJobToTimeline?:
     | {
         companyNameinfo?: string | null;
-        jobTitleRole?: (string | null) | Jobtitlesposition;
+        jobTitleRole?: (string | null) | JobTitlesPosition;
         showExtraField?: boolean | null;
         extraDetails?: string | null;
         jobMonthStartDate?: (string | JobMonthDate)[] | null;
@@ -871,9 +871,9 @@ export interface TimeLineBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "jobtitlesposition".
+ * via the `definition` "jobTitlesPosition".
  */
-export interface Jobtitlesposition {
+export interface JobTitlesPosition {
   id: string;
   title: string;
   /**
@@ -921,6 +921,10 @@ export interface JobYearDate {
 export interface Location {
   id: string;
   title: string;
+  /**
+   * Tooltip: insert zones 1 through 8 for London, or R for Remote, and I for international
+   */
+  locationZone?: string | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -1144,8 +1148,8 @@ export interface PayloadLockedDocument {
         value: string | User;
       } | null)
     | ({
-        relationTo: 'jobtitlesposition';
-        value: string | Jobtitlesposition;
+        relationTo: 'jobTitlesPosition';
+        value: string | JobTitlesPosition;
       } | null)
     | ({
         relationTo: 'jobYearDate';
@@ -1530,6 +1534,7 @@ export interface CategoriesSelect<T extends boolean = true> {
  */
 export interface LocationsSelect<T extends boolean = true> {
   title?: T;
+  locationZone?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
@@ -1560,9 +1565,9 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "jobtitlesposition_select".
+ * via the `definition` "jobTitlesPosition_select".
  */
-export interface JobtitlespositionSelect<T extends boolean = true> {
+export interface JobTitlesPositionSelect<T extends boolean = true> {
   title?: T;
   generateSlug?: T;
   slug?: T;

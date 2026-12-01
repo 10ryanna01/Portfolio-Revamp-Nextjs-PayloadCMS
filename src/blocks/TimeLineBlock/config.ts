@@ -39,7 +39,7 @@ const AddJobToTimeline: Field = {
         {
           name: 'jobTitleRole',
           type: 'relationship',
-          relationTo: 'jobtitlesposition',
+          relationTo: 'jobTitlesPosition',
           hasMany: false,
           label: 'Job Title  Role',
         },
