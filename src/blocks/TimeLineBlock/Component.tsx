@@ -94,6 +94,13 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
     )
   }
 
+  const listUniqueYears = addJobToTimeline
+    .map((job) => {
+      const year = job.jobYearStartDate?.[0]
+      return typeof year === 'string' ? year : year?.title || 'N/A'
+    })
+    .filter((year, index, self) => self.indexOf(year) === index)
+
   console.log(toggleOrder, 'order is toggled')
 
   console.log(timelineJSON, 'timelineJSON object is loaded from the custom json field in payload')
@@ -107,23 +114,11 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
             <h2>Jobs</h2>
             <select value={toggleOrder} onChange={(e) => setToggleOrder(e.target.value)}>
               <option value={`${''}`}>All</option>
-
-              {addJobToTimeline
-                .filter(
-                  (item, index, self) =>
-                    self.findIndex(
-                      (i) => i.jobYearStartDate?.[0] === item.jobYearStartDate?.[0],
-                    ) === index,
-                )
-                .map((job) => {
-                  const year = job.jobYearStartDate?.[0]
-                  return typeof year === 'string' ? year : year?.title || 'N/A'
-                })
-                .map((year) => (
-                  <option key={year} value={year}>
-                    {year}
-                  </option>
-                ))}
+              {listUniqueYears.map((year) => (
+                <option key={year} value={year}>
+                  {year}
+                </option>
+              ))}
             </select>
             <select value={yearRange} onChange={(e) => toggleYearRanges(e.target.value)}>
               <option value={`${''}`}>All</option>
@@ -133,11 +128,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
             </select>
           </div>
         )}
-        {/* <select value={toggleOrder} onChange={(e) => setToggleOrder(e.target.value)}>
-          <option value={`${''}`}>All</option>
-          <option value="2010">2010</option>
-          <option value="2011">2011</option>
-        </select> */}
+
         {jobState.length > 0 && (
           <div className="border-2 border-blue-500 p-4 mb-4">
             <h2 className="text-xl font-bold mb-2">Add Job to Timeline</h2>
@@ -148,77 +139,89 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 return yearValue ? String(yearValue).includes(toggleOrder) : true
               })
               .map((job, index) => (
-                <div key={index} className="mb-4">
-                  <p>
-                    <strong>position:</strong>{' '}
-                    {typeof job.jobTitleRole === 'object'
-                      ? job.jobTitleRole?.title
-                      : job.jobTitleRole}
-                  </p>
-                  <p>
-                    <strong>company:</strong>{' '}
-                    {job.companyNameinfo ? job.companyNameinfo : 'No company provided'}
-                  </p>
+                // start card
 
-                  {job.showExtraField ? (
-                    <div>
-                      <Link
-                        href={job.extraDetails ? job.extraDetails : '#'}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {job.companyNameinfo || 'No extra details provided'}
-                      </Link>
-                    </div>
-                  ) : (
-                    job.companyNameinfo
-                  )}
-
-                  <div>
-                    <strong>company profile:</strong>{' '}
-                    {job.companyProfile ? (
-                      <RichText data={job.companyProfile} />
-                    ) : (
-                      'No company profile provided'
-                    )}
-                  </div>
-                  <div>
-                    <strong>project outline:</strong>{' '}
-                    {job.roleOverview ? (
-                      <RichText data={job.roleOverview} />
-                    ) : (
-                      'No role overview provided'
-                    )}
+                <div key={index} className="job-card">
+                  <div className="name">
+                    <h1>
+                      {job.showExtraField ? (
+                        <div>
+                          <Link
+                            href={job.extraDetails ? job.extraDetails : '#'}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {job.companyNameinfo || 'No extra details provided'}
+                          </Link>
+                        </div>
+                      ) : (
+                        <>{job.companyNameinfo}</>
+                      )}
+                    </h1>
                   </div>
 
-                  <div>
-                    <strong>skills applied:</strong>
-                    {job.skillsApplied && <RichText data={job.skillsApplied} />}
+                  <div className="info">
+                    <strong>role:</strong>
+                    {typeof job.jobTitleRole === 'string'
+                      ? job.jobTitleRole
+                      : job.jobTitleRole?.title}
                   </div>
 
-                  <p>
-                    <strong>Location Titles:</strong>{' '}
+                  <div className="location">
+                    <strong>location: </strong>
                     {job.locations?.map((location: any) => location.title).join(', ')}
-                  </p>
-                  <p>
-                    <strong>Job Month Start Dates:</strong>{' '}
-                    {job.jobMonthStartDate?.map((jobMonth: any) => jobMonth.title).join(', ')}
-                  </p>
+                  </div>
 
-                  <p>
-                    <strong>Job Year Start Dates:</strong>{' '}
-                    {job.jobYearStartDate?.map((jobYear: any) => jobYear.title).join(', ')}
-                  </p>
+                  <div className="date">
+                    <span className="side-title">
+                      <strong>start date: </strong>
+                      {job.jobMonthStartDate?.map((jobMonth: any) => jobMonth.title)}
+                      {job.jobYearStartDate?.map((jobYear: any) => jobYear.title)}
+                    </span>
+                  </div>
+                  <div className="weight">
+                    <span className="side-title">
+                      <strong>end date: </strong>
+                      {job.jobMonthEndDate?.map((jobMonth: any) => jobMonth.title)}
+                      {job.jobYearEndDate?.map((jobYear: any) => jobYear.title)}
+                    </span>
+                  </div>
+                  <div className="type"></div>
 
-                  <p>
-                    <strong>Job Month End Dates:</strong>{' '}
-                    {job.jobMonthEndDate?.map((jobMonth: any) => jobMonth.title).join(', ')}
-                  </p>
-                  <p>
-                    <strong>Job Year End Dates:</strong>{' '}
-                    {job.jobYearEndDate?.map((jobYear: any) => jobYear.title).join(', ')}
-                  </p>
+                  <div className="footnote">Roasted in Malaysia</div>
+                  <div className="site">www.vcr.my</div>
+                  <div className="pattern"></div>
+                  <div className="square one"></div>
+                  <div className="square two"></div>
+                  <div className="strip"></div>
+
+                  {/* <div>
+                    <p>
+                      <strong>company profile:</strong>
+                      {job.companyProfile ? (
+                        <RichText data={job.companyProfile} />
+                      ) : (
+                        'No company profile provided'
+                      )}
+                    </p>
+
+                    <p>
+                      <strong>project outline:</strong>
+                      {job.roleOverview ? (
+                        <RichText data={job.roleOverview} />
+                      ) : (
+                        'No role overview provided'
+                      )}
+                    </p>
+
+                    <p>
+                      <strong>skills applied:</strong>
+                      {job.skillsApplied && <RichText data={job.skillsApplied} />}
+                    </p>
+                  </div> */}
                 </div>
+
+                //end card
               ))}
           </div>
         )}
