@@ -1,5 +1,15 @@
 .UI {
   // border: 1px solid red;
+  line-height: 0;
+  position: relative;
+  max-width: 1200px;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 3% 5%;
+  @media (min-width: 1600px) {
+    margin: auto;
+    transform: translateX(-20%);
+  }
 
   &__timeline {
     div a {
@@ -8,12 +18,13 @@
   }
 
   .job-card {
-    display: grid;
-    color: black;
+    flex: 1;
     max-width: 430px;
     min-width: 380px;
+    display: grid;
     grid-template-columns: 1.2fr 1fr min-content;
-    grid-auto-rows: min-content;
+    grid-auto-rows: max-content;
+    color: black;
     background: #fdfdfd;
     margin: 2rem;
     line-height: 1.5;
@@ -49,8 +60,6 @@
       font-size: clamp(2.2rem, 4.2vw, 3rem);
       line-height: 1;
       font-weight: 500;
-
-      color: black;
     }
     .name {
       grid-column: 1 / -1;
