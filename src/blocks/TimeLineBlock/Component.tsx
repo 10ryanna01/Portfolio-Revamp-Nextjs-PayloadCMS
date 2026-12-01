@@ -37,7 +37,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   const [state, setState] = useState(TimelineDataFeed)
   const [jobState, setJobState] = useState(addJobToTimeline)
   const [toggleOrder, setToggleOrder] = useState<any>('')
-  const [yearRange, setYearRange] = useState('')
+  const [yearRange, setYearRange] = useState('all')
   const [locationRange, setLocationRange] = useState('')
 
   // purify DOM is used so that HTML/links content in json feed is safe to render with dangerouslySetInnerHTML
@@ -80,7 +80,9 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
         const yearValue = typeof year === 'string' ? year : year?.title
 
         if (!yearValue || !Number.isFinite(Number(yearValue))) return false
-
+        if (value === 'all') {
+          return Number(yearValue) > 2009
+        }
         if (value === 'mid') {
           return Number(yearValue) >= 2015 && Number(yearValue) < 2020
         }
@@ -92,12 +94,12 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
         }
         return false
       })
-      if (value === 'mid' || value === 'late' || value === 'early') {
+      if (value === 'mid' || value === 'late' || value === 'early' || value === 'all') {
         const getYear = (job: (typeof filteredJobs)[number]) => {
           const year = job.jobYearStartDate?.[0]
           return Number(typeof year === 'string' ? year : year?.title)
         }
-        filteredJobs.sort((a, b) => getYear(b) - getYear(a))
+        filteredJobs.sort((a, b) => getYear(a) - getYear(b))
       }
       return filteredJobs
     })
@@ -130,7 +132,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
 
         return locationValue.includes(value)
       })
-      if (value === 'remoteinternational') {
+      if (value === 'remoteinternational' || value === 'zone1to2' || value === 'zone3to8') {
         const getYear = (job: (typeof filteredJobs)[number]) => {
           const year = job.jobYearStartDate?.[0]
           return Number(typeof year === 'string' ? year : year?.title)
@@ -152,114 +154,107 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
 
   console.log(timelineJSON, 'timelineJSON object is loaded from the custom json field in payload')
   console.log(addJobToTimeline)
-
+  console.log(yearRange, 'yearRange is set')
   return (
     <div className="UI">
       <div className="container UI__timeline">
-        {addJobToTimeline.length > 0 && (
-          <div>
-            <h2>Jobs</h2>
-            <select value={toggleOrder} onChange={(e) => setToggleOrder(e.target.value)}>
-              <option value={`${''}`}>All</option>
-              {listUniqueYears.map((year) => (
-                <option key={year} value={year}>
-                  {year}
-                </option>
-              ))}
-            </select>
-            <select value={yearRange} onChange={(e) => toggleYearRanges(e.target.value)}>
-              <option disabled selected value="">
-                Filter by year
+        <div>
+          <h2>Jobs</h2>
+          {/* <select value={toggleOrder} onChange={(e) => setToggleOrder(e.target.value)}>
+            <option value={`${''}`}>All</option>
+            {listUniqueYears.map((year) => (
+              <option key={year} value={year}>
+                {year}
               </option>
-              <option value={`${''}`}>All</option>
-              <option value="early">Before 2015</option>
-              <option value="mid">2015 - 2019</option>
-              <option value="late">2020 and later</option>
-            </select>
+            ))}
+          </select> */}
+          <select value={yearRange} onChange={(e) => toggleYearRanges(e.target.value)}>
+            <option value="all">Filter by(All Years)</option>
+            <option value="early">Before 2015</option>
+            <option value="mid">2015 - 2019</option>
+            <option value="late">2020 and later</option>
+          </select>
 
-            <select value={locationRange} onChange={(e) => toggleLocationRanges(e.target.value)}>
-              <option disabled selected value="">
-                Filter by location
-              </option>
-              <option value={`${''}`}>All</option>
-              <option value="zone1to2">zone 1 to zone 2</option>
-              <option value="zone3to8">zone 3 to zone8</option>
-              <option value="remoteinternational">remote / international</option>
-            </select>
-          </div>
-        )}
+          <select value={locationRange} onChange={(e) => toggleLocationRanges(e.target.value)}>
+            {/* <option value={`${''}`}> Filter by location (all)</option> */}
+            <option value="zone1to2">zone 1 to zone 2</option>
+            <option value="zone3to8">zone 3 to zone8</option>
+            <option value="remoteinternational">remote / international</option>
+          </select>
+        </div>
 
-        {jobState.length > 0 && (
-          <div className=" ">
-            <h2 className="text-xl font-bold mb-2">Add Job to Timeline</h2>
-            {jobState
-              .filter((job) => {
-                const year = job.jobYearStartDate?.[0]
-                const yearValue = typeof year === 'string' ? year : year?.title
-                return yearValue ? String(yearValue).includes(toggleOrder) : true
-              })
-              .map((job, index) => (
-                // start card
-                //TODO add tool tip on load "scroll to go back in time"
-                <div key={index} className="job-card">
-                  <div className="name">
-                    <h1>
-                      {job.showExtraField ? (
-                        <div>
-                          <Link
-                            href={job.extraDetails ? job.extraDetails : '#'}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {job.companyNameinfo || 'No extra details provided'}
-                          </Link>
-                        </div>
-                      ) : (
-                        <>{job.companyNameinfo}</>
-                      )}
-                    </h1>
-                  </div>
+        <div className=" ">
+          <h2 className="text-xl font-bold mb-2">Add Job to Timeline</h2>
+          {jobState
+            .slice()
+            .reverse()
+            .filter((job) => {
+              const year = job.jobYearStartDate?.[0]
+              const yearValue = typeof year === 'string' ? year : year?.title
+              return yearValue ? String(yearValue).includes(toggleOrder) : true
+            })
 
-                  <div className="info">
-                    <strong>role:</strong>
-                    {typeof job.jobTitleRole === 'string'
-                      ? job.jobTitleRole
-                      : job.jobTitleRole?.title}
-                  </div>
+            .map((job, index) => (
+              // start card
+              //TODO add tool tip on load "scroll to go back in time"
+              <div key={index} className="job-card">
+                <div className="name">
+                  <h1>
+                    {job.showExtraField ? (
+                      <div>
+                        <Link
+                          href={job.extraDetails ? job.extraDetails : '#'}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {job.companyNameinfo || 'No extra details provided'}
+                        </Link>
+                      </div>
+                    ) : (
+                      <>{job.companyNameinfo}</>
+                    )}
+                  </h1>
+                </div>
 
-                  <div className="location">
-                    <strong>location: </strong>
-                    {job.locations?.map((location: any) => location.title).join(', ')}
-                    <strong>zone: </strong>
-                    {job.locations?.map((location: any) => location.locationZone).join(', ')}
-                  </div>
-                  <div className="type"></div>
-                  <div className="date">
-                    <span className="side-title">
-                      <strong>end date:</strong>{' '}
-                    </span>
-                    {job.jobMonthEndDate?.map((jobMonth: any) => jobMonth.title)}
-                    {` `}
-                    {job.jobYearEndDate?.map((jobYear: any) => jobYear.title)}
-                    {` `}
-                  </div>
-                  <div className="weight">
-                    <span className="side-title">
-                      <strong>start date:</strong>{' '}
-                    </span>
-                    {job.jobMonthStartDate?.map((jobMonth: any) => jobMonth.title)} {` `}
-                    {job.jobYearStartDate?.map((jobYear: any) => jobYear.title)}
-                    {` `}
-                  </div>
+                <div className="info">
+                  <strong>role:</strong>
+                  {typeof job.jobTitleRole === 'string'
+                    ? job.jobTitleRole
+                    : job.jobTitleRole?.title}
+                </div>
 
-                  <div className="footnote">Roasted in Malaysia</div>
-                  <div className="site">www.vcr.my</div>
-                  <div className="pattern  "></div>
-                  <div className="square one"></div>
-                  <div className="square two"></div>
-                  <div className="strip"> {'add copy here'} or leave blank </div>
+                <div className="location">
+                  <strong>location: </strong>
+                  {job.locations?.map((location: any) => location.title).join(', ')}
+                  <strong>zone: </strong>
+                  {job.locations?.map((location: any) => location.locationZone).join(', ')}
+                </div>
+                <div className="type"></div>
+                <div className="date">
+                  <span className="side-title">
+                    <strong>end date:</strong>{' '}
+                  </span>
+                  {job.jobMonthEndDate?.map((jobMonth: any) => jobMonth.title)}
+                  {` `}
+                  {job.jobYearEndDate?.map((jobYear: any) => jobYear.title)}
+                </div>
+                <div className="weight">
+                  <span className="side-title">
+                    <strong>start date:</strong>{' '}
+                  </span>
+                  {job.jobMonthStartDate?.map((jobMonth: any) => jobMonth.title)} {` `}
+                  {job.jobYearStartDate?.map((jobYear: any) => jobYear.title)}
+                  {` `}
+                </div>
 
-                  {/* <div>
+                <div className="footnote">add footer copy here</div>
+                <div className="site">add more footercopy</div>
+                <div className="pattern  "></div>
+                <div className="square one"></div>
+                <div className="square two"></div>
+                <div className="strip"> {'add copy here'} or leave blank </div>
+
+                {/* <div>
                     <p>
                       <strong>company profile:</strong>
                       {job.companyProfile ? (
@@ -283,12 +278,11 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                       {job.skillsApplied && <RichText data={job.skillsApplied} />}
                     </p>
                   </div> */}
-                </div>
+              </div>
 
-                //end card
-              ))}
-          </div>
-        )}
+              //end card
+            ))}
+        </div>
 
         <button
           onClick={() => setIsUserGeneratedJson(!isUserGeneratedJson)}
