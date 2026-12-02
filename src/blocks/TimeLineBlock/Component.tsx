@@ -37,7 +37,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   const [state, setState] = useState(TimelineDataFeed)
   const [jobState, setJobState] = useState(addJobToTimeline)
   const [toggleOrder, setToggleOrder] = useState<any>('')
-  const [yearRange, setYearRange] = useState('all')
+  const [yearRange, setYearRange] = useState('')
   const [locationRange, setLocationRange] = useState('')
 
   // purify DOM is used so that HTML/links content in json feed is safe to render with dangerouslySetInnerHTML
@@ -127,7 +127,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
           return ['3', '4', '5', '6', '7', '8'].includes(locationValue)
         }
         if (value === 'remoteinternational') {
-          return ['I', 'R'].includes(locationValue)
+          return locationValue.includes('R') || locationValue.includes('I')
         }
 
         return locationValue.includes(value)
@@ -137,7 +137,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
           const year = job.jobYearStartDate?.[0]
           return Number(typeof year === 'string' ? year : year?.title)
         }
-        filteredJobs.sort((a, b) => getYear(b) - getYear(a))
+        filteredJobs.sort((a, b) => getYear(a) - getYear(b))
       }
       return filteredJobs
     })
@@ -176,7 +176,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
           </select>
 
           <select value={locationRange} onChange={(e) => toggleLocationRanges(e.target.value)}>
-            {/* <option value={`${''}`}> Filter by location (all)</option> */}
+            {/* <option value={''}> Filter by location (all)</option> */}
             <option value="zone1to2">zone 1 to zone 2</option>
             <option value="zone3to8">zone 3 to zone8</option>
             <option value="remoteinternational">remote / international</option>
@@ -254,30 +254,30 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 <div className="square two"></div>
                 <div className="strip"> {'add copy here'} or leave blank </div>
 
-                {/* <div>
-                    <p>
-                      <strong>company profile:</strong>
-                      {job.companyProfile ? (
-                        <RichText data={job.companyProfile} />
-                      ) : (
-                        'No company profile provided'
-                      )}
-                    </p>
+                {/* <div className="details">
+                  <div>
+                    <strong>company profile:</strong>
+                    {job.companyProfile ? (
+                      <RichText data={job.companyProfile} />
+                    ) : (
+                      'No company profile provided'
+                    )}
+                  </div>
 
-                    <p>
-                      <strong>project outline:</strong>
-                      {job.roleOverview ? (
-                        <RichText data={job.roleOverview} />
-                      ) : (
-                        'No role overview provided'
-                      )}
-                    </p>
+                  <div>
+                    <strong>project outline:</strong>
+                    {job.roleOverview ? (
+                      <RichText data={job.roleOverview} />
+                    ) : (
+                      'No role overview provided'
+                    )}
+                  </div>
 
-                    <p>
-                      <strong>skills applied:</strong>
-                      {job.skillsApplied && <RichText data={job.skillsApplied} />}
-                    </p>
-                  </div> */}
+                  <div>
+                    <strong>skills applied:</strong>
+                    {job.skillsApplied && <RichText data={job.skillsApplied} />}
+                  </div>
+                </div> */}
               </div>
 
               //end card
