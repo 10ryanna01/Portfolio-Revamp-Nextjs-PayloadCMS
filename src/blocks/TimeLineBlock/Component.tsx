@@ -210,8 +210,8 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
             .map((job, index) => (
               // start card
               //TODO add tool tip on load "scroll to go back in time"
-              <div key={index} className="job-card">
-                <div className="name">
+              <div key={index} className="UI__job-card">
+                <div className="UI__job-card__name">
                   <h1>
                     {job.showExtraField ? (
                       <div>
@@ -229,30 +229,30 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   </h1>
                 </div>
 
-                <div className="info">
+                <div className="UI__job-card__info">
                   <strong>role:</strong>
                   {typeof job.jobTitleRole === 'string'
                     ? job.jobTitleRole
                     : job.jobTitleRole?.title}
                 </div>
 
-                <div className="location">
+                <div className="UI__job-card__location">
                   <strong>location: </strong>
                   {job.locations?.map((location: any) => location.title).join(', ')}
                   <strong>zone: </strong>
                   {job.locations?.map((location: any) => location.locationZone).join(', ')}
                 </div>
-                <div className="type"></div>
-                <div className="date">
-                  <span className="side-title">
+                <div className="UI__job-card__type"></div>
+                <div className="UI__job-card__date">
+                  <span className="UI__job-card__side-title">
                     <strong>end date:</strong>{' '}
                   </span>
                   {job.jobMonthEndDate?.map((jobMonth: any) => jobMonth.title)}
                   {` `}
                   {job.jobYearEndDate?.map((jobYear: any) => jobYear.title)}
                 </div>
-                <div className="weight">
-                  <span className="side-title">
+                <div className="UI__job-card__weight">
+                  <span className="UI__job-card__side-title">
                     <strong>start date:</strong>{' '}
                   </span>
                   {job.jobMonthStartDate?.map((jobMonth: any) => jobMonth.title)} {` `}
@@ -260,12 +260,12 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   {` `}
                 </div>
 
-                <div className="footnote">add footer copy here</div>
-                <div className="site">add more footercopy</div>
-                <div className="pattern  "></div>
-                <div className="square one"></div>
-                <div className="square two"></div>
-                <div className="strip"> {'add copy here'} or leave blank </div>
+                <div className="UI__job-card__footnote">add footer copy here</div>
+                <div className="UI__job-card__site">add more footercopy</div>
+                <div className="UI__job-card__pattern  "></div>
+                <div className="UI__job-card__square UI__job-card__square__one"></div>
+                <div className="UI__job-card__square UI__job-card__square__two"></div>
+                <div className="UI__job-card__strip"> {'add copy here'} or leave blank </div>
 
                 {/* <div className="details">
                   <div>
