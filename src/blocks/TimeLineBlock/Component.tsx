@@ -81,14 +81,15 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
 
         if (!yearValue || !Number.isFinite(Number(yearValue))) return false
         if (value === 'all') {
-          return Number(yearValue) > 2009
+          return Number(yearValue)
+        }
+        if (value === 'late') {
+          return Number(yearValue) > 2020
         }
         if (value === 'mid') {
           return Number(yearValue) >= 2015 && Number(yearValue) < 2020
         }
-        if (value === 'late') {
-          return Number(yearValue) >= 2020
-        }
+
         if (value === 'early') {
           return Number(yearValue) < 2015
         }
@@ -168,7 +169,17 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
               </option>
             ))}
           </select> */}
-          <select value={yearRange} onChange={(e) => toggleYearRanges(e.target.value)}>
+
+          <select
+            value={yearRange}
+            onChange={(e) => {
+              toggleYearRanges(e.target.value)
+              // toggleLocationRanges('')
+            }}
+          >
+            <option defaultValue={'Select Year Range'} value=" ">
+              Select Year Range
+            </option>
             <option value="all">Filter by(All Years)</option>
             <option value="early">Before 2015</option>
             <option value="mid">2015 - 2019</option>
@@ -176,7 +187,9 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
           </select>
 
           <select value={locationRange} onChange={(e) => toggleLocationRanges(e.target.value)}>
-            {/* <option value={''}> Filter by location (all)</option> */}
+            <option defaultValue={'Select & Filter by locations'} value="">
+              Select & Filter by locations
+            </option>
             <option value="zone1to2">zone 1 to zone 2</option>
             <option value="zone3to8">zone 3 to zone8</option>
             <option value="remoteinternational">remote / international</option>
