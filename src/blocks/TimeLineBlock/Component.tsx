@@ -74,7 +74,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   const toggleYearRanges = (value: string) => {
     setYearRange(value)
     setJobState(() => {
-      if (value === '') return addJobToTimeline
+      if (value === '' || value === 'Select Year Range') return addJobToTimeline
       const filteredJobs = addJobToTimeline.filter((job) => {
         const year = job.jobYearStartDate?.[0]
         const yearValue = typeof year === 'string' ? year : year?.title
@@ -156,8 +156,26 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   console.log(timelineJSON, 'timelineJSON object is loaded from the custom json field in payload')
   console.log(addJobToTimeline)
   console.log(yearRange, 'yearRange is set')
+
+  const changeTheme = (theme: string) => {
+    document.body.classList.remove('light-theme', 'dark-theme', 'system-theme')
+    document.body.classList.add(`${theme}-theme`)
+  }
+  // darktheme example note https://codepen.io/AntonioHG/pen/OJYbjNw
+
   return (
-    <div className="UI">
+    <div className="UI" data-theme="dark">
+      <div className="flex flex-row gap-2  p-2    mx-auto text-center">
+        <button className="flex w-full" onClick={() => changeTheme('system')}>
+          Sepia Theme
+        </button>
+        <button className="flex w-full " onClick={() => changeTheme('light')}>
+          Light Theme
+        </button>
+        <button className="flex w-full" onClick={() => changeTheme('dark')}>
+          Dark Theme
+        </button>
+      </div>
       <div className="container UI__timeline">
         <div>
           <h2>Jobs</h2>
@@ -176,14 +194,23 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
               toggleYearRanges(e.target.value)
               // toggleLocationRanges('')
             }}
+            className="custom-select"
           >
-            <option defaultValue={'Select Year Range'} value=" ">
-              Select Year Range
+            <option value="Select Year Range">
+              <span>Select Year Range</span>
             </option>
-            <option value="all">Filter by(All Years)</option>
-            <option value="early">Before 2015</option>
-            <option value="mid">2015 - 2019</option>
-            <option value="late">2020 and later</option>
+            <option value="all">
+              <span>Filter by(All Years)</span>
+            </option>
+            <option value="early">
+              <span>Before 2015</span>
+            </option>
+            <option value="mid">
+              <span>2015 - 2019</span>
+            </option>
+            <option value="late">
+              <span>2020 and later</span>
+            </option>
           </select>
 
           <select value={locationRange} onChange={(e) => toggleLocationRanges(e.target.value)}>
