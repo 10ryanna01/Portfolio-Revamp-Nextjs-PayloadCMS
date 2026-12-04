@@ -70,6 +70,7 @@ body.system-theme {
   max-width: 1200px;
   display: flex;
   box-sizing: border-box;
+
   @media (min-width: 1600px) {
     margin: auto;
     transform: translateX(-20%);
@@ -83,35 +84,26 @@ body.system-theme {
 
   &__job-card {
     display: grid;
+    position: relative;
     grid-template-columns: 1fr 1fr max-content;
     max-width: 430px;
     min-width: 380px;
     color: var(--text-primary-color);
     background: var(--secondary-color);
     margin: 2rem;
+    border: 0.5px dashed;
+    border-color: var(--accent-color);
     line-height: 1.5;
-    box-shadow:
-      0 4px 0 -2px #ddd,
-      1px 1px 0 0 #f7f7f7;
-
-    &:before,
-    &:after {
-      z-index: -1;
-      position: absolute;
-      content: '';
-      bottom: 35px;
-      left: 10px;
-      width: 50%;
-      top: 80%;
-      max-width: 300px;
-      background: #777;
-      box-shadow: 0 35px 20px #777;
-      transform: rotate(-4deg);
-    }
-    &::after {
-      transform: rotate(4deg);
-      right: 10px;
-      left: auto;
+    box-shadow: 4px 4px 5px #000;
+    transition:
+      transform 0.1s,
+      box-shadow 0.1s;
+    &:hover,
+    &:focus,
+    &:active {
+      transform: translateY(-2px);
+      box-shadow: 8px 8px 0 #000;
+      background: var(--bg-color);
     }
 
     > * {
@@ -291,6 +283,51 @@ body.system-theme {
         transparent 10px
       );
       background-size: 20px 40px;
+    }
+  }
+
+  &__job-card:nth-of-type(odd) {
+    border: 3px solid red;
+    // grid-template-columns:  max-content 1fr 1fr;
+
+    // > * {
+    //   padding: 0.4rem 1.2rem;
+    // }
+    .UI__job-card__date {
+      color: red;
+      border-left: 0.5px dashed var(--accent-color);
+      text-align: initial;
+      // grid-area: 3 / -5 / 4;
+      grid-area: 3 / -5 / 7;
+      // grid-row: 3 / span 4;
+      border-bottom: 0.5px dashed;
+      border-bottom-color: var(--accent-color);
+      // grid-column: 3 / 4;
+    }
+    .UI__job-card__weight {
+      color: purple;
+      grid-area: 8 / auto/ 7 / -4;
+
+      border-bottom-color: var(--accent-color);
+      // grid-column: 3 / 4;
+    }
+    .UI__job-card__square__one {
+      background-color: var(--accent-color);
+      grid-area: 1 / -7 / auto / -4;
+    }
+
+    .UI__job-card__info {
+      grid-column: 1 / span 2;
+      // grid-row: 1 / -4;
+    }
+
+    .UI__job-card__square__two {
+      display: flex;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 46px;
+      height: 39px;
     }
   }
 
