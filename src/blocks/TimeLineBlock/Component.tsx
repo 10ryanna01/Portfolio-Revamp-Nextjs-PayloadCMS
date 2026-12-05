@@ -31,7 +31,8 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   // 'timelineJSON' object is loaded form custom json inputfield in payload custom json input field
   // const  {timelineJSON, links} = TimelineDataFeed
   // TODO put this object into state into state to use filltering
-
+  let uuid = crypto.randomUUID()
+  console.log(uuid, 'generated UUID')
   const [isUserGeneratedJson, setIsUserGeneratedJson] = useState(false)
   // const [state, setState] = useState(TimelineDataFeed)
   const [state, setState] = useState(TimelineDataFeed)
@@ -145,8 +146,6 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
     })
   }
 
-  let uuid = crypto.randomUUID()
-  console.log(uuid, 'generated UUID')
   // const listUniqueYears = addJobToTimeline
   //   .map((job) => {
   //     const year = job.jobYearStartDate?.[0]
@@ -253,9 +252,12 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                       <input
                         type="radio"
                         id={`uuid-${uuid}-apple`}
+                        name={`uuid-${uuid}-apple`}
                         value={`uuid-${uuid}-apple`}
                         checked={selectedContentView === `uuid-${uuid}-apple`}
-                        onChange={(e) => setSelectedContentView(e.currentTarget.value)}
+                        onChange={(e) => {
+                          setSelectedContentView(e.target.value)
+                        }}
                       />{' '}
                       Apple
                     </label>
@@ -264,9 +266,12 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                       <input
                         type="radio"
                         id={`uuid-${uuid}-banana`}
+                        name={`uuid-${uuid}-banana`}
                         value={`uuid-${uuid}-banana`}
                         checked={selectedContentView === `uuid-${uuid}-banana`}
-                        onChange={(e) => setSelectedContentView(e.currentTarget.value)}
+                        onChange={(e) => {
+                          setSelectedContentView(e.target.value)
+                        }}
                       />{' '}
                       Banana
                     </label>
@@ -294,15 +299,19 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   <Activity
                     mode={selectedContentView === `uuid-${uuid}-banana` ? 'visible' : 'hidden'}
                   >
-                    {' '}
-                    <div> This is a banana</div>
+                    <div className="  ">
+                      <strong>skills applied:</strong>
+                      {job.skillsApplied && <RichText data={job.skillsApplied} />}
+                    </div>
                   </Activity>
 
                   <Activity
                     mode={selectedContentView === `uuid-${uuid}-apple` ? 'visible' : 'hidden'}
                   >
-                    {' '}
-                    <div> This is an apple</div>
+                    <div>
+                      <strong>company profile:</strong>
+                      {job.companyProfile && <RichText data={job.companyProfile} />}
+                    </div>
                   </Activity>
 
                   <details>
@@ -327,10 +336,10 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                         )}
                       </div> */}
 
-                      <div className="  ">
+                      {/* <div className="  ">
                         <strong>skills applied:</strong>
                         {job.skillsApplied && <RichText data={job.skillsApplied} />}
-                      </div>
+                      </div> */}
                     </div>
                   </details>
                 </div>

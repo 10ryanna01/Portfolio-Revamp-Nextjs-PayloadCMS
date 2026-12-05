@@ -87,8 +87,9 @@ body.system-theme {
     flex: 1;
     position: relative;
     grid-template-columns: 1fr 1fr max-content;
-    max-width: 430px;
+    max-width: 680px;
     min-width: 340px;
+
     color: var(--text-primary-color);
     background: var(--secondary-color);
     margin: 1rem;
@@ -305,7 +306,8 @@ body.system-theme {
 
   &__job-card-container {
     display: flex;
-    width: fit-content;
+    max-width: 740px;
+    width: 100%;
     flex-direction: column;
     justify-content: center;
     align-content: center;
