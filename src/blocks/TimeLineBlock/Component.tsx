@@ -39,6 +39,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   const [toggleOrder, setToggleOrder] = useState<any>('')
   const [yearRange, setYearRange] = useState('')
   const [locationRange, setLocationRange] = useState('')
+  const [selectedContentView, setSelectedContentView] = useState('')
 
   // purify DOM is used so that HTML/links content in json feed is safe to render with dangerouslySetInnerHTML
   function SafeHTML({ content }: { content: string }) {
@@ -144,15 +145,16 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
     })
   }
 
-  const listUniqueYears = addJobToTimeline
-    .map((job) => {
-      const year = job.jobYearStartDate?.[0]
-      return typeof year === 'string' ? year : year?.title || 'N/A'
-    })
-    .filter((year, index, self) => self.indexOf(year) === index)
+  let uuid = crypto.randomUUID()
+  console.log(uuid, 'generated UUID')
+  // const listUniqueYears = addJobToTimeline
+  //   .map((job) => {
+  //     const year = job.jobYearStartDate?.[0]
+  //     return typeof year === 'string' ? year : year?.title || 'N/A'
+  //   })
+  //   .filter((year, index, self) => self.indexOf(year) === index)
 
   console.log(toggleOrder, 'order is toggled')
-
   console.log(timelineJSON, 'timelineJSON object is loaded from the custom json field in payload')
   console.log(addJobToTimeline)
   console.log(yearRange, 'yearRange is set')
@@ -166,61 +168,41 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   return (
     <div className="UI" data-theme="dark">
       <div className="flex flex-row gap-2  p-2    mx-auto text-center">
-        <button className="flex w-full" onClick={() => changeTheme('system')}>
-          Sepia Theme
-        </button>
-        <button className="flex w-full " onClick={() => changeTheme('light')}>
-          Light Theme
-        </button>
-        <button className="flex w-full" onClick={() => changeTheme('dark')}>
-          Dark Theme
-        </button>
+        <select onChange={(e) => changeTheme(e.target.value)}>
+          <option value="dark">Dark Theme</option>
+
+          <option value="light">Light Theme</option>
+          <option value="system">System Theme</option>
+        </select>
       </div>
       <div className="container UI__timeline">
+        <h2 className="text-xl font-bold mb-2">Jobs</h2>
         <div>
-          <h2>Jobs</h2>
-          {/* <select value={toggleOrder} onChange={(e) => setToggleOrder(e.target.value)}>
-            <option value={`${''}`}>All</option>
-            {listUniqueYears.map((year) => (
-              <option key={year} value={year}>
-                {year}
+          <div className="flex flex-row gap-2">
+            <select
+              value={yearRange}
+              onChange={(e) => {
+                toggleYearRanges(e.target.value)
+                // toggleLocationRanges('')
+              }}
+              className="custom-select"
+            >
+              <option value="Select Year Range">Select Year Range</option>
+              <option value="all">Filter by(All Years)</option>
+              <option value="early">Before 2015</option>
+              <option value="mid">2015 - 2019</option>
+              <option value="late">2020 and later</option>
+            </select>
+
+            <select value={locationRange} onChange={(e) => toggleLocationRanges(e.target.value)}>
+              <option defaultValue={'Select & Filter by locations'} value="">
+                Select & Filter by locations
               </option>
-            ))}
-          </select> */}
-
-          <select
-            value={yearRange}
-            onChange={(e) => {
-              toggleYearRanges(e.target.value)
-              // toggleLocationRanges('')
-            }}
-            className="custom-select"
-          >
-            <option value="Select Year Range">
-              <span>Select Year Range</span>
-            </option>
-            <option value="all">
-              <span>Filter by(All Years)</span>
-            </option>
-            <option value="early">
-              <span>Before 2015</span>
-            </option>
-            <option value="mid">
-              <span>2015 - 2019</span>
-            </option>
-            <option value="late">
-              <span>2020 and later</span>
-            </option>
-          </select>
-
-          <select value={locationRange} onChange={(e) => toggleLocationRanges(e.target.value)}>
-            <option defaultValue={'Select & Filter by locations'} value="">
-              Select & Filter by locations
-            </option>
-            <option value="zone1to2">zone 1 to zone 2</option>
-            <option value="zone3to8">zone 3 to zone8</option>
-            <option value="remoteinternational">remote / international</option>
-          </select>
+              <option value="zone1to2">zone 1 to zone 2</option>
+              <option value="zone3to8">zone 3 to zone8</option>
+              <option value="remoteinternational">remote / international</option>
+            </select>
+          </div>
         </div>
 
         <h2 className="text-xl font-bold mb-2">Add Job to Timeline</h2>
@@ -233,11 +215,11 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
             return yearValue ? String(yearValue).includes(toggleOrder) : true
           })
 
-          .map((job, index) => (
+          .map((job, uuid) => (
             // start card
             /*  //TODO add tool tip on load "scroll to go back in time" */
 
-            <div key={index} className="UI__job-card-container">
+            <div key={uuid} className="UI__job-card-container">
               <div className="UI__job-card">
                 <div className="UI__job-card__name">
                   <h1>
@@ -264,13 +246,32 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                     : job.jobTitleRole?.title}
                 </div>
 
-                <div className="UI__job-card__location">
-                  <strong>location: </strong>
-                  {job.locations?.map((location: any) => location.title).join(', ')}
-                  <strong>zone: </strong>
-                  {job.locations?.map((location: any) => location.locationZone).join(', ')}
+                <div className="UI__job-card__location">add info or leave blank</div>
+                <div className="UI__job-card__type">
+                  <form>
+                    <label htmlFor={`uuid-${uuid}-apple`}>
+                      <input
+                        type="radio"
+                        id={`uuid-${uuid}-apple`}
+                        value={`uuid-${uuid}-apple`}
+                        checked={selectedContentView === `uuid-${uuid}-apple`}
+                        onChange={(e) => setSelectedContentView(e.currentTarget.value)}
+                      />{' '}
+                      Apple
+                    </label>
+
+                    <label htmlFor={`uuid-${uuid}-banana`}>
+                      <input
+                        type="radio"
+                        id={`uuid-${uuid}-banana`}
+                        value={`uuid-${uuid}-banana`}
+                        checked={selectedContentView === `uuid-${uuid}-banana`}
+                        onChange={(e) => setSelectedContentView(e.currentTarget.value)}
+                      />{' '}
+                      Banana
+                    </label>
+                  </form>
                 </div>
-                <div className="UI__job-card__type"></div>
                 <div className="UI__job-card__date">
                   <span className="UI__job-card__side-title">
                     <strong>end date:</strong>{' '}
@@ -285,40 +286,63 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   </span>
                   {job.jobMonthStartDate?.map((jobMonth: any) => jobMonth.title)} {` `}
                   {job.jobYearStartDate?.map((jobYear: any) => jobYear.title)}
-                  {` `}
                 </div>
 
                 <div className="UI__job-card__footnote">add footer copy here</div>
                 <div className="UI__job-card__site">add more footercopy</div>
-                <div className="UI__job-card__pattern  "></div>
+                <div className="UI__job-card__pattern ">
+                  <Activity
+                    mode={selectedContentView === `uuid-${uuid}-banana` ? 'visible' : 'hidden'}
+                  >
+                    {' '}
+                    <div> This is a banana</div>
+                  </Activity>
+
+                  <Activity
+                    mode={selectedContentView === `uuid-${uuid}-apple` ? 'visible' : 'hidden'}
+                  >
+                    {' '}
+                    <div> This is an apple</div>
+                  </Activity>
+
+                  <details>
+                    <summary>Toggle content</summary>
+
+                    <div className="details">
+                      {/* <div>
+                        <strong>company profile:</strong>
+                        {job.companyProfile ? (
+                          <RichText data={job.companyProfile} />
+                        ) : (
+                          'No company profile provided'
+                        )}
+                      </div> */}
+
+                      {/* <div>
+                        <strong>project outline:</strong>
+                        {job.roleOverview ? (
+                          <RichText data={job.roleOverview} />
+                        ) : (
+                          'No role overview provided'
+                        )}
+                      </div> */}
+
+                      <div className="  ">
+                        <strong>skills applied:</strong>
+                        {job.skillsApplied && <RichText data={job.skillsApplied} />}
+                      </div>
+                    </div>
+                  </details>
+                </div>
                 <div className="UI__job-card__square UI__job-card__square__one"></div>
                 <div className="UI__job-card__square UI__job-card__square__two"></div>
-                <div className="UI__job-card__strip"> {'add copy here'} or leave blank </div>
-
-                {/* <div className="details">
-                  <div>
-                    <strong>company profile:</strong>
-                    {job.companyProfile ? (
-                      <RichText data={job.companyProfile} />
-                    ) : (
-                      'No company profile provided'
-                    )}
-                  </div>
-
-                  <div>
-                    <strong>project outline:</strong>
-                    {job.roleOverview ? (
-                      <RichText data={job.roleOverview} />
-                    ) : (
-                      'No role overview provided'
-                    )}
-                  </div>
-
-                  <div>
-                    <strong>skills applied:</strong>
-                    {job.skillsApplied && <RichText data={job.skillsApplied} />}
-                  </div>
-                </div> */}
+                <div className="UI__job-card__strip">
+                  {' '}
+                  <strong>location: </strong>
+                  {job.locations?.map((location: any) => location.title).join(', ')}
+                  {/* <strong>zone: </strong>
+                  {job.locations?.map((location: any) => location.locationZone).join(', ')}{' '} */}
+                </div>
               </div>
             </div>
 
@@ -353,78 +377,6 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
           ))}
         </div>
       </Activity>
-
-      <div className="bg-card rounded border-border border-2 py-4 flex flex-col md:flex-row md:justify-between md:items-center">
-        <div className="flex flex-col align-center  gap-8">
-          <div className="flex md:flex-row flex-col align-center  gap-8 text-center">
-            <button
-              onClick={() => setToggleOrder('2015')}
-              className="border-2 rounded-md  border-neutral-500 hover:border-red-500 p-2 cursor-pointer md:w-fit  w-full "
-            >
-              sortby2015
-            </button>
-            <div
-              onClick={() => handleSortByYear('byAsc')}
-              className="border-2 rounded-md  border-neutral-500 hover:border-red-500 p-2 cursor-pointer md:w-fit  w-full"
-            >
-              sort by year Asc
-            </div>
-            <div
-              onClick={() => handleSortByYear('byDec')}
-              className="border-2 rounded-md  border-neutral-500 hover:border-red-500 p-2 cursor-pointer md:w-fit  w-full"
-            >
-              sort by year Desc
-            </div>
-          </div>
-          <p>Old Timeline from static json import </p>
-          {state
-            .filter((job) =>
-              job.jobyear[0]?.name ? job.jobyear[0]?.name.includes(toggleOrder) : job,
-            )
-            .map((job) => {
-              return (
-                <div key={job.id}>
-                  {job.jobyear[0]?.name}
-                  <SafeHTML content={job.name || ''} />
-                  <SafeHTML content={job.namecompany || ''} />
-                  {job.startmonth[0].name} - {job.endingmonth[0].name}
-                  <SafeHTML content={job.roleoverview || ''} />
-                  <SafeHTML content={job.skillsapplied || ''} />
-                  {job.joblocation?.[0]?.name && (
-                    <div className="text-sm text-muted-foreground">
-                      Location: {job.joblocation[0].name}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-          {/* {(TimelineDataFeed || []).map(
-            ({ name, roleoverview, id, jobyear, startmonth, joblocation, endingmonth }, index) => {
-              return (
-                <div key={id}>
-                  {jobyear.map(({ name }, index) => {
-                    return <div>{name}</div>
-                  })}
-
-                  {startmonth.map(({ name }, index) => {
-                    return <div>{name}</div>
-                  })}
-                  {endingmonth.map(({ name }, index) => {
-                    return <div>{name}</div>
-                  })}
-                  {joblocation.map(({ name }, index) => {
-                    return <div>{name}</div>
-                  })}
-                  <details>
-                    <summary></summary>
-                    {name}: {roleoverview}
-                  </details>
-                </div>
-              )
-            },
-          )} */}
-        </div>
-      </div>
     </div>
   )
 }
