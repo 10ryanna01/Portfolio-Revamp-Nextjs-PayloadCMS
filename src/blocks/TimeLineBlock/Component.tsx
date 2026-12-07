@@ -164,6 +164,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   }
   // darktheme example note https://codepen.io/AntonioHG/pen/OJYbjNw
 
+  console.log(selectedContentView, 'selectedContentView value')
   return (
     <div className="UI" data-theme="dark">
       <div className="flex flex-row gap-2  p-2    mx-auto text-center">
@@ -236,6 +237,10 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                       <>{job.companyNameinfo}</>
                     )}
                   </h1>
+
+                  <span className="UI__job-card__company-profile">
+                    {job.companyProfile && <RichText data={job.companyProfile} />}
+                  </span>
                 </div>
 
                 <div className="UI__job-card__info">
@@ -247,35 +252,38 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
 
                 <div className="UI__job-card__location">add info or leave blank</div>
                 <div className="UI__job-card__type">
-                  <form>
-                    <label htmlFor={`uuid-${uuid}-apple`}>
-                      <input
-                        type="radio"
-                        id={`uuid-${uuid}-apple`}
-                        name={`uuid-${uuid}-apple`}
-                        value={`uuid-${uuid}-apple`}
-                        checked={selectedContentView === `uuid-${uuid}-apple`}
-                        onChange={(e) => {
-                          setSelectedContentView(e.target.value)
-                        }}
-                      />{' '}
-                      Apple
-                    </label>
+                  <form aria-labelledby="form-title">
+                    <fieldset>
+                      <span id="form-title" className="sr-only">
+                        Select content view
+                      </span>
+                      <label aria-labelledby={`uuid-${uuid}-summary`}>
+                        <input
+                          type="radio"
+                          name={`${uuid}-jobdetails`}
+                          defaultChecked={true}
+                          onChange={() => {
+                            setSelectedContentView(`uuid-${uuid}-summary`)
+                          }}
+                        />{' '}
+                        Summary
+                      </label>
 
-                    <label htmlFor={`uuid-${uuid}-banana`}>
-                      <input
-                        type="radio"
-                        id={`uuid-${uuid}-banana`}
-                        name={`uuid-${uuid}-banana`}
-                        value={`uuid-${uuid}-banana`}
-                        checked={selectedContentView === `uuid-${uuid}-banana`}
-                        onChange={(e) => {
-                          setSelectedContentView(e.target.value)
-                        }}
-                      />{' '}
-                      Banana
-                    </label>
+                      <label aria-labelledby={`uuid-${uuid}-details`}>
+                        <input
+                          type="radio"
+                          name={`${uuid}-jobdetails`}
+                          onChange={() => {
+                            setSelectedContentView(`uuid-${uuid}-details`)
+                          }}
+                        />{' '}
+                        Details
+                      </label>
+                    </fieldset>
                   </form>
+
+                  {/* <button onClick={() => setSelectedContentView('Apple')}>Apple</button>
+                  <button onClick={() => setSelectedContentView('Banana')}>Banana</button> */}
                 </div>
                 <div className="UI__job-card__date">
                   <span className="UI__job-card__side-title">
@@ -296,52 +304,34 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 <div className="UI__job-card__footnote">add footer copy here</div>
                 <div className="UI__job-card__site">add more footercopy</div>
                 <div className="UI__job-card__pattern ">
+                  <div className="  ">
+                    <div>
+                      <strong>project outline:</strong>
+                      {job.roleOverview ? (
+                        <RichText data={job.roleOverview} />
+                      ) : (
+                        'No role overview provided'
+                      )}
+                    </div>
+                  </div>
                   <Activity
-                    mode={selectedContentView === `uuid-${uuid}-banana` ? 'visible' : 'hidden'}
+                    mode={selectedContentView === `uuid-${uuid}-details` ? 'visible' : 'hidden'}
                   >
-                    <div className="  ">
+                    {' '}
+                    <div>
                       <strong>skills applied:</strong>
                       {job.skillsApplied && <RichText data={job.skillsApplied} />}
                     </div>
                   </Activity>
-
+                  {/*
                   <Activity
-                    mode={selectedContentView === `uuid-${uuid}-apple` ? 'visible' : 'hidden'}
+                    mode={selectedContentView === `uuid-${uuid}-banana` ? 'visible' : 'hidden'}
                   >
                     <div>
                       <strong>company profile:</strong>
                       {job.companyProfile && <RichText data={job.companyProfile} />}
                     </div>
-                  </Activity>
-
-                  <details>
-                    <summary>Toggle content</summary>
-
-                    <div className="details">
-                      {/* <div>
-                        <strong>company profile:</strong>
-                        {job.companyProfile ? (
-                          <RichText data={job.companyProfile} />
-                        ) : (
-                          'No company profile provided'
-                        )}
-                      </div> */}
-
-                      {/* <div>
-                        <strong>project outline:</strong>
-                        {job.roleOverview ? (
-                          <RichText data={job.roleOverview} />
-                        ) : (
-                          'No role overview provided'
-                        )}
-                      </div> */}
-
-                      {/* <div className="  ">
-                        <strong>skills applied:</strong>
-                        {job.skillsApplied && <RichText data={job.skillsApplied} />}
-                      </div> */}
-                    </div>
-                  </details>
+                  </Activity> */}
                 </div>
                 <div className="UI__job-card__square UI__job-card__square__one"></div>
                 <div className="UI__job-card__square UI__job-card__square__two"></div>
@@ -358,34 +348,6 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
             /*    //end card */
           ))}
       </div>
-
-      <button
-        onClick={() => setIsUserGeneratedJson(!isUserGeneratedJson)}
-        className="border-2 rounded-md  border-neutral-500 hover:border-red-500 p-2 cursor-pointer"
-      >
-        Toggle user generated data from payload
-      </button>
-
-      <Activity mode={isUserGeneratedJson ? 'visible' : 'hidden'}>
-        <div className="flex flex-col gap-4 border-2 border-red-500 p-4">
-          {timelineJSON?.map((jobitem: TimelineItem) => (
-            <div key={jobitem.id}>
-              {jobitem.jobyear[0]?.name ? jobitem.jobyear[0]?.name : 'no year provided'}
-              <SafeHTML content={jobitem.name || ''} />
-              {jobitem.startmonth?.[0]?.name ?? 'no start month provided'} -
-              {jobitem.endingmonth?.[0]?.name ?? 'no end month provided'}
-              <SafeHTML content={jobitem.namecompany || ''} />
-              <SafeHTML content={jobitem.roleoverview || ''} />
-              <SafeHTML content={jobitem.skillsapplied || ''} />
-              {jobitem.joblocation?.[0]?.name && (
-                <div className="text-sm text-muted-foreground">
-                  Location: {jobitem.joblocation[0].name}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </Activity>
     </div>
   )
 }

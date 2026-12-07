@@ -115,12 +115,13 @@ body.system-theme {
       // box-shadow: 8px 8px 0 #000;
       // background: var(--bg-color);
     }
+    &__company-profile {
+      font-size: 85%;
+    }
 
-    details {
-      p,
-      .payload-richtext {
-        display: inline;
-      }
+    p,
+    .payload-richtext {
+      display: inline;
     }
 
     > * {
