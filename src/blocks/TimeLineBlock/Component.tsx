@@ -1,7 +1,13 @@
 'use client'
 
 import type { TimeLineBlock as TimeLineBlockProps } from '@/payload-types'
-import React, { Activity, useState } from 'react'
+import React, {
+  Activity,
+  addTransitionType,
+  useState,
+  ViewTransition,
+  startTransition,
+} from 'react'
 import DOMPurify from 'isomorphic-dompurify'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 
@@ -41,20 +47,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   const [yearRange, setYearRange] = useState('')
   const [locationRange, setLocationRange] = useState('')
   const [selectedContentView, setSelectedContentView] = useState('')
-
-  // purify DOM is used so that HTML/links content in json feed is safe to render with dangerouslySetInnerHTML
-  function SafeHTML({ content }: { content: string }) {
-    const sanitizedContent = DOMPurify.sanitize(content, {
-      USE_PROFILES: { html: true },
-      ALLOWED_TAGS: ['p', 'b', 'i', 'em', 'strong', 'a', 'ul', 'ol', 'li', 'br', 'u'],
-      ALLOWED_ATTR: ['href', 'target', 'rel'],
-    })
-    return (
-      <>
-        <div dangerouslySetInnerHTML={{ __html: sanitizedContent }} />
-      </>
-    )
-  }
+  const [isOpen, setIsOpen] = useState(false)
 
   const handleSortByYear = (type: 'byAsc' | 'byDec') => {
     const direction = type === 'byAsc' ? 1 : -1
@@ -206,147 +199,150 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
         </div>
 
         <h2 className="text-xl font-bold mb-2">Add Job to Timeline</h2>
-        {jobState
-          .slice()
-          .reverse()
-          .filter((job) => {
-            const year = job.jobYearStartDate?.[0]
-            const yearValue = typeof year === 'string' ? year : year?.title
-            return yearValue ? String(yearValue).includes(toggleOrder) : true
-          })
+        <Activity>
+          {jobState
+            .slice()
+            .reverse()
+            .filter((job) => {
+              const year = job.jobYearStartDate?.[0]
+              const yearValue = typeof year === 'string' ? year : year?.title
+              return yearValue ? String(yearValue).includes(toggleOrder) : true
+            })
 
-          .map((job, uuid) => (
-            // start card
-            /*  //TODO add tool tip on load "scroll to go back in time" */
+            .map((job, uuid) => (
+              // start card
+              /*  //TODO add tool tip on load "scroll to go back in time" */
 
-            <div key={uuid} className="UI__job-card-container">
-              <div className="UI__job-card">
-                <div className="UI__job-card__name">
-                  <h1>
-                    {job.showExtraField ? (
-                      <div>
-                        <Link
-                          href={job.extraDetails ? job.extraDetails : '#'}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {job.companyNameinfo || 'No extra details provided'}
-                        </Link>
-                      </div>
-                    ) : (
-                      <>{job.companyNameinfo}</>
-                    )}
-                  </h1>
-
-                  <span className="UI__job-card__company-profile">
-                    {job.companyProfile && <RichText data={job.companyProfile} />}
-                  </span>
-                </div>
-
-                <div className="UI__job-card__info">
-                  <strong>role:</strong>
-                  {typeof job.jobTitleRole === 'string'
-                    ? job.jobTitleRole
-                    : job.jobTitleRole?.title}
-                </div>
-
-                <div className="UI__job-card__location">add info or leave blank</div>
-                <div className="UI__job-card__type">
-                  <form aria-labelledby="form-title">
-                    <fieldset>
-                      <span id="form-title" className="sr-only">
-                        Select content view
-                      </span>
-                      <label aria-labelledby={`uuid-${uuid}-summary`}>
-                        <input
-                          type="radio"
-                          name={`${uuid}-jobdetails`}
-                          defaultChecked={true}
-                          onChange={() => {
-                            setSelectedContentView(`uuid-${uuid}-summary`)
-                          }}
-                        />{' '}
-                        Summary
-                      </label>
-
-                      <label aria-labelledby={`uuid-${uuid}-details`}>
-                        <input
-                          type="radio"
-                          name={`${uuid}-jobdetails`}
-                          onChange={() => {
-                            setSelectedContentView(`uuid-${uuid}-details`)
-                          }}
-                        />{' '}
-                        Details
-                      </label>
-                    </fieldset>
-                  </form>
-
-                  {/* <button onClick={() => setSelectedContentView('Apple')}>Apple</button>
-                  <button onClick={() => setSelectedContentView('Banana')}>Banana</button> */}
-                </div>
-                <div className="UI__job-card__date">
-                  <span className="UI__job-card__side-title">
-                    <strong>end date:</strong>{' '}
-                  </span>
-                  {job.jobMonthEndDate?.map((jobMonth: any) => jobMonth.title)}
-                  {` `}
-                  {job.jobYearEndDate?.map((jobYear: any) => jobYear.title)}
-                </div>
-                <div className="UI__job-card__weight">
-                  <span className="UI__job-card__side-title">
-                    <strong>start date:</strong>{' '}
-                  </span>
-                  {job.jobMonthStartDate?.map((jobMonth: any) => jobMonth.title)} {` `}
-                  {job.jobYearStartDate?.map((jobYear: any) => jobYear.title)}
-                </div>
-
-                <div className="UI__job-card__footnote">add footer copy here</div>
-                <div className="UI__job-card__site">add more footercopy</div>
-                <div className="UI__job-card__pattern ">
-                  <div className="  ">
-                    <div>
-                      <strong>project outline:</strong>
-                      {job.roleOverview ? (
-                        <RichText data={job.roleOverview} />
+              <div key={uuid} className="UI__job-card-container">
+                <div className="UI__job-card">
+                  <div className="UI__job-card__name">
+                    <h1>
+                      {job.showExtraField ? (
+                        <div>
+                          <Link
+                            href={job.extraDetails ? job.extraDetails : '#'}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {job.companyNameinfo || 'No extra details provided'}
+                          </Link>
+                        </div>
                       ) : (
-                        'No role overview provided'
+                        <>{job.companyNameinfo}</>
                       )}
-                    </div>
-                  </div>
-                  <Activity
-                    mode={selectedContentView === `uuid-${uuid}-details` ? 'visible' : 'hidden'}
-                  >
-                    {' '}
-                    <div>
-                      <strong>skills applied:</strong>
-                      {job.skillsApplied && <RichText data={job.skillsApplied} />}
-                    </div>
-                  </Activity>
-                  {/*
-                  <Activity
-                    mode={selectedContentView === `uuid-${uuid}-banana` ? 'visible' : 'hidden'}
-                  >
-                    <div>
-                      <strong>company profile:</strong>
+                    </h1>
+
+                    <span className="UI__job-card__company-profile">
                       {job.companyProfile && <RichText data={job.companyProfile} />}
-                    </div>
-                  </Activity> */}
-                </div>
-                <div className="UI__job-card__square UI__job-card__square__one"></div>
-                <div className="UI__job-card__square UI__job-card__square__two"></div>
-                <div className="UI__job-card__strip">
-                  {' '}
-                  <strong>location: </strong>
-                  {job.locations?.map((location: any) => location.title).join(', ')}
-                  {/* <strong>zone: </strong>
-                  {job.locations?.map((location: any) => location.locationZone).join(', ')}{' '} */}
+                    </span>
+                  </div>
+
+                  <div className="UI__job-card__info">
+                    <strong>role:</strong>
+                    {typeof job.jobTitleRole === 'string'
+                      ? job.jobTitleRole
+                      : job.jobTitleRole?.title}
+                  </div>
+
+                  <div className="UI__job-card__location">add info or leave blank</div>
+                  <div className="UI__job-card__type">
+                    <form aria-labelledby="form-title">
+                      <fieldset>
+                        <span id="form-title" className="sr-only">
+                          Select content view
+                        </span>
+                        <label aria-labelledby={`uuid-${uuid}-summary`}>
+                          <input
+                            type="radio"
+                            name={`${uuid}-jobdetails`}
+                            defaultChecked={true}
+                            onChange={() => {
+                              setSelectedContentView(`uuid-${uuid}-summary`)
+                              startTransition(() => {
+                                setIsOpen((prev) => !prev)
+                              })
+                            }}
+                          />{' '}
+                          Summary
+                        </label>
+
+                        <label aria-labelledby={`uuid-${uuid}-details`}>
+                          <input
+                            type="radio"
+                            name={`${uuid}-jobdetails`}
+                            onChange={() => {
+                              setSelectedContentView(`uuid-${uuid}-details`)
+                              startTransition(() => {
+                                setIsOpen((prev) => !prev)
+                              })
+                            }}
+                          />{' '}
+                          Details
+                        </label>
+                      </fieldset>
+                    </form>
+
+                    {/* <button onClick={() => setSelectedContentView('Apple')}>Apple</button>
+                  <button onClick={() => setSelectedContentView('Banana')}>Banana</button> */}
+                  </div>
+                  <div className="UI__job-card__date">
+                    <span className="UI__job-card__side-title">
+                      <strong>end date:</strong>{' '}
+                    </span>
+                    {job.jobMonthEndDate?.map((jobMonth: any) => jobMonth.title)}
+                    {` `}
+                    {job.jobYearEndDate?.map((jobYear: any) => jobYear.title)}
+                  </div>
+                  <div className="UI__job-card__weight">
+                    <span className="UI__job-card__side-title">
+                      <strong>start date:</strong>{' '}
+                    </span>
+                    {job.jobMonthStartDate?.map((jobMonth: any) => jobMonth.title)} {` `}
+                    {job.jobYearStartDate?.map((jobYear: any) => jobYear.title)}
+                  </div>
+
+                  <div className="UI__job-card__footnote">add footer copy here</div>
+                  <div className="UI__job-card__site">add more footercopy</div>
+                  <div className="UI__job-card__pattern ">
+                    <Activity>
+                      <div className={`UI__job-card__pattern__outline`}>
+                        <strong>project outline:</strong>
+                        {job.roleOverview ? (
+                          <RichText data={job.roleOverview} />
+                        ) : (
+                          'No role overview provided'
+                        )}
+                      </div>
+                    </Activity>
+
+                    <Activity
+                      mode={
+                        selectedContentView === `uuid-${uuid}-details` && isOpen
+                          ? 'visible'
+                          : 'hidden'
+                      }
+                    >
+                      <ViewTransition enter="slide-in" exit="slide-out">
+                        <div className={`UI__job-card__pattern__outline__skills`}>
+                          <strong>skills applied:</strong>
+                          {job.skillsApplied && <RichText data={job.skillsApplied} />}
+                        </div>
+                      </ViewTransition>
+                    </Activity>
+                  </div>
+                  <div className="UI__job-card__square UI__job-card__square__one"></div>
+                  <div className="UI__job-card__square UI__job-card__square__two"></div>
+                  <div className="UI__job-card__strip">
+                    {' '}
+                    <strong>location: </strong>
+                    {job.locations?.map((location: any) => location.title).join(', ')}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            /*    //end card */
-          ))}
+              /*    //end card */
+            ))}
+        </Activity>
       </div>
     </div>
   )
