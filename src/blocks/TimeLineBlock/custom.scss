@@ -457,37 +457,13 @@ body.system-theme {
     // }
   }
 }
-::view-transition-new(.slide-in) {
-  animation: slide-in-right 300ms ease-out;
+::view-transition-group(*) {
+  animation: 1000ms ease-out;
+}
+::view-transition-new(*) {
+  animation: 1000ms ease-out;
 }
 
-::view-transition-old(.slide-out) {
-  animation: slide-out-left 300ms ease-in;
+::view-transition-old(*) {
+  animation: 1000ms ease-in;
 }
-
-@keyframes slide-in-right {
-  from {
-    translate: 100% 0;
-  }
-}
-
-@keyframes slide-out-left {
-  to {
-    translate: -100% 0;
-  }
-}
-// .expanded {
-//   opacity: 1;
-//   block-size: auto;
-//   block-size: calc-size(auto);
-//   padding-block: 2rem;
-//   display: block;
-
-//   @starting-style {
-//     block-size: 0;
-//     padding-block: 0;
-//     transition: display, block-size, padding-block;
-
-//     transition-duration: 2s;
-//   }
-// }

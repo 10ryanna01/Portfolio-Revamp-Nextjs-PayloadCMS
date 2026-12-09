@@ -10,7 +10,7 @@ import React, {
 } from 'react'
 import DOMPurify from 'isomorphic-dompurify'
 import { RichText } from '@payloadcms/richtext-lexical/react'
-
+import 'animate.css'
 import './custom.scss'
 import TimelineDataFeed from './TimelineData.json'
 import { Link } from '@payloadcms/ui'
@@ -257,33 +257,35 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                       <input
                         type="radio"
                         name="content-view"
-                        id={'summary ' + job.id}
+                        id={'summary' + job.id}
                         value={'summary' + job.id}
                         defaultChecked={'summary' + job.id === 'summary' + job.id}
-                        onChange={(e) =>
-                          setSelected((items) =>
-                            e.target.checked
-                              ? [...items, 'summary' + job.id]
-                              : items.filter((item) => item !== 'summary' + job.id),
-                          )
+                        onChange={() =>
+                          startTransition(() => {
+                            setSelected((items) =>
+                              items.filter((item) => item !== 'details' + job.id),
+                            )
+                          })
                         }
                       />
-                      <label htmlFor={'summary ' + job.id}>summary </label>
+                      <label htmlFor={'summary' + job.id}>summary </label>
 
                       <input
                         type="radio"
                         name="content-view"
-                        id={'details ' + job.id}
+                        id={'details' + job.id}
                         value={'details' + job.id}
                         onChange={(e) =>
-                          setSelected((items) =>
-                            e.target.checked
-                              ? [...items, 'details' + job.id]
-                              : items.filter((item) => item !== 'details' + job.id),
-                          )
+                          startTransition(() => {
+                            setSelected((items) =>
+                              e.target.value === 'details' + job.id
+                                ? [...items, 'details' + job.id]
+                                : items.filter((item) => item !== 'details' + job.id),
+                            )
+                          })
                         }
                       />
-                      <label htmlFor={'details ' + job.id}>details </label>
+                      <label htmlFor={'details' + job.id}>details </label>
                     </fieldset>
                   </form>
                 </div>
@@ -315,13 +317,22 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                     )}
                   </div>
 
-                  {selected.includes('details' + job.id) &&
-                    !selected.includes('summary' + job.id) && (
+                  <Activity mode={selected.includes('details' + job.id) ? 'visible' : 'hidden'}>
+                    <ViewTransition>
+                      <div
+                        className={`UI__job-card__pattern__outline__skills  animate__animated animate__bounceIn`}
+                      >
+                        <strong>skills applied:</strong>
+                        {job.skillsApplied && <RichText data={job.skillsApplied} />}
+                      </div>
+                    </ViewTransition>
+                    {/* {selected.includes('details' + job.id) && (
                       <div className={`UI__job-card__pattern__outline__skills`}>
                         <strong>skills applied:</strong>
                         {job.skillsApplied && <RichText data={job.skillsApplied} />}
                       </div>
-                    )}
+                    )} */}
+                  </Activity>
                 </div>
                 <div className="UI__job-card__square UI__job-card__square__one"></div>
                 <div className="UI__job-card__square UI__job-card__square__two"></div>
