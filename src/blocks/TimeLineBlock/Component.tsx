@@ -240,7 +240,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 </div>
 
                 <div className="UI__job-card__info">
-                  <strong>role:</strong>
+                  <strong>Role: </strong>
                   {typeof job.jobTitleRole === 'string'
                     ? job.jobTitleRole
                     : job.jobTitleRole?.title}
@@ -249,43 +249,45 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 <div className="UI__job-card__location">add info or leave blank</div>
                 <div className="UI__job-card__type">
                   <form aria-labelledby="form-title">
-                    <fieldset>
+                    <fieldset className="UI__form__fieldset">
                       <span id="form-title" className="sr-only">
                         Select content view
                       </span>
-
-                      <input
-                        type="radio"
-                        name="content-view"
-                        id={'summary' + job.id}
-                        value={'summary' + job.id}
-                        defaultChecked={'summary' + job.id === 'summary' + job.id}
-                        onChange={() =>
-                          startTransition(() => {
-                            setSelected((items) =>
-                              items.filter((item) => item !== 'details' + job.id),
-                            )
-                          })
-                        }
-                      />
-                      <label htmlFor={'summary' + job.id}>summary </label>
-
-                      <input
-                        type="radio"
-                        name="content-view"
-                        id={'details' + job.id}
-                        value={'details' + job.id}
-                        onChange={(e) =>
-                          startTransition(() => {
-                            setSelected((items) =>
-                              e.target.value === 'details' + job.id
-                                ? [...items, 'details' + job.id]
-                                : items.filter((item) => item !== 'details' + job.id),
-                            )
-                          })
-                        }
-                      />
-                      <label htmlFor={'details' + job.id}>details </label>
+                      <div className="UI__form__checkbox">
+                        <input
+                          type="radio"
+                          name="content-view"
+                          id={'summary' + job.id}
+                          value={'summary' + job.id}
+                          defaultChecked={'summary' + job.id === 'summary' + job.id}
+                          onChange={() =>
+                            startTransition(() => {
+                              setSelected((items) =>
+                                items.filter((item) => item !== 'details' + job.id),
+                              )
+                            })
+                          }
+                        />
+                        <label htmlFor={'summary' + job.id}>summary </label>
+                      </div>
+                      <div className="UI__form__checkbox">
+                        <input
+                          type="radio"
+                          name="content-view"
+                          id={'details' + job.id}
+                          value={'details' + job.id}
+                          onChange={(e) =>
+                            startTransition(() => {
+                              setSelected((items) =>
+                                e.target.value === 'details' + job.id
+                                  ? [...items, 'details' + job.id]
+                                  : items.filter((item) => item !== 'details' + job.id),
+                              )
+                            })
+                          }
+                        />
+                        <label htmlFor={'details' + job.id}>details </label>
+                      </div>
                     </fieldset>
                   </form>
                 </div>
@@ -305,10 +307,14 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   {job.jobYearStartDate?.map((jobYear: any) => jobYear.title)}
                 </div>
 
-                <div className="UI__job-card__footnote">add footer copy here</div>
-                <div className="UI__job-card__site">add more footercopy</div>
-                <div className="UI__job-card__pattern ">
-                  <div className={`UI__job-card__pattern__outline`}>
+                <div className="UI__job-card__footnote ">
+                  <div className="UI__job-card__footnote__bg"></div>
+                </div>
+                <div className="UI__job-card__site">
+                  <div className="UI__job-card__site__bg-alt"></div>
+                </div>
+                <div className="UI__job-card__pattern">
+                  <div className="UI__job-card__pattern__outline">
                     <strong>project outline:</strong>
                     {job.roleOverview ? (
                       <RichText data={job.roleOverview} />
@@ -318,26 +324,17 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   </div>
 
                   <Activity mode={selected.includes('details' + job.id) ? 'visible' : 'hidden'}>
-                    <ViewTransition default="none" share="close-view">
-                      <div
-                        className={`UI__job-card__pattern__outline__skills animate__animated animate__fadeInUp `}
-                      >
+                    <ViewTransition default="none">
+                      <div className="UI__job-card__pattern__outline__skills">
                         <strong>skills applied:</strong>
                         {job.skillsApplied && <RichText data={job.skillsApplied} />}
                       </div>
                     </ViewTransition>
-                    {/* {selected.includes('details' + job.id) && (
-                      <div className={`UI__job-card__pattern__outline__skills`}>
-                        <strong>skills applied:</strong>
-                        {job.skillsApplied && <RichText data={job.skillsApplied} />}
-                      </div>
-                    )} */}
                   </Activity>
                 </div>
                 <div className="UI__job-card__square UI__job-card__square__one"></div>
                 <div className="UI__job-card__square UI__job-card__square__two"></div>
                 <div className="UI__job-card__strip">
-                  {' '}
                   <strong>location: </strong>
                   {job.locations?.map((location: any) => location.title).join(', ')}
                 </div>

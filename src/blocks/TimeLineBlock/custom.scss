@@ -1,10 +1,16 @@
 /* light theme */
+
 :root {
   --bg-color: #ffd23f;
   --text-primary-color: #27272a;
   --secondary-color: #fffbea;
   --accent-color: #df2935;
-  font-family: 'Roboto Mono', monospace;
+  // font-family: 'Roboto Mono', monospace;
+  font-family: 'Roboto Mono', sans-serif;
+  // text-transform: uppercase;
+  font-weight: 300;
+
+  animation: grain 8s steps(10) infinite;
 }
 
 /* Dark Theme */
@@ -98,7 +104,12 @@ body.system-theme {
       a {
         color: var(--accent-color);
         text-decoration: dashed 0.5px underline var(--text-primary-color);
-
+        &:focus,
+        &:focus-visible,
+        &:focus-within,
+        &:active {
+          outline: 2px dashed var(--bg-color);
+        }
         // border-bottom: 2px dashed var(--bg-color);
       }
     }
@@ -114,6 +125,7 @@ body.system-theme {
       color: var(--accent-color);
     }
     h1 {
+      text-transform: uppercase;
       font-size: clamp(2.2rem, 4.2vw, 3rem);
       line-height: 1;
       font-weight: 500;
@@ -122,6 +134,16 @@ body.system-theme {
       // display: block;
       // width: fit-content;
       // padding: 0.5rem;
+
+      a {
+        color: var(--accent-color);
+        &:focus,
+        &:focus-visible,
+        &:focus-within,
+        &:active {
+          outline: 2px dashed var(--bg-color);
+        }
+      }
     }
     &__name {
       grid-column: 1 / -1;
@@ -148,12 +170,75 @@ body.system-theme {
     &__site {
       font-size: 85%;
     }
+    &__site {
+      padding: 0;
+      min-height: 100%;
+      &__bg-alt {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        background-image: repeating-radial-gradient(
+          ellipse at right,
+          #888 10%,
+          #888 1px,
+          transparent 1px,
+          transparent 3px,
+          #888 3px,
+          #888 4px,
+          transparent 4px,
+          transparent 5px,
+          #888 5px,
+          #888 6px,
+          transparent 6px,
+          #888 6px,
+          #888 7px,
+          transparent 7px,
+          transparent 8px,
+          #888 8px,
+          #888 9px,
+          transparent 9px,
+          transparent 10px
+        );
+        background-size: 20px 40px;
+      }
+    }
     &__date {
       grid-row: 3 / span 4;
       grid-column: 3 / 4;
     }
+
     &__footnote {
       grid-column: 1 / 2;
+      padding: 0;
+      &__bg {
+        min-height: 100%;
+        display: block;
+        padding: 0;
+        background-image: repeating-radial-gradient(
+          ellipse at right,
+          #888 10%,
+          #888 1px,
+          transparent 1px,
+          transparent 3px,
+          #888 3px,
+          #888 4px,
+          transparent 4px,
+          transparent 5px,
+          #888 5px,
+          #888 6px,
+          transparent 6px,
+          #888 6px,
+          #888 7px,
+          transparent 7px,
+          transparent 8px,
+          #888 8px,
+          #888 9px,
+          transparent 9px,
+          transparent 10px
+        );
+        background-size: 20px 40px;
+      }
     }
     &__weight {
       grid-row: 7 / span 1;
@@ -167,6 +252,8 @@ body.system-theme {
 
     &__side-title {
       display: inline-flex;
+      text-transform: capitalize;
+      font-weight: normal !important;
       margin-bottom: 0.75rem;
       border-bottom: 0.5px dashed;
       border-bottom-color: var(--accent-color);
@@ -194,45 +281,6 @@ body.system-theme {
       border-bottom: 0;
     }
 
-    &__checkbox {
-      display: inline-block;
-      pointer-events: none;
-      &:nth-child(1) {
-        margin-right: 30px;
-      }
-      input {
-        height: 0;
-        width: 0;
-        overflow: hidden;
-        position: absolute;
-        z-index: -1;
-        &:checked + label:after {
-          content: '';
-          position: absolute;
-          width: 22px;
-          height: 5px;
-          background: black;
-          left: 3px;
-          transform: rotate(-45deg);
-          top: 10px;
-          border-radius: 5px;
-        }
-      }
-      label {
-        padding: 5px 20px 5px 30px;
-        position: relative;
-        &:before {
-          content: '';
-          position: absolute;
-          border: 1px dashed var(--accent-color);
-          border-bottom-color: var(--accent-color);
-          width: 18px;
-          height: 18px;
-          left: 0;
-        }
-      }
-    }
-
     //decorative
     &__strip {
       grid-column: 1 / 3;
@@ -257,7 +305,7 @@ body.system-theme {
       transition: max-height 0.3s ease-in-out;
       overflow: hidden;
       strong {
-        font-weight: normal;
+        font-weight: bolder;
         text-transform: capitalize;
         font-weight: 100;
         background-image: linear-gradient(rgba(255, 210, 63, 0.5), rgba(255, 210, 63, 0.5));
@@ -271,6 +319,7 @@ body.system-theme {
         transition: all 0.3s ease-in-out;
       }
       &__outline__skills {
+        animation: bounceInUp 0.2s; /* referring directly to the animation's @keyframe declaration */
       }
     }
 
@@ -456,10 +505,63 @@ body.system-theme {
     //   color: var(--accent-color);
     // }
   }
-}
+  // ==========================
+  //  Start styling input fields
+  // ==========================
+  &__form__fieldset {
+    display: flex;
+    flex-direction: row;
+  }
+  &__form__checkbox {
+    pointer-events: auto;
+    display: inline-block;
+    text-transform: capitalize;
+    &:focus,
+    &:focus-visible,
+    &:focus-within,
+    &:active {
+      outline: 2px dashed var(--bg-color);
+    }
+  }
+  &__form__checkbox:nth-child(1) {
+    margin-right: 30px;
+  }
+  &__form__checkbox input {
+    height: 0;
+    width: 0;
+    outline: none;
+    overflow: hidden;
+    position: absolute;
+    z-index: -10;
+  }
+  &__form__checkbox input:checked + label:after {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 5px;
+    background: var(--text-primary-color);
 
-::view-transition-group(.close-view) {
-  animation-duration: 50ms;
+    left: -2px;
+    transform: rotate(-45deg);
+    top: 10px;
+    border-radius: 5px;
+    animation: fadeIn 1s ease;
+  }
+  &__form__checkbox label {
+    padding: 5px 20px 5px 30px;
+    position: relative;
+    cursor: pointer;
+  }
+  &__form__checkbox label:before {
+    content: '';
+    position: absolute;
+    border: 0.5px dashed var(--text-primary-color);
+    width: 18px;
+    height: 18px;
+    left: 0;
+  }
 
-  animation: slideRight 0.2s ease-out;
+  // ==========================
+  // End styling input fields
+  // ==========================
 }
