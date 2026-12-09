@@ -321,16 +321,16 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                     ) : (
                       'No role overview provided'
                     )}
-                  </div>
 
-                  <Activity mode={selected.includes('details' + job.id) ? 'visible' : 'hidden'}>
-                    <ViewTransition default="none">
-                      <div className="UI__job-card__pattern__outline__skills">
-                        <strong>skills applied:</strong>
-                        {job.skillsApplied && <RichText data={job.skillsApplied} />}
-                      </div>
-                    </ViewTransition>
-                  </Activity>
+                    <Activity mode={selected.includes('details' + job.id) ? 'visible' : 'hidden'}>
+                      <ViewTransition default="none">
+                        <div className="UI__job-card__pattern__outline__skills">
+                          <strong>skills applied:</strong>
+                          {job.skillsApplied && <RichText data={job.skillsApplied} />}
+                        </div>
+                      </ViewTransition>
+                    </Activity>
+                  </div>
                 </div>
                 <div className="UI__job-card__square UI__job-card__square__one"></div>
                 <div className="UI__job-card__square UI__job-card__square__two"></div>
