@@ -457,13 +457,9 @@ body.system-theme {
     // }
   }
 }
-::view-transition-group(*) {
-  animation: 1000ms ease-out;
-}
-::view-transition-new(*) {
-  animation: 1000ms ease-out;
-}
 
-::view-transition-old(*) {
-  animation: 1000ms ease-in;
+::view-transition-group(.close-view) {
+  animation-duration: 50ms;
+
+  animation: slideRight 0.2s ease-out;
 }

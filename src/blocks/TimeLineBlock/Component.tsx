@@ -318,9 +318,9 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   </div>
 
                   <Activity mode={selected.includes('details' + job.id) ? 'visible' : 'hidden'}>
-                    <ViewTransition>
+                    <ViewTransition default="none" share="close-view">
                       <div
-                        className={`UI__job-card__pattern__outline__skills  animate__animated animate__bounceIn`}
+                        className={`UI__job-card__pattern__outline__skills animate__animated animate__fadeInUp `}
                       >
                         <strong>skills applied:</strong>
                         {job.skillsApplied && <RichText data={job.skillsApplied} />}
