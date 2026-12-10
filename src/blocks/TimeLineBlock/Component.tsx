@@ -171,7 +171,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
         </select>
       </div>
       <div className="container UI__timeline">
-        <h2 className="text-xl font-bold mb-2">Jobs</h2>
+        <h2 className="text-xl font-bold mb-2">Sort and filter Jobs </h2>
         <div>
           <div className="flex flex-row gap-2">
             <select
@@ -200,7 +200,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
           </div>
         </div>
 
-        <h2 className="text-xl font-bold mb-2">Add Job to Timeline</h2>
+        <h2 className="text-xl font-bold mb-2">Scroll Timeline</h2>
 
         {jobState
           .slice()
@@ -246,7 +246,11 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                     : job.jobTitleRole?.title}
                 </div>
 
-                <div className="UI__job-card__location">add info or leave blank</div>
+                <div className="UI__job-card__location">
+                  {' '}
+                  <strong>location: </strong>
+                  {job.locations?.map((location: any) => location.title).join(', ')}
+                </div>
                 <div className="UI__job-card__type">
                   <form aria-labelledby="form-title">
                     <fieldset className="UI__form__fieldset">
@@ -321,23 +325,20 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                     ) : (
                       'No role overview provided'
                     )}
-
-                    <Activity mode={selected.includes('details' + job.id) ? 'visible' : 'hidden'}>
-                      <ViewTransition default="none">
-                        <div className="UI__job-card__pattern__outline__skills">
-                          <strong>skills applied:</strong>
-                          {job.skillsApplied && <RichText data={job.skillsApplied} />}
-                        </div>
-                      </ViewTransition>
-                    </Activity>
                   </div>
+
+                  <Activity mode={selected.includes('details' + job.id) ? 'visible' : 'hidden'}>
+                    <ViewTransition default="none">
+                      <div className="UI__job-card__pattern__outline__skills">
+                        <strong>skills applied:</strong>
+                        {job.skillsApplied && <RichText data={job.skillsApplied} />}
+                      </div>
+                    </ViewTransition>
+                  </Activity>
                 </div>
                 <div className="UI__job-card__square UI__job-card__square__one"></div>
                 <div className="UI__job-card__square UI__job-card__square__two"></div>
-                <div className="UI__job-card__strip">
-                  <strong>location: </strong>
-                  {job.locations?.map((location: any) => location.title).join(', ')}
-                </div>
+                <div className="UI__job-card__strip"></div>
               </div>
             </div>
 

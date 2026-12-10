@@ -259,7 +259,6 @@ body.system-theme {
     &__pattern {
       grid-row: 6 / span 2;
       height: initial;
-      background-repeat: repeat;
     }
 
     &__side-title {
@@ -290,6 +289,12 @@ body.system-theme {
       border-right-color: var(--accent-color);
       border-bottom: 0.5px dashed;
       border-bottom-color: var(--accent-color);
+    }
+    &__location {
+      display: flex;
+      flex-flow: row;
+      justify-content: normal;
+      align-items: center;
     }
     &__footnote,
     &__type {
@@ -495,6 +500,7 @@ body.system-theme {
       transform 0.1s,
       box-shadow 0.1s;
     cursor: pointer;
+    font-family: Roboto, sans-serif;
 
     &:hover,
     &:focus,
@@ -510,32 +516,10 @@ body.system-theme {
 
       span {
         background: var(--bg-color);
+
+        color: red;
       }
     }
-
-    // ::picker(select) {
-    //   appearance: base-select;
-    //   background: var(--bg-color);
-    // }
-
-    // &::selection {
-    //   background: var(--accent-color);
-    // }
-
-    // option {
-    //   background: var(--secondary-color);
-    // }
-
-    option:focus,
-    option:hover {
-      // background: var(--bg-color);
-      // color: var(--accent-color);
-    }
-
-    // option:checked {
-    //   // background: var(--accent-color);
-    //   color: var(--accent-color);
-    // }
   }
   // ==========================
   //  Start styling input fields
