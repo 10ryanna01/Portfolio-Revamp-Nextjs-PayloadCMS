@@ -9,7 +9,17 @@
   font-family: 'Roboto Mono', sans-serif;
   // text-transform: uppercase;
   font-weight: 300;
-
+  animation: grain 8s steps(10) infinite;
+}
+body.light-theme {
+  --bg-color: #ffd23f;
+  --text-primary-color: #27272a;
+  --secondary-color: #fffbea;
+  --accent-color: #df2935;
+  // font-family: 'Roboto Mono', monospace;
+  font-family: 'Roboto Mono', sans-serif;
+  // text-transform: uppercase;
+  font-weight: 300;
   animation: grain 8s steps(10) infinite;
 }
 
@@ -30,6 +40,30 @@ body.system-theme {
   --header-background: blue;
   ---text-primary-color: fusha;
 }
+// ===================
+// Start Utilities
+// ===================
+
+.utility {
+  &__font-lightest {
+    display: inline;
+    font-family: 'Roboto Mono', sans-serif;
+    font-size: 13.6px;
+    line-height: 20.4px;
+    font-weight: 300;
+  }
+
+  &__font-large-paragraph {
+    display: inline;
+    font-family: 'Roboto Mono', sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 300;
+  }
+}
+// ===================
+// End Utilities
+// ===================
 
 .UI {
   display: flex;
@@ -90,14 +124,12 @@ body.system-theme {
     &:active {
       transform: translateY(-2px);
       box-shadow: 10px 10px 0 var(--text-primary-color);
-      // border: 0.5px solid var(--accent-color);
       border: 0.5px solid var(--text-primary-color);
-      // transform: translateY(-2px);
-      // box-shadow: 8px 8px 0 #000;
-      // background: var(--bg-color);
     }
     &__company-profile {
-      font-size: 85%;
+      @extend .utility__font-lightest;
+
+      // font-size: 85%;
     }
 
     p,
@@ -151,7 +183,10 @@ body.system-theme {
     &__name {
       grid-column: 1 / -1;
       grid-row: 2;
-      padding-bottom: 1.2rem;
+      padding-bottom: 1rem;
+      display: flex;
+      flex-flow: column;
+      gap: 1rem;
     }
 
     &__info,
@@ -167,6 +202,7 @@ body.system-theme {
       writing-mode: vertical-lr;
       padding: 1.2rem 0;
       min-height: 10rem;
+      @extend .utility__font-lightest;
     }
     &__date,
     &__weight,
@@ -295,6 +331,11 @@ body.system-theme {
       flex-flow: row;
       justify-content: normal;
       align-items: center;
+      text-transform: capitalize;
+      @extend .utility__font-lightest;
+      strong {
+        display: contents;
+      }
     }
     &__footnote,
     &__type {
@@ -305,6 +346,10 @@ body.system-theme {
       flex-flow: row;
       align-items: center;
       justify-content: normal;
+      @extend .utility__font-lightest;
+      strong {
+        display: contents;
+      }
     }
 
     //decorative
@@ -328,11 +373,21 @@ body.system-theme {
     &__pattern {
       border-right: 1px dashed var(--accent-color);
       border-bottom: 1px dashed var(--accent-color);
+      padding-top: 1rem;
+      padding-bottom: 1rem;
       transition: max-height 0.3s ease-in-out;
       display: flex;
       flex-flow: column;
       justify-content: center;
       overflow: hidden;
+      .square {
+        height: 18px;
+        width: 18px;
+        display: inline-flex;
+        position: relative;
+        top: 4px;
+        background: var(--text-primary-color);
+      }
 
       strong {
         font-weight: bolder;
@@ -342,12 +397,12 @@ body.system-theme {
         background-repeat: no-repeat;
         background-size: 100% 0.5em;
         background-position: 0 100%;
-        /* every wrapped line gets its own padding */
-        -webkit-box-decoration-break: clone;
+        // /* every wrapped line gets its own padding */
         box-decoration-break: clone;
-
-        transition: all 0.3s ease-in-out;
+        transition: all 0.2s ease-in-out;
+        position: relative;
       }
+
       &__outline {
       }
       &__outline__skills {
@@ -491,33 +546,37 @@ body.system-theme {
 
   select {
     width: 100%;
-    padding: 0.75rem;
+    height: 40px;
+    // padding: 0.75rem;
+    @extend .utility__font-large-paragraph;
     margin-bottom: 1rem;
     border: 2px solid #000;
     box-shadow: 4px 4px 0 #000;
-    appearance: base-select;
     transition:
       transform 0.1s,
       box-shadow 0.1s;
     cursor: pointer;
     font-family: Roboto, sans-serif;
-
     &:hover,
     &:focus,
     &:active {
       transform: translateY(-2px);
       box-shadow: 6px 6px 0 #000;
       background: var(--bg-color);
+      outline-offset: 10px;
+      outline: 2px dashed var(--bg-color);
     }
-    .custom-select {
-      &::picker(select) {
-        appearance: base-select;
-      }
 
-      span {
+    option {
+      @extend .utility__font-large-paragraph;
+      // color: var(--text-primary-color);
+      background: var(--secondary-color);
+      &:hover {
         background: var(--bg-color);
-
-        color: red;
+      }
+      &:checked {
+        background: var(--bg-color);
+        color: var(--text-primary-color);
       }
     }
   }
@@ -534,9 +593,7 @@ body.system-theme {
     text-transform: capitalize;
 
     &:focus,
-    &:focus-visible,
-    &:focus-within,
-    &:active {
+    &:focus-within {
       outline: 2px dashed var(--bg-color);
     }
   }

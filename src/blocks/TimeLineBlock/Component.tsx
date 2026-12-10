@@ -8,50 +8,28 @@ import React, {
   ViewTransition,
   startTransition,
 } from 'react'
-import DOMPurify from 'isomorphic-dompurify'
+
 import { RichText } from '@payloadcms/richtext-lexical/react'
+import { Link } from '@payloadcms/ui'
+
 import 'animate.css'
 import './custom.scss'
 import TimelineDataFeed from './TimelineData.json'
-import { Link } from '@payloadcms/ui'
-interface TimelineItem {
-  id: string | number
-  jobyear: Array<{ name: string }>
-  name?: string
-  position?: string
-  namecompany?: string
-  roleoverview?: string
-  skillsapplied?: string
-  additionalSkillsContent?: string
-  links?: Array<{ url: string; label: string }>
-  jobTitleRole?: { title: string }
-  startmonth?: Array<{ name: string | undefined }>
-  endingmonth?: Array<{ name: string | undefined }>
-  joblocation?: Array<{ name: string | undefined }>
-}
 
 export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   const addJobToTimeline = props.addJobToTimeline || []
   // added user job data from  this components input fields
-  const timelineJSON = props.timelineJSON as TimelineItem[]
-  // 'timelineJSON' object is loaded form custom json inputfield in payload custom json input field
-  // const  {timelineJSON, links} = TimelineDataFeed
-  // TODO put this object into state into state to use filltering
+
   let uuid = crypto.randomUUID()
   console.log(uuid, 'generated UUID')
-  const [isUserGeneratedJson, setIsUserGeneratedJson] = useState(false)
+
   // const [state, setState] = useState(TimelineDataFeed)
   const [state, setState] = useState(TimelineDataFeed)
   const [jobState, setJobState] = useState(addJobToTimeline)
   const [toggleOrder, setToggleOrder] = useState<any>('')
   const [yearRange, setYearRange] = useState('')
   const [locationRange, setLocationRange] = useState('')
-
-  // Store selected items in an array instead of a single boolean
   const [selected, setSelected] = useState<string[]>([])
-
-  const [isOpen, setIsOpen] = useState(false)
-
   const handleSortByYear = (type: 'byAsc' | 'byDec') => {
     const direction = type === 'byAsc' ? 1 : -1
     setState((items) =>
@@ -142,15 +120,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
     })
   }
 
-  // const listUniqueYears = addJobToTimeline
-  //   .map((job) => {
-  //     const year = job.jobYearStartDate?.[0]
-  //     return typeof year === 'string' ? year : year?.title || 'N/A'
-  //   })
-  //   .filter((year, index, self) => self.indexOf(year) === index)
-
   console.log(toggleOrder, 'order is toggled')
-  console.log(timelineJSON, 'timelineJSON object is loaded from the custom json field in payload')
   console.log(addJobToTimeline)
   console.log(yearRange, 'yearRange is set')
 
@@ -161,7 +131,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   // darktheme example note https://codepen.io/AntonioHG/pen/OJYbjNw
 
   return (
-    <div className="UI" data-theme="dark">
+    <div className="UI" data-theme="light">
       <div className="flex flex-row gap-2  p-2    mx-auto text-center">
         <select onChange={(e) => changeTheme(e.target.value)}>
           <option value="dark">Dark Theme</option>
@@ -173,30 +143,44 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
       <div className="container UI__timeline">
         <h2 className="text-xl font-bold mb-2">Sort and filter Jobs </h2>
         <div>
-          <div className="flex flex-row gap-2">
-            <select
-              value={yearRange}
-              onChange={(e) => {
-                toggleYearRanges(e.target.value)
-                // toggleLocationRanges('')
-              }}
-              className="custom-select"
-            >
-              <option value="Select Year Range">Select Year Range</option>
-              <option value="all">Filter by(All Years)</option>
-              <option value="early">Before 2015</option>
-              <option value="mid">2015 - 2019</option>
-              <option value="late">2020 and later</option>
-            </select>
+          <div>
+            <form className="flex flex-row gap-6 w-full ">
+              <label htmlFor="yearRange" className="sr-only">
+                Year Range:
+              </label>
 
-            <select value={locationRange} onChange={(e) => toggleLocationRanges(e.target.value)}>
-              <option defaultValue={'Select & Filter by locations'} value="">
-                Select & Filter by locations
-              </option>
-              <option value="zone1to2">zone 1 to zone 2</option>
-              <option value="zone3to8">zone 3 to zone8</option>
-              <option value="remoteinternational">remote / international</option>
-            </select>
+              <select
+                id="yearRange"
+                value={yearRange}
+                onChange={(e) => {
+                  toggleYearRanges(e.target.value)
+                  // toggleLocationRanges('')
+                }}
+                className="custom-select"
+              >
+                <option value="Select Year Range">Select Year Range</option>
+                <option value="all">Filter by(All Years)</option>
+                <option value="early">Before 2015</option>
+                <option value="mid">2015 - 2019</option>
+                <option value="late">2020 and later</option>
+              </select>
+
+              <label htmlFor="locationRange" className="sr-only">
+                Location Range:
+              </label>
+              <select
+                id="locationRange"
+                value={locationRange}
+                onChange={(e) => toggleLocationRanges(e.target.value)}
+              >
+                <option defaultValue={'Select & Filter by locations'} value="">
+                  Select & Filter by locations
+                </option>
+                <option value="zone1to2">zone 1 to zone 2</option>
+                <option value="zone3to8">zone 3 to zone8</option>
+                <option value="remoteinternational">remote / international</option>
+              </select>
+            </form>
           </div>
         </div>
 
@@ -234,21 +218,20 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                     )}
                   </h1>
 
-                  <span className="UI__job-card__company-profile">
+                  <div className="UI__job-card__company-profile">
                     {job.companyProfile && <RichText data={job.companyProfile} />}
-                  </span>
+                  </div>
                 </div>
 
                 <div className="UI__job-card__info">
-                  <strong>Role: </strong>
+                  <strong>Role: </strong>{' '}
                   {typeof job.jobTitleRole === 'string'
                     ? job.jobTitleRole
                     : job.jobTitleRole?.title}
                 </div>
 
                 <div className="UI__job-card__location">
-                  {' '}
-                  <strong>location: </strong>
+                  <strong>location: </strong>{' '}
                   {job.locations?.map((location: any) => location.title).join(', ')}
                 </div>
                 <div className="UI__job-card__type">
@@ -300,6 +283,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                     <strong>end date:</strong>{' '}
                   </span>
                   {job.jobMonthEndDate?.map((jobMonth: any) => jobMonth.title)}
+                  {` `}
 
                   {job.jobYearEndDate?.map((jobYear: any) => jobYear.title)}
                 </div>
@@ -319,7 +303,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 </div>
                 <div className="UI__job-card__pattern">
                   <div className="UI__job-card__pattern__outline">
-                    <strong>project outline:</strong>
+                    <span className="square"></span> <strong>project outline:</strong>{' '}
                     {job.roleOverview ? (
                       <RichText data={job.roleOverview} />
                     ) : (
@@ -330,7 +314,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   <Activity mode={selected.includes('details' + job.id) ? 'visible' : 'hidden'}>
                     <ViewTransition default="none">
                       <div className="UI__job-card__pattern__outline__skills">
-                        <strong>skills applied:</strong>
+                        <span className="square"></span> <strong>skills applied:</strong>{' '}
                         {job.skillsApplied && <RichText data={job.skillsApplied} />}
                       </div>
                     </ViewTransition>
@@ -341,7 +325,6 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 <div className="UI__job-card__strip"></div>
               </div>
             </div>
-
             /*    //end card */
           ))}
       </div>
