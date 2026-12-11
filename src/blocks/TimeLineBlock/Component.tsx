@@ -12,8 +12,6 @@ import React, {
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { Link } from '@payloadcms/ui'
 
-import 'animate.css'
-import './custom.scss'
 import TimelineDataFeed from './TimelineData.json'
 
 export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
@@ -141,10 +139,12 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
         </select>
       </div>
       <div className="container UI__timeline">
-        <h2 className="text-xl font-bold mb-2">Sort and filter Jobs </h2>
         <div>
           <div>
-            <form className="flex flex-row gap-6 w-full ">
+            <h2 id="filter-timeline-options" className="text-xl font-bold mb-2">
+              Sort and filter Timeline Jobs
+            </h2>
+            <form aria-labelledby="filter-timeline-options" className="flex flex-row gap-6 w-full ">
               <label htmlFor="yearRange" className="sr-only">
                 Year Range:
               </label>
@@ -159,7 +159,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 className="custom-select"
               >
                 <option value="Select Year Range">Select Year Range</option>
-                <option value="all">Filter by(All Years)</option>
+                <option value="all">Filter by (All Years)</option>
                 <option value="early">Before 2015</option>
                 <option value="mid">2015 - 2019</option>
                 <option value="late">2020 and later</option>
@@ -174,7 +174,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 onChange={(e) => toggleLocationRanges(e.target.value)}
               >
                 <option defaultValue={'Select & Filter by locations'} value="">
-                  Select & Filter by locations
+                  Filter by locations
                 </option>
                 <option value="zone1to2">zone 1 to zone 2</option>
                 <option value="zone3to8">zone 3 to zone8</option>
@@ -255,7 +255,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                             })
                           }
                         />
-                        <label htmlFor={'summary' + job.id}>summary </label>
+                        <label htmlFor={'summary' + job.id}>summary</label>
                       </div>
                       <div className="UI__form__checkbox">
                         <input
@@ -273,7 +273,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                             })
                           }
                         />
-                        <label htmlFor={'details' + job.id}>details </label>
+                        <label htmlFor={'details' + job.id}>details</label>
                       </div>
                     </fieldset>
                   </form>
