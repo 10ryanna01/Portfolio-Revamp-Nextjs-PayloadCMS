@@ -25,12 +25,50 @@ body.light-theme {
 
 /* Dark Theme */
 body.dark-theme {
-  --bg-color: #34d399;
+  // --bg-color: #34d399;
+  // --bg-color: #8338ec;
+  --bg-color: #ff6b35;
   --text-primary-color: #fbbf24;
   --secondary-color: #27272a;
   --accent-color: #e4e4e7;
 
   font-family: 'JetBrains Mono', Monaco, Consolas, 'Ubuntu Mono', monospace;
+}
+
+@keyframes bg-animation {
+  0% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-5%, -5%);
+  }
+  20% {
+    transform: translate(-10%, 5%);
+  }
+  30% {
+    transform: translate(5%, -10%);
+  }
+  40% {
+    transform: translate(-5%, 15%);
+  }
+  50% {
+    transform: translate(-10%, 5%);
+  }
+  60% {
+    transform: translate(15%, 0);
+  }
+  70% {
+    transform: translate(0, 10%);
+  }
+  80% {
+    transform: translate(-15%, 0);
+  }
+  90% {
+    transform: translate(10%, 5%);
+  }
+  100% {
+    transform: translate(5%, 0);
+  }
 }
 
 /* System Theme */
@@ -85,10 +123,35 @@ body.system-theme {
     transform: translateX(-20%);
   }
 
+  .bg {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    right: -50%;
+    bottom: -50%;
+    width: 200%;
+    height: 200vh;
+    background: transparent url('http://assets.iceable.com/img/noise-transparent.png') repeat 0 0;
+    background-repeat: repeat;
+    animation: bg-animation 0.2s infinite;
+    opacity: 0.9;
+    visibility: visible;
+    display: content;
+  }
   &__timeline {
     // div a {
     //   color: #950606;
     // }
+
+    &:after {
+      content: '';
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Dissolve_Noise_Texture.png');
+      height: 300%;
+      width: 300%;
+      position: fixed;
+      opacity: 0.1;
+      animation: animateGrain 8s steps(10) infinite;
+    }
   }
 
   &__job-card {
@@ -126,6 +189,7 @@ body.system-theme {
       box-shadow: 10px 10px 0 var(--text-primary-color);
       border: 0.5px solid var(--text-primary-color);
     }
+
     &__company-profile {
       @extend .utility__font-lightest;
 
