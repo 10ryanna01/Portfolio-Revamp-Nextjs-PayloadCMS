@@ -210,13 +210,7 @@ export interface Page {
     media?: (string | null) | Media;
   };
   layout: (
-    | CallToActionBlock
-    | ContentBlock
-    | MediaBlock
-    | ArchiveBlock
-    | FormBlock
-    | TimeLineBlock
-    | HeaderBlockComponent
+    CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock | TimeLineBlock | HeaderBlockComponent
   )[];
   meta?: {
     title?: string | null;
