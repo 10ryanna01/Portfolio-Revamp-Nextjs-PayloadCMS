@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 
 import type { HeaderBlockComponent as HeaderBlockComponentProps } from '@/payload-types'
@@ -7,20 +8,47 @@ import Image from 'next/image'
 export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props) => {
   const profilePicture = '/media/profilepicture.png'
 
+  const changeTheme = (theme: string) => {
+    document.body.classList.remove('light-theme', 'dark-theme')
+    if (theme === 'light') {
+      document.body.classList.add('light-theme')
+    }
+    if (theme === 'dark') {
+      document.body.classList.add('dark-theme')
+    }
+  }
+
   return (
     <div className="UI" data-theme="light">
       {/* {props.headerText && <h1>{props.headerText}</h1>} */}
       <div className="UI__header">
         <div className="UI__header__body">
           <div className="UI__header__body__title">
+            <div className="switch-wrapper">
+              <label className="switch">
+                <span className="switch-label sr-only">change Theme</span>
+                <input
+                  type="checkbox"
+                  defaultChecked={true}
+                  value="light"
+                  onChange={(e) => changeTheme(e.target.checked ? 'light' : 'dark')}
+                />
+                <div className="button">
+                  <div className="light"></div>
+                  <div className="dots"></div>
+                  <div className="characters"></div>
+                  <div className="shine"></div>
+                  <div className="shadow"></div>
+                </div>
+              </label>
+            </div>
             <h1 className="UI__header__body__title__copy">frontend dev</h1>
           </div>
           <div className="UI__header__body__links">
             <ul className="UI__header__body__links__list">
               <li className="UI__header__body__links__list__item">
-                <Link href="#">bio / theme</Link>
+                <Link href="#">Bio</Link>
               </li>
-
               <li className="UI__header__body__links__list__item">
                 <Link href="#">Connect - icons </Link>
               </li>
@@ -32,8 +60,7 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
           </div>
           <div className="UI__header__body__description">
             <div className="UI__header__body__description__text">
-              <p>Ryann Al-lahiq, experienced Frontend Developer</p>
-              <p>based in London, UK</p>
+              <p>Ryann Al-lahiq, experienced Frontend Developer based in London, UK</p>
             </div>
             <Image
               className="UI__header__body__description__img"

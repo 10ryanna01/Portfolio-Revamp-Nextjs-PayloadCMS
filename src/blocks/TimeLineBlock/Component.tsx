@@ -28,25 +28,10 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   const [yearRange, setYearRange] = useState('')
   const [locationRange, setLocationRange] = useState('')
   const [selected, setSelected] = useState<string[]>([])
-  const handleSortByYear = (type: 'byAsc' | 'byDec') => {
-    const direction = type === 'byAsc' ? 1 : -1
-    setState((items) =>
-      [...items].sort(
-        (a, b) => direction * (Number(a.jobyear[0]?.name) - Number(b.jobyear[0]?.name)),
-      ),
-    )
-    setJobState((jobs) => {
-      const getYear = (job: (typeof jobs)[number]) => {
-        const year = job.jobYearStartDate?.[0]
-        return Number(typeof year === 'string' ? year : year?.title)
-      }
-      return [...jobs].sort((a, b) => direction * (getYear(a) - getYear(b)))
-    })
-    setToggleOrder('')
-  }
 
   const toggleYearRanges = (value: string) => {
     setYearRange(value)
+    locationRange && toggleLocationRanges('Select & Filter by locations')
     setJobState(() => {
       if (value === '' || value === 'Select Year Range') return addJobToTimeline
       const filteredJobs = addJobToTimeline.filter((job) => {
@@ -82,6 +67,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
 
   const toggleLocationRanges = (value: string) => {
     setLocationRange(value)
+    yearRange && setYearRange('Select Year Range')
     setJobState(() => {
       if (value === '') return addJobToTimeline
       const filteredJobs = addJobToTimeline.filter((job) => {
@@ -119,14 +105,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   }
 
   console.log(toggleOrder, 'order is toggled')
-  console.log(addJobToTimeline)
   console.log(yearRange, 'yearRange is set')
-
-  const changeTheme = (theme: string) => {
-    document.body.classList.remove('light-theme', 'dark-theme', 'system-theme')
-    document.body.classList.add(`${theme}-theme`)
-  }
-  // darktheme example note https://codepen.io/AntonioHG/pen/OJYbjNw
 
   const handleLinkClick = (event: React.MouseEvent<HTMLDivElement>) => {
     const link =
@@ -140,16 +119,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   return (
     <div className="UI" data-theme="light-theme">
       {/* <div className="bg">experimental bg texture </div> */}
-      <div className="flex flex-row gap-2  p-2 mx-auto text-center">
-        <label htmlFor="theme-scheme" className="sr-only">
-          Choose Theme:
-        </label>
-        <select id="theme-scheme" onChange={(e) => changeTheme(e.target.value)}>
-          <option value="light">Light Theme</option>
-          <option value="dark">Dark Theme</option>
-          {/* <option value="system">System Theme</option> */}
-        </select>
-      </div>
+
       <div className="container UI__timeline">
         <div>
           <div>
@@ -174,7 +144,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 <option value="all">Filter by (All Years)</option>
                 <option value="early">Before 2015</option>
                 <option value="mid">2015 - 2019</option>
-                <option value="late">2020 and later</option>
+                <option value="late">2020 to present</option>
               </select>
 
               <label htmlFor="locationRange" className="sr-only">
@@ -189,7 +159,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   Filter by locations
                 </option>
                 <option value="zone1to2">zone 1 to zone 2</option>
-                <option value="zone3to8">zone 3 to zone8</option>
+                <option value="zone3to8">zone 3 to zone 8</option>
                 <option value="remoteinternational">remote / international</option>
               </select>
             </form>
@@ -314,15 +284,6 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   <div className="UI__job-card__site__bg-alt"></div>
                 </div>
                 <div className="UI__job-card__pattern">
-                  <div className="UI__job-card__pattern__outline" onClick={handleLinkClick}>
-                    <span className="square"></span> <strong>project outline:</strong>{' '}
-                    {job.roleOverview ? (
-                      <RichText data={job.roleOverview} />
-                    ) : (
-                      'No role overview provided'
-                    )}
-                  </div>
-
                   <Activity mode={selected.includes('details' + job.id) ? 'visible' : 'hidden'}>
                     <ViewTransition default="none">
                       <div
@@ -334,6 +295,14 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                       </div>
                     </ViewTransition>
                   </Activity>
+                  <div className="UI__job-card__pattern__outline" onClick={handleLinkClick}>
+                    <span className="square"></span> <strong>project outline:</strong>{' '}
+                    {job.roleOverview ? (
+                      <RichText data={job.roleOverview} />
+                    ) : (
+                      'No role overview provided'
+                    )}
+                  </div>
                 </div>
                 <div className="UI__job-card__square UI__job-card__square__one"></div>
                 <div className="UI__job-card__square UI__job-card__square__two"></div>
