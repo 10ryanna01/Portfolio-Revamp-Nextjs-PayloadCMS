@@ -126,7 +126,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
             aria-labelledby="filter-timeline-options"
             className="flex flex-row gap-6 w-full "
           >
-            <legend id="filter-timeline-options" className="sr-only  ">
+            <legend id="filter-timeline-options" className="sr-only">
               Sort and filter Timeline Jobs
             </legend>
             <label htmlFor="yearRange" className="sr-only">
@@ -138,7 +138,6 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
               value={yearRange}
               onChange={(e) => {
                 toggleYearRanges(e.target.value)
-                // toggleLocationRanges('')
               }}
               className="custom-select"
             >
@@ -179,9 +178,6 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
           })
 
           .map((job, index) => (
-            // start card
-            /*  //TODO add tool tip on load "scroll to go back in time" */
-
             <div key={job.id ?? index} className="UI__job-card-container">
               <div className="UI__job-card">
                 <div className="UI__job-card__name">
