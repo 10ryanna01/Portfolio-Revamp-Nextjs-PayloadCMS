@@ -46,7 +46,8 @@ const nextConfig: NextConfig = {
     return [
       // Wildcard path matching
       {
-        source: '/:path/:slug*',
+        // source: '/:path/:slug*',
+        source: '/:path',
         destination: '/',
         permanent: true,
       },
