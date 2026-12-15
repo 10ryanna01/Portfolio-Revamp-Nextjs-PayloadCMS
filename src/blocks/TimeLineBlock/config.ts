@@ -119,11 +119,6 @@ const AddJobToTimeline: Field = {
         },
       ],
     },
-    // linkGroup({
-    //   overrides: {
-    //     maxRows: 2,
-    //   },
-    // }),
 
     {
       name: 'locations',

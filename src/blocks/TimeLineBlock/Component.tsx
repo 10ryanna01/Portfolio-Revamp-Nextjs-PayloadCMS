@@ -128,18 +128,26 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   }
   // darktheme example note https://codepen.io/AntonioHG/pen/OJYbjNw
 
+  const handleLinkClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    const link =
+      event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
+    if (!link) return
+
+    event.preventDefault()
+    window.open(link.href, '_blank', 'noopener,noreferrer')
+  }
+
   return (
-    <div className="UI" data-theme="light">
+    <div className="UI" data-theme="light-theme">
       {/* <div className="bg">experimental bg texture </div> */}
-      <div className="flex flex-row gap-2  p-2    mx-auto text-center">
-        <label htmlFor="theme" className="sr-only">
+      <div className="flex flex-row gap-2  p-2 mx-auto text-center">
+        <label htmlFor="theme-scheme" className="sr-only">
           Choose Theme:
         </label>
-        <select onChange={(e) => changeTheme(e.target.value)}>
-          <option value="dark">Dark Theme</option>
-
+        <select id="theme-scheme" onChange={(e) => changeTheme(e.target.value)}>
           <option value="light">Light Theme</option>
-          <option value="system">System Theme</option>
+          <option value="dark">Dark Theme</option>
+          {/* <option value="system">System Theme</option> */}
         </select>
       </div>
       <div className="container UI__timeline">
@@ -211,8 +219,8 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                       <div>
                         <Link
                           href={job.extraDetails ? job.extraDetails : '#'}
-                          target="_blank"
                           rel="noopener noreferrer"
+                          target="_blank"
                         >
                           {job.companyNameinfo || 'No extra details provided'}
                         </Link>
@@ -306,7 +314,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                   <div className="UI__job-card__site__bg-alt"></div>
                 </div>
                 <div className="UI__job-card__pattern">
-                  <div className="UI__job-card__pattern__outline">
+                  <div className="UI__job-card__pattern__outline" onClick={handleLinkClick}>
                     <span className="square"></span> <strong>project outline:</strong>{' '}
                     {job.roleOverview ? (
                       <RichText data={job.roleOverview} />
@@ -317,7 +325,10 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
 
                   <Activity mode={selected.includes('details' + job.id) ? 'visible' : 'hidden'}>
                     <ViewTransition default="none">
-                      <div className="UI__job-card__pattern__outline__skills">
+                      <div
+                        className="UI__job-card__pattern__outline__skills"
+                        onClick={handleLinkClick}
+                      >
                         <span className="square"></span> <strong>skills applied:</strong>{' '}
                         {job.skillsApplied && <RichText data={job.skillsApplied} />}
                       </div>
