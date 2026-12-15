@@ -121,52 +121,53 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
       {/* <div className="bg">experimental bg texture </div> */}
 
       <div className="container UI__timeline">
-        <div>
-          <div>
-            <h2 id="filter-timeline-options" className="text-xl font-bold mb-2">
+        <div className="UI__timeline__filters">
+          <fieldset
+            aria-labelledby="filter-timeline-options"
+            className="flex flex-row gap-6 w-full "
+          >
+            <legend id="filter-timeline-options" className="sr-only  ">
               Sort and filter Timeline Jobs
-            </h2>
-            <form aria-labelledby="filter-timeline-options" className="flex flex-row gap-6 w-full ">
-              <label htmlFor="yearRange" className="sr-only">
-                Year Range:
-              </label>
+            </legend>
+            <label htmlFor="yearRange" className="sr-only">
+              Year Range:
+            </label>
 
-              <select
-                id="yearRange"
-                value={yearRange}
-                onChange={(e) => {
-                  toggleYearRanges(e.target.value)
-                  // toggleLocationRanges('')
-                }}
-                className="custom-select"
-              >
-                <option value="Select Year Range">Select Year Range</option>
-                <option value="all">Filter by (All Years)</option>
-                <option value="early">Before 2015</option>
-                <option value="mid">2015 - 2019</option>
-                <option value="late">2020 to present</option>
-              </select>
+            <select
+              id="yearRange"
+              value={yearRange}
+              onChange={(e) => {
+                toggleYearRanges(e.target.value)
+                // toggleLocationRanges('')
+              }}
+              className="custom-select"
+            >
+              <option value="Select Year Range">Select Year Range</option>
+              <option value="all">Filter by (All Years)</option>
+              <option value="early">Before 2015</option>
+              <option value="mid">2015 - 2019</option>
+              <option value="late">2020 to present</option>
+            </select>
 
-              <label htmlFor="locationRange" className="sr-only">
-                Location Range:
-              </label>
-              <select
-                id="locationRange"
-                value={locationRange}
-                onChange={(e) => toggleLocationRanges(e.target.value)}
-              >
-                <option defaultValue={'Select & Filter by locations'} value="">
-                  Filter by locations
-                </option>
-                <option value="zone1to2">zone 1 to zone 2</option>
-                <option value="zone3to8">zone 3 to zone 8</option>
-                <option value="remoteinternational">remote / international</option>
-              </select>
-            </form>
-          </div>
+            <label htmlFor="locationRange" className="sr-only">
+              Location Range:
+            </label>
+            <select
+              id="locationRange"
+              value={locationRange}
+              onChange={(e) => toggleLocationRanges(e.target.value)}
+            >
+              <option defaultValue={'Select & Filter by locations'} value="">
+                Filter by locations
+              </option>
+              <option value="zone1to2">zone 1 to zone 2</option>
+              <option value="zone3to8">zone 3 to zone 8</option>
+              <option value="remoteinternational">remote / international</option>
+            </select>
+          </fieldset>
         </div>
 
-        <h2 className="text-xl font-bold mb-2">Scroll Timeline</h2>
+        <h2 className="UI__timeline__heading text-xl font-bold mb-2">Scroll Timeline</h2>
 
         {jobState
           .slice()
@@ -219,9 +220,9 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 <div className="UI__job-card__type">
                   <form aria-labelledby="form-title">
                     <fieldset className="UI__form__fieldset">
-                      <span id="form-title" className="sr-only">
+                      <legend id="form-title" className="sr-only">
                         Select content view
-                      </span>
+                      </legend>
                       <div className="UI__form__checkbox">
                         <input
                           type="radio"
