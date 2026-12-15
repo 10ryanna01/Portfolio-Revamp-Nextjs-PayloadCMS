@@ -40,12 +40,13 @@ const nextConfig: NextConfig = {
 
     return webpackConfig
   },
+  trailingSlash: true,
   reactStrictMode: true,
   async redirects() {
     return [
       // Wildcard path matching
       {
-        source: '/:slug/:path*',
+        source: '/:path/:slug*',
         destination: '/',
         permanent: true,
       },

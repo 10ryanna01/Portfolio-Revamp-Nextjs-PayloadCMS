@@ -32,8 +32,7 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
           </div>
           <div className="UI__header__body__description">
             <div className="UI__header__body__description__text">
-              <p>Ryann Al-lahiq, experienced</p>
-              <p> Frontend Developer</p>
+              <p>Ryann Al-lahiq, experienced Frontend Developer</p>
               <p>based in London, UK</p>
             </div>
             <Image
