@@ -13,9 +13,10 @@ const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 const nextConfig: NextConfig = {
   images: {
+    formats: ['image/avif', 'image/webp'],
     localPatterns: [
       {
-        pathname: '/api/media/file/**',
+        pathname: '/media/**',
       },
     ],
     qualities: [100],
@@ -40,7 +41,16 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   reactStrictMode: true,
-  redirects,
+  async redirects() {
+    return [
+      // Wildcard path matching
+      {
+        source: '/:slug/:path*',
+        destination: '/',
+        permanent: true,
+      },
+    ]
+  },
   turbopack: {
     root: path.resolve(dirname),
   },

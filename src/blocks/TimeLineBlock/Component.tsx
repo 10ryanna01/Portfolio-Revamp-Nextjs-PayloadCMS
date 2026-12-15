@@ -132,6 +132,9 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
     <div className="UI" data-theme="light">
       {/* <div className="bg">experimental bg texture </div> */}
       <div className="flex flex-row gap-2  p-2    mx-auto text-center">
+        <label htmlFor="theme" className="sr-only">
+          Choose Theme:
+        </label>
         <select onChange={(e) => changeTheme(e.target.value)}>
           <option value="dark">Dark Theme</option>
 

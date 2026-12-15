@@ -103,8 +103,8 @@ body.system-theme {
     background: transparent;
 
     transition:
-      color 0.5s ease-in-out,
-      background 0.5s ease-in-out;
+      color 0.3s ease,
+      background 0.3s ease;
     &:hover {
       background: var(--text-primary-color);
       color: var(--secondary-color);
@@ -119,42 +119,63 @@ body.system-theme {
 .UI {
   &__header {
     display: flex;
-    gap: 1rem;
-    padding: 1rem;
-    border-bottom: brown 13px solid;
-    border-top: brown 13px solid;
+    // gap: 1rem;
+    // padding: 1rem;
+    // border-bottom: brown 13px solid;
+    // border-top: brown 13px solid;
   }
 
   &__header__body {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
     grid-template-rows: 1fr;
-
     width: 100%;
-    grid-template-areas: 'title title title links description';
+    grid-template-areas: 'title title title links description description';
 
     &__title {
       grid-area: title;
-      border-top: 1px solid var(--text-primary-color);
+      border-top: 2px solid var(--text-primary-color);
       border-bottom: 1px solid var(--text-primary-color);
       display: flex;
       align-items: center;
-
+      container-type: inline-size;
       justify-content: center;
+      // animation: rubberBand 0.51s ease-in-out both;
+
       @extend .utility__invert-colors;
       &__copy {
-        resize: horizontal;
-        text-fit: grow 300%;
-        font-size: 5rem;
+        text-transform: uppercase;
+        font-family: 'Roboto Mono';
+        // font-family: 'Titillium Web', sans-serif;
+
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: 4px;
+        font-size: clamp(1rem, 10cqi, 5rem);
       }
     }
     &__description {
       grid-area: description;
       display: flex;
+      flex-flow: row;
+
+      text-transform: uppercase;
+      justify-content: center;
+      align-items: center;
       @extend .utility__invert-colors;
-      border-top: 1px solid var(--text-primary-color);
+      @extend .utility__font-large-paragraph;
+      border-top: 2px solid var(--text-primary-color);
       border-bottom: 1px solid var(--text-primary-color);
+      &__text {
+        display: flex;
+        flex-flow: column;
+      }
+      &__img {
+        width: auto;
+        border-radius: 100%;
+        border: 2px solid var(--bg-color);
+      }
     }
     &__links {
       grid-area: links;
@@ -168,11 +189,21 @@ body.system-theme {
         &__item {
           text-align: left;
           padding: 0.5rem;
+          // font-family: 'Titillium Web', sans-serif;
+
+          text-transform: uppercase;
           border-bottom: 1px solid var(--text-primary-color);
           display: flex;
           flex-flow: column;
           width: 100%;
           @extend .utility__invert-colors;
+          @extend .utility__font-large-paragraph;
+          &:first-child {
+            border-top: 2px solid var(--text-primary-color);
+          }
+          &:last-child {
+            border-bottom: none;
+          }
         }
       }
     }
@@ -183,6 +214,7 @@ body.system-theme {
   display: flex;
   flex-flow: column;
   width: 100%;
+  margin: 0 auto;
   font-family: inherit;
   background: var(--secondary-color);
   color: var(--text-primary-color) !important;
@@ -274,7 +306,7 @@ body.system-theme {
     p,
     .payload-richtext {
       display: inline;
-
+      @extend .utility__font-lightest;
       a {
         color: var(--accent-color);
         text-decoration: dashed 0.5px underline var(--text-primary-color);
@@ -697,6 +729,10 @@ body.system-theme {
       transform 0.1s,
       box-shadow 0.1s;
     cursor: pointer;
+    ::picker(select) {
+      appearance: base-select;
+      padding-right: 20px;
+    }
     &:hover,
     &:focus,
     &:active {
