@@ -14,6 +14,13 @@ const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
 const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Allow images from all domains for hosting images externally
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '*', // Allow images from all domains
+      },
+    ],
     localPatterns: [
       {
         pathname: '/media/**',
