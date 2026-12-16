@@ -30,8 +30,6 @@ const nextConfig: NextConfig = {
           pathname: '/media/**',
         }
       }),
-      // Allow images from all domains for hosting images externally
-      // TODO scope down domain after testing external image hosting
     ],
   },
   webpack: (webpackConfig) => {
