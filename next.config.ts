@@ -50,18 +50,18 @@ const nextConfig: NextConfig = {
   },
   trailingSlash: true,
   reactStrictMode: true,
-  redirects() {
-    return [
-      // Wildcard path matching
-      {
-        // source: '/:path/:slug',
+  // redirects() {
+  //   return [
+  //     // Wildcard path matching
+  //     {
+  //       // source: '/:path/:slug',
 
-        source: '/:path',
-        destination: '/',
-        permanent: true,
-      },
-    ]
-  },
+  //       source: '/:path',
+  //       destination: '/',
+  //       permanent: true,
+  //     },
+  //   ]
+  // },
 
   turbopack: {
     root: path.resolve(dirname),
