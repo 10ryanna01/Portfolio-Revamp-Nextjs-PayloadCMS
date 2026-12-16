@@ -622,13 +622,13 @@ body.system-theme {
     border-color: var(--accent-color);
     border-width: 3px;
     &:nth-child(even) {
-      border-left: 3px dashed;
+      border-left: 3px dashed var(--accent-color);
       padding-right: 0;
       align-items: start;
     }
 
     &:nth-child(odd) {
-      border-right: 3px dashed;
+      border-right: 3px dashed var(--accent-color);
       padding-left: 0;
       align-items: end;
     }
@@ -733,6 +733,29 @@ body.system-theme {
       &:checked {
         background: var(--bg-color);
         color: var(--text-primary-color);
+      }
+    }
+
+    ::picker(select) {
+      opacity: 0;
+      height: 0;
+      transition: all 0.5s;
+      transition-behavior: allow-discrete;
+
+      background: white;
+      border-radius: 0.5rem;
+      border: 2px solid black;
+      padding: 0.5rem;
+      overflow: clip;
+    }
+
+    :open::picker(select) {
+      height: 9rem;
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+        height: 0;
       }
     }
   }
