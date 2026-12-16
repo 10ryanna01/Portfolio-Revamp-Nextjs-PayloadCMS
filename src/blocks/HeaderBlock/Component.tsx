@@ -7,7 +7,7 @@ import Image from 'next/image'
 import { FaLinkedin, FaGithub, FaDownload } from 'react-icons/fa'
 
 export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props) => {
-  const profilePicture = '/media/profilepicture.png'
+  const profilePicture = '/media/profilepicture.jpg'
 
   const changeTheme = (theme: string) => {
     document.body.classList.remove('light-theme', 'dark-theme')
