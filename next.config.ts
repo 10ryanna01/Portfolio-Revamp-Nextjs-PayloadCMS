@@ -8,17 +8,14 @@ const dirname = path.dirname(__filename)
 import { redirects } from './redirects'
 
 const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/media/**`
   : process.env.__NEXT_PRIVATE_ORIGIN ||
     'http://localhost:3000' ||
-    'https://portfolio-revamp-nextjs-payload-cms.vercel.app/'
+    'https://portfolio-revamp-nextjs-payload-cms.vercel.app'
 
 const nextConfig: NextConfig = {
   images: {
-    domains: ['https://portfolio-revamp-nextjs-payload-cms.vercel.app/'],
-
     formats: ['image/avif', 'image/webp'],
-
     localPatterns: [
       {
         pathname: '/media/**',
@@ -33,7 +30,6 @@ const nextConfig: NextConfig = {
           hostname: url.hostname,
           protocol: url.protocol.replace(':', '') as 'http' | 'https',
           pathname: '/media/**',
-          search: '',
         }
       }),
       // Allow images from all domains for hosting images externally
@@ -55,7 +51,7 @@ const nextConfig: NextConfig = {
   },
   trailingSlash: true,
   reactStrictMode: true,
-  async redirects() {
+  redirects() {
     return [
       // Wildcard path matching
       {
