@@ -21,16 +21,23 @@ const nextConfig: NextConfig = {
     ],
     qualities: [100],
     remotePatterns: [
-      ...[NEXT_PUBLIC_SERVER_URL /* 'https://example.com' */].map((item) => {
-        const url = new URL(item)
-
-        return {
-          hostname: url.hostname,
-          protocol: url.protocol.replace(':', '') as 'http' | 'https',
-          pathname: '/media/**',
-        }
-      }),
+      {
+        protocol: 'https',
+        hostname: 'portfolio-revamp-nextjs-payload-cms.vercel.app',
+        pathname: '/media/**',
+      },
     ],
+    // remotePatterns: [
+    //   ...[NEXT_PUBLIC_SERVER_URL /* 'https://example.com' */].map((item) => {
+    //     const url = new URL(item)
+
+    //     return {
+    //       hostname: url.hostname,
+    //       protocol: url.protocol.replace(':', '') as 'http' | 'https',
+    //       pathname: '/media/**',
+    //     }
+    //   }),
+    // ],
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
