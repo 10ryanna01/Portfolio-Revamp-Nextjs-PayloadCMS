@@ -5,11 +5,9 @@ import type { HeaderBlockComponent as HeaderBlockComponentProps } from '@/payloa
 import { Link } from '@payloadcms/ui'
 import Image from 'next/image'
 import { FaLinkedin, FaGithub, FaDownload } from 'react-icons/fa'
-import profileimage from '../../../public/media/profilepicture.jpg'
+
 export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props) => {
-  const profilePicture = profileimage
-  const profilePictureRemote =
-    'https://portfolio-revamp-nextjs-payload-cms.vercel.app/media/profilepicture.jpg'
+  const profilePicture = '/media/profilepicture.jpg'
 
   const changeTheme = (theme: string) => {
     document.body.classList.remove('light-theme', 'dark-theme')
@@ -85,7 +83,7 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
             </div>
             <Image
               className="UI__header__body__description__img"
-              src={profileimage}
+              src={profilePicture}
               alt="Profile Picture Ryann Al-lahiq"
               width={100}
               height={100}
