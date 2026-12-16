@@ -9,9 +9,7 @@ import { redirects } from './redirects'
 
 const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/media/**`
-  : process.env.__NEXT_PRIVATE_ORIGIN ||
-    'http://localhost:3000' ||
-    'https://portfolio-revamp-nextjs-payload-cms.vercel.app'
+  : process.env.__NEXT_PRIVATE_ORIGIN || 'http://localhost:3000'
 
 const nextConfig: NextConfig = {
   images: {
@@ -34,10 +32,6 @@ const nextConfig: NextConfig = {
       }),
       // Allow images from all domains for hosting images externally
       // TODO scope down domain after testing external image hosting
-      {
-        protocol: 'https',
-        hostname: '*', // Allow images from all domains
-      },
     ],
   },
   webpack: (webpackConfig) => {
