@@ -118,10 +118,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
 
       <div className="container UI__timeline">
         <div className="UI__timeline__filters">
-          <fieldset
-            aria-labelledby="filter-timeline-options"
-            className="flex flex-row gap-6 w-full "
-          >
+          <fieldset aria-labelledby="filter-timeline-options">
             <legend id="filter-timeline-options" className="sr-only  ">
               Sort and filter Timeline Jobs
             </legend>
@@ -138,8 +135,8 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
               }}
               className="custom-select"
             >
-              <option value="Select Year Range">Select Year Range</option>
-              <option value="all">Filter by (All Years)</option>
+              <option value="Select Year Range">Filter by Year Range</option>
+              <option value="all">Show All Years</option>
               <option value="early">Before 2015</option>
               <option value="mid">2015 - 2019</option>
               <option value="late">2020 to present</option>
