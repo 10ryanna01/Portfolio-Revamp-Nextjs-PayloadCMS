@@ -13,47 +13,36 @@ const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 const nextConfig: NextConfig = {
   images: {
-    qualities: [100],
     formats: ['image/avif', 'image/webp'],
     localPatterns: [
       {
         pathname: '/media/**',
       },
+      {
+        pathname: '/api/media/**',
+      },
     ],
+    qualities: [100],
     remotePatterns: [
+      ...[NEXT_PUBLIC_SERVER_URL /* 'https://example.com' */].map((item) => {
+        const url = new URL(item)
+
+        return {
+          hostname: url.hostname,
+          protocol: url.protocol.replace(':', '') as 'http' | 'https',
+        }
+      }),
       {
-        protocol: 'https',
         hostname: '**.vercel.app',
-        pathname: '/**',
-        port: '',
-        search: '',
-      },
-      {
         protocol: 'https',
-        hostname: 'ktobo25um6.ufs.sh',
-        pathname: '/f/**',
-        port: '',
-        search: '',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.ufs.sh',
         pathname: '/media/**',
-        port: '',
-        search: '',
+      },
+      {
+        hostname: '**.vercel.app',
+        protocol: 'https',
+        pathname: '/api/media/**',
       },
     ],
-    // remotePatterns: [
-    //   ...[NEXT_PUBLIC_SERVER_URL /* 'https://example.com' */].map((item) => {
-    //     const url = new URL(item)
-
-    //     return {
-    //       hostname: url.hostname,
-    //       protocol: url.protocol.replace(':', '') as 'http' | 'https',
-    //       pathname: '/media/**',
-    //     }
-    //   }),
-    // ],
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
@@ -64,21 +53,8 @@ const nextConfig: NextConfig = {
 
     return webpackConfig
   },
-  trailingSlash: true,
   reactStrictMode: true,
-  async redirects() {
-    return [
-      // Wildcard path matching
-      {
-        // source: '/:path/:slug',
-
-        source: '/:path',
-        destination: '/',
-        permanent: true,
-      },
-    ]
-  },
-
+  redirects,
   turbopack: {
     root: path.resolve(dirname),
   },
