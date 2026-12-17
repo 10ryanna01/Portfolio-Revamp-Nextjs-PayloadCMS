@@ -7,11 +7,6 @@ import Image from 'next/image'
 import { FaLinkedin, FaGithub, FaDownload } from 'react-icons/fa'
 
 export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props) => {
-  const headerImageSrc =
-    typeof props.headerImage === 'string' ? props.headerImage : props.headerImage?.url
-  const profilePictureUfs = '/media/XawvtLYYfRGiZaZPV4pJm3UrsingvCtB7j9D2kxdHe8GPW4y'
-  const profilePictureVercel = 'XawvtLYYfRGiZaZPV4pJm3UrsingvCtB7j9D2kxdHe8GPW4y'
-
   const profilePicture =
     'https://ktobo25um6.ufs.sh/f/XawvtLYYfRGiZaZPV4pJm3UrsingvCtB7j9D2kxdHe8GPW4y'
 
@@ -38,15 +33,7 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
           height={100}
         />
       )} */}
-      {headerImageSrc && (
-        <Image
-          className="UI__header__body__description__img"
-          src={headerImageSrc}
-          alt="Profile Picture Ryann Al-lahiq"
-          width={100}
-          height={100}
-        />
-      )}
+
       <div className="UI__header">
         <div className="UI__header__body">
           <div className="UI__header__body__title">
@@ -110,25 +97,11 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
 
             <Image
               className="UI__header__body__description__img"
-              src={profilePictureUfs}
-              alt="Profile Picture Ryann Al-lahiq"
-              width={100}
-              height={100}
-            />
-            {/* <Image
-              className="UI__header__body__description__img"
               src={profilePicture}
               alt="Profile Picture Ryann Al-lahiq"
               width={100}
               height={100}
-            />*/}
-            {/* <Image
-              className="UI__header__body__description__img"
-              src={profilePictureVercel}
-              alt="Profile Picture Ryann Al-lahiq"
-              width={100}
-              height={100}
-            /> */}
+            />
           </div>
         </div>
       </div>

@@ -43,6 +43,12 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'ktobo25um6.ufs.sh',
+
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
         hostname: 'portfolio-revamp-nextjs-payload-cms.vercel.app',
 
         pathname: '/api/media/**',
