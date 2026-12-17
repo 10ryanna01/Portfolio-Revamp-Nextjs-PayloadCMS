@@ -11,6 +11,7 @@ const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : process.env.__NEXT_PRIVATE_ORIGIN || 'http://localhost:3000'
 
+const urls = new URL('https://portfolio-revamp-nextjs-payload-cms.vercel.app/**')
 const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -24,6 +25,8 @@ const nextConfig: NextConfig = {
     ],
     qualities: [100],
     remotePatterns: [
+      urls,
+
       ...[NEXT_PUBLIC_SERVER_URL /* 'https://example.com' */].map((item) => {
         const url = new URL(item)
 
@@ -33,13 +36,15 @@ const nextConfig: NextConfig = {
         }
       }),
       {
-        hostname: '**.vercel.app',
         protocol: 'https',
+        hostname: '**.vercel.app',
+
         pathname: '/media/**',
       },
       {
-        hostname: 'portfolio-revamp-nextjs-payload-cms.vercel.app',
         protocol: 'https',
+        hostname: 'portfolio-revamp-nextjs-payload-cms.vercel.app',
+
         pathname: '/api/media/**',
       },
     ],
