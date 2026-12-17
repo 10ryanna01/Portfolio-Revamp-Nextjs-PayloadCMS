@@ -940,6 +940,7 @@ export interface Location {
  * via the `definition` "HeaderBlockComponent".
  */
 export interface HeaderBlockComponent {
+  headerImage?: (string | null) | Media;
   headerText?: string | null;
   links?:
     | {
@@ -1425,6 +1426,7 @@ export interface TimeLineBlockSelect<T extends boolean = true> {
  * via the `definition` "HeaderBlockComponent_select".
  */
 export interface HeaderBlockComponentSelect<T extends boolean = true> {
+  headerImage?: T;
   headerText?: T;
   links?:
     | T

@@ -16,6 +16,11 @@ export const HeaderBlockComponent: Block = {
 
   fields: [
     {
+      name: 'headerImage',
+      type: 'upload',
+      relationTo: 'media',
+    },
+    {
       name: 'headerText',
       type: 'text',
       label: 'Header Text',
