@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'portfolio-revamp-nextjs-payload-cms.vercel.app',
+        hostname: '**.portfolio-revamp-nextjs-payload-cms.vercel.app',
         pathname: '/media/**',
         port: '',
         search: '',
