@@ -4,7 +4,7 @@ import React from 'react'
 import type { HeaderBlockComponent as HeaderBlockComponentProps } from '@/payload-types'
 import { Link } from '@payloadcms/ui'
 import Image from 'next/image'
-import { FaLinkedin, FaGithub, FaDownload } from 'react-icons/fa'
+import { FaLinkedin, FaGithub, FaDownload, FaSpotify } from 'react-icons/fa'
 
 export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props) => {
   const profilePicture =
@@ -59,9 +59,7 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
           </div>
           <div className="UI__header__body__links">
             <ul className="UI__header__body__links__list">
-              <li className="UI__header__body__links__list__item">
-                <Link href="#">Bio</Link>
-              </li>
+              <li className="UI__header__body__links__list__item">Bio</li>
               <li className="UI__header__body__links__list__item">
                 Connect
                 <Link href="https://uk.linkedin.com/in/ryannwithtwons" target="_blank">
@@ -72,6 +70,14 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
                 <Link href="https://github.com/10ryanna01" target="_blank">
                   <span className="UI__header__body__links__list__item__icon">
                     <FaGithub />
+                  </span>
+                </Link>
+                <Link
+                  href="https://open.spotify.com/playlist/5XwD3GdQDrsoYiQC43SDXZ"
+                  target="_blank"
+                >
+                  <span className="UI__header__body__links__list__item__icon">
+                    <FaSpotify />
                   </span>
                 </Link>
               </li>

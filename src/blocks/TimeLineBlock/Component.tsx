@@ -117,48 +117,46 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
       {/* <div className="bg">experimental bg texture </div> */}
 
       <div className="container UI__timeline">
-        <div className="UI__timeline__filters">
-          <fieldset aria-labelledby="filter-timeline-options">
-            <legend id="filter-timeline-options" className="sr-only  ">
-              Sort and filter Timeline Jobs
-            </legend>
-            <label htmlFor="yearRange" className="sr-only">
-              Year Range:
-            </label>
+        <fieldset aria-labelledby="filter-timeline-options" className="UI__timeline__filters">
+          <legend id="filter-timeline-options" className="sr-only">
+            Sort and filter Timeline Jobs
+          </legend>
+          <label htmlFor="yearRange" className="sr-only">
+            Year Range:
+          </label>
 
-            <select
-              id="yearRange"
-              value={yearRange}
-              onChange={(e) => {
-                toggleYearRanges(e.target.value)
-                // toggleLocationRanges('')
-              }}
-              className="custom-select"
-            >
-              <option value="Select Year Range">Filter by Year Range</option>
-              <option value="all">Show All Years</option>
-              <option value="early">Before 2015</option>
-              <option value="mid">2015 - 2019</option>
-              <option value="late">2020 to present</option>
-            </select>
+          <select
+            id="yearRange"
+            value={yearRange}
+            onChange={(e) => {
+              toggleYearRanges(e.target.value)
+              // toggleLocationRanges('')
+            }}
+            className="custom-select"
+          >
+            <option value="Select Year Range">Filter by Year Range</option>
+            <option value="all">Show All Years</option>
+            <option value="early">Before 2015</option>
+            <option value="mid">2015 - 2019</option>
+            <option value="late">2020 to present</option>
+          </select>
 
-            <label htmlFor="locationRange" className="sr-only">
-              Location Range:
-            </label>
-            <select
-              id="locationRange"
-              value={locationRange}
-              onChange={(e) => toggleLocationRanges(e.target.value)}
-            >
-              <option defaultValue={'Select & Filter by locations'} value="">
-                Filter by locations
-              </option>
-              <option value="zone1to2">zone 1 to zone 2</option>
-              <option value="zone3to8">zone 3 to zone 8</option>
-              <option value="remoteinternational">remote / international</option>
-            </select>
-          </fieldset>
-        </div>
+          <label htmlFor="locationRange" className="sr-only">
+            Location Range:
+          </label>
+          <select
+            id="locationRange"
+            value={locationRange}
+            onChange={(e) => toggleLocationRanges(e.target.value)}
+          >
+            <option defaultValue={'Select & Filter by locations'} value="">
+              Filter by locations
+            </option>
+            <option value="zone1to2">zone 1 to zone 2</option>
+            <option value="zone3to8">zone 3 to zone 8</option>
+            <option value="remoteinternational">remote / international</option>
+          </select>
+        </fieldset>
 
         <h2 className="UI__timeline__heading text-xl font-bold mb-2">Scroll Timeline</h2>
 
