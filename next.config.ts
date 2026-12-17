@@ -13,18 +13,25 @@ const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 const nextConfig: NextConfig = {
   images: {
+    qualities: [100],
     formats: ['image/avif', 'image/webp'],
     localPatterns: [
       {
         pathname: '/media/**',
       },
     ],
-    qualities: [100],
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'portfolio-revamp-nextjs-payload-cms.vercel.app',
         pathname: '/media/**',
+        port: '',
+        search: '',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.vercel.app',
+        pathname: '/media/*',
         port: '',
         search: '',
       },
@@ -66,7 +73,7 @@ const nextConfig: NextConfig = {
   },
   trailingSlash: true,
   reactStrictMode: true,
-  redirects() {
+  async redirects() {
     return [
       // Wildcard path matching
       {

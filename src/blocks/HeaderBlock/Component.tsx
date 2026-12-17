@@ -7,7 +7,8 @@ import Image from 'next/image'
 import { FaLinkedin, FaGithub, FaDownload } from 'react-icons/fa'
 
 export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props) => {
-  const profilePictureVercel = '/media/profilepicture.jpg'
+  const profilePictureVercel =
+    'https://portfolio-revamp-nextjs-payload-cms.vercel.app/media/profilepicture.jpg'
   const profilePicture =
     'https://ktobo25um6.ufs.sh/f/XawvtLYYfRGiZaZPV4pJm3UrsingvCtB7j9D2kxdHe8GPW4y'
 
