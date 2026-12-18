@@ -84,7 +84,7 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
 
               <li className="UI__header__body__links__list__item">
                 <Link
-                  href="https://drive.google.com/file/d/1HLK7wWs4dCCQtbOQHRapSoq81149VDJv/view"
+                  href="https://ktobo25um6.ufs.sh/f/XawvtLYYfRGiG1dsZOBgM7GJZTvD65LkFyaNuP4EUd18qKpA"
                   target="_blank"
                 >
                   grab my resume
