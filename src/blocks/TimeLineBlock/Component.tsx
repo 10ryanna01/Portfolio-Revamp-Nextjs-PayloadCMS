@@ -99,6 +99,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
       return filteredJobs
     })
   }
+  console.log(jobState, 'timeline objects')
 
   // console.log(toggleOrder, 'order is toggled')
   // console.log(yearRange, 'yearRange is set')
