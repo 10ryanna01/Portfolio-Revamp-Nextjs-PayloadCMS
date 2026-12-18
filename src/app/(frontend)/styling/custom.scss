@@ -1,18 +1,7 @@
 // theme
-:root {
-  --bg-color: #ffd23f;
-  --text-primary-color: #27272a;
-  --secondary-color: #fffbea;
-  --accent-color: #df2935;
-  font-family: 'Roboto Mono', sans-serif;
-  font-weight: 300;
 
-  transition:
-    background-color 0.3s,
-    color 0.3s;
-}
-
-:root body.light-theme {
+:root,
+body.light-theme {
   --bg-color: #ffd23f;
   --text-primary-color: #27272a;
   --secondary-color: #fffbea;
@@ -35,19 +24,22 @@ body.dark-theme {
   transition:
     background-color 0.3s,
     color 0.3s;
-  font-family: 'JetBrains Mono', Monaco, Consolas, 'Ubuntu Mono', monospace;
 }
 
-/* System Theme */
-body.system-theme {
-  --bg-color: gold;
-  --text-primary-color: red;
-  --header-background: blue;
-  ---text-primary-color: fusha;
-  transition:
-    background-color 0.3s,
-    color 0.3s;
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-color: #ffd23f;
+    --text-primary-color: #27272a;
+    --secondary-color: #fffbea;
+    --accent-color: #df2935;
+    font-family: 'Roboto Mono', sans-serif;
+    font-weight: 300;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
 }
+
 // ===================
 // Start Utilities
 // ===================
@@ -281,7 +273,7 @@ body.system-theme {
       font-weight: bold;
       position: relative;
       top: 0;
-      @media (min-width: 1200px) {
+      @media (min-width: 1300px) {
         top: 17px;
       }
     }
