@@ -49,7 +49,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'portfolio-revamp-nextjs-payload-cms.vercel.app',
+        hostname: 'nextjs-frontend-dev-timeline.vercel.app',
 
         pathname: '/api/media/**',
       },
