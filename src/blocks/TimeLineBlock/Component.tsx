@@ -105,7 +105,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
 
   const handleLinkClick = (event: React.MouseEvent<HTMLDivElement>) => {
     const link =
-      event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a') : null
+      event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('[href]') : null
     if (!link) return
 
     event.preventDefault()
