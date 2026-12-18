@@ -1,6 +1,6 @@
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SERVER_URL ||
-  process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+  // process.env.NEXT_PUBLIC_SERVER_URL ||
+  // process.env.VERCEL_PROJECT_PRODUCTION_URL ||
   'https://portfolio-revamp-nextjs-payload-cms.vercel.app/'
 
 /** @type {import('next-sitemap').IConfig} */
