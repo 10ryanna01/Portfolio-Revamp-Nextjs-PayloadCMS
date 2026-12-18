@@ -1,6 +1,6 @@
 // theme
-
 :root,
+root.light,
 body.light-theme {
   --bg-color: #ffd23f;
   --text-primary-color: #27272a;
@@ -27,7 +27,8 @@ body.dark-theme {
 }
 
 @media (prefers-color-scheme: light) {
-  :root {
+  :root,
+  body.light-theme {
     --bg-color: #ffd23f;
     --text-primary-color: #27272a;
     --secondary-color: #fffbea;
