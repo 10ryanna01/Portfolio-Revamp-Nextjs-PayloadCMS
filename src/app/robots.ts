@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next'
-
-const siteUrl = process.env.ROBOTS_SITE_URL ?? ''
+import { siteUrl } from '../../next-sitemap.config.cjs'
 
 export default function robots(): MetadataRoute.Robots {
   return {
