@@ -290,7 +290,7 @@ body.dark-theme {
     grid-gap: 0px;
     grid-template-rows: 20px auto 40px 40px 40px auto;
     max-width: 680px;
-    min-width: 340px;
+    min-width: 330px;
     margin: 1rem;
     color: var(--text-primary-color);
     background: var(--secondary-color);
@@ -512,6 +512,10 @@ body.dark-theme {
       border-right-color: var(--accent-color);
       border-bottom: 0.5px dashed;
       border-bottom-color: var(--accent-color);
+    }
+    &__footnote {
+      border-right: 0;
+      border-bottom: 0;
     }
     &__location {
       display: flex;
