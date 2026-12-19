@@ -148,7 +148,7 @@ body.dark-theme {
       &__text {
         display: flex;
         flex-flow: column;
-        top: -5px;
+        top: -4px;
         position: relative;
         @media (max-width: 768px) {
           gap: 5rem;
@@ -170,6 +170,7 @@ body.dark-theme {
       grid-area: links;
       display: content;
       border: 1px solid var(--text-primary-color);
+      border-top: 0;
       @media (max-width: 768px) {
         border-left: 0;
         border-right: 0;
