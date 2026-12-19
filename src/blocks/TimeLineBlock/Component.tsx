@@ -137,9 +137,9 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
           >
             <option value="Select Year Range">Filter by Year Range</option>
             <option value="all">Show All Years</option>
-            <option value="early">Before 2015</option>
-            <option value="mid">2015 - 2019</option>
             <option value="late">2020 to present</option>
+            <option value="mid">2015 - 2019</option>
+            <option value="early">Before 2015</option>
           </select>
 
           <label htmlFor="locationRange" className="sr-only">
@@ -153,9 +153,9 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
             <option defaultValue={'Select & Filter by locations'} value="">
               Filter by locations
             </option>
-            <option value="zone1to2">zone 1 to zone 2</option>
-            <option value="zone3to8">zone 3 to zone 8</option>
-            <option value="remoteinternational">remote / international</option>
+            <option value="zone1to2">London zones 1 & 2</option>
+            <option value="zone3to8">London zones 3 to 8</option>
+            <option value="remoteinternational">Remote / International</option>
           </select>
         </fieldset>
 
