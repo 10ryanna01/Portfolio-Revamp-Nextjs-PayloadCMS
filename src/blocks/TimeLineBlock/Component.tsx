@@ -212,13 +212,13 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                 <div className="UI__job-card__type">
                   <form aria-labelledby="form-title">
                     <fieldset className="UI__form__fieldset">
-                      <legend id="form-title" className="sr-only">
+                      <legend id={`form-title-${job.id}`} className="sr-only">
                         Select content view
                       </legend>
                       <div className="UI__form__checkbox">
                         <input
                           type="radio"
-                          name="content-view"
+                          name={`content-view-${job.id}`}
                           id={'summary' + job.id}
                           value={'summary' + job.id}
                           defaultChecked={'summary' + job.id === 'summary' + job.id}
@@ -235,7 +235,8 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
                       <div className="UI__form__checkbox">
                         <input
                           type="radio"
-                          name="content-view"
+                          name={`content-view-${job.id}`}
+
                           id={'details' + job.id}
                           value={'details' + job.id}
                           onChange={(e) =>

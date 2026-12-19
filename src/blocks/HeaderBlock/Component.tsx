@@ -62,22 +62,31 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
               <li className="UI__header__body__links__list__item">Bio</li>
               <li className="UI__header__body__links__list__item">
                 Connect
-                <Link href="https://uk.linkedin.com/in/ryannwithtwons" target="_blank">
+                <Link
+                  href="https://uk.linkedin.com/in/ryannwithtwons"
+                  target="_blank"
+                  aria-label="LinkedIn profile"
+                >
                   <span className="UI__header__body__links__list__item__icon">
                     <FaLinkedin />
                   </span>
                 </Link>
-                <Link href="https://github.com/10ryanna01" target="_blank">
+                <Link
+                  href="https://github.com/10ryanna01"
+                  target="_blank"
+                  aria-label="GitHub profile"
+                >
                   <span className="UI__header__body__links__list__item__icon">
-                    <FaGithub />
+                    <FaGithub aria-label="GitHub icon" />
                   </span>
                 </Link>
                 <Link
                   href="https://open.spotify.com/playlist/5XwD3GdQDrsoYiQC43SDXZ"
                   target="_blank"
+                  aria-label="Spotify coding playlist profile"
                 >
                   <span className="UI__header__body__links__list__item__icon">
-                    <FaSpotify />
+                    <FaSpotify aria-label="Spotify icon" />
                   </span>
                 </Link>
               </li>
@@ -89,7 +98,7 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
                 >
                   grab my resume
                   <span className="UI__header__body__links__list__item__icon">
-                    <FaDownload />
+                    <FaDownload aria-label="Download Resume icon" />
                   </span>
                 </Link>
               </li>
