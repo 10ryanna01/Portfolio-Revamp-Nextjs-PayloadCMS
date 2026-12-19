@@ -11,6 +11,7 @@ import React, {
 
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { Link } from '@payloadcms/ui'
+import { ScrollToTop } from '../ScrollToTop/component'
 
 export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
   const addJobToTimeline = props.addJobToTimeline || []
@@ -305,6 +306,7 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
             </div>
             /*    //end card */
           ))}
+        <ScrollToTop />
       </div>
     </div>
   )

@@ -24,16 +24,6 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
     <div className="UI" data-theme="light">
       {/* {props.headerText && <h1>{props.headerText}</h1>} */}
 
-      {/* {props.upload && (
-        <Image
-          className="UI__header__body__description__img"
-          src={props.upload}
-          alt={props.alt || 'Profile Picture Ryann Al-lahiq'}
-          width={100}
-          height={100}
-        />
-      )} */}
-
       <div className="UI__header">
         <div className="UI__header__body">
           <div className="UI__header__body__title">
