@@ -91,7 +91,7 @@ body.dark-theme {
     background: var(--text-primary-color);
     color: var(--secondary-color);
     border: none;
-    border-radius: 4px;
+
     cursor: pointer;
     transition:
       background 0.3s,
@@ -273,6 +273,7 @@ body.dark-theme {
   display: flex;
   flex-flow: column;
   width: 100%;
+  min-width: 320px;
   margin: 0 auto;
   background: var(--secondary-color);
   color: var(--text-primary-color);
