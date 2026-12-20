@@ -55,7 +55,7 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
                 <Link
                   href="https://uk.linkedin.com/in/ryannwithtwons"
                   target="_blank"
-                  aria-label="LinkedIn profile"
+                  aria-label="connect with me on my LinkedIn profile"
                 >
                   <span className="UI__header__body__links__list__item__icon">
                     <FaLinkedin />
@@ -64,7 +64,7 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
                 <Link
                   href="https://github.com/10ryanna01"
                   target="_blank"
-                  aria-label="GitHub profile"
+                  aria-label="checkout my GitHub profile"
                 >
                   <span className="UI__header__body__links__list__item__icon">
                     <FaGithub aria-label="GitHub icon" />
@@ -73,7 +73,7 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
                 <Link
                   href="https://open.spotify.com/playlist/5XwD3GdQDrsoYiQC43SDXZ"
                   target="_blank"
-                  aria-label="Spotify coding playlist profile"
+                  aria-label="listen to my Spotify coding playlist"
                 >
                   <span className="UI__header__body__links__list__item__icon">
                     <FaSpotify aria-label="Spotify icon" />
@@ -83,7 +83,8 @@ export const HeaderBlockComponent: React.FC<HeaderBlockComponentProps> = (props)
 
               <li className="UI__header__body__links__list__item">
                 <Link
-                  href="https://ktobo25um6.ufs.sh/f/XawvtLYYfRGiG1dsZOBgM7GJZTvD65LkFyaNuP4EUd18qKpA"
+                  aria-label="download my resume"
+                  href="https://ktobo25um6.ufs.sh/f/XawvtLYYfRGibjY3vilXwGWk12IaUMdCu9457H8rVZP36gAT"
                   target="_blank"
                 >
                   grab my resume
