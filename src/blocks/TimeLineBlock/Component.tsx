@@ -154,9 +154,9 @@ export const TimeLineBlock: React.FC<TimeLineBlockProps> = (props) => {
             <option defaultValue={'Select & Filter by locations'} value="">
               Filter by locations
             </option>
+            <option value="remoteinternational">Remote / International</option>
             <option value="zone1to2">London zones 1 & 2</option>
             <option value="zone3to8">London zones 3 to 8</option>
-            <option value="remoteinternational">Remote / International</option>
           </select>
         </fieldset>
 
