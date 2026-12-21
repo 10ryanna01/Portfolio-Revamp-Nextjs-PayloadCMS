@@ -1,7 +1,8 @@
 # A Portfolio Timeline Built in Payload CMS & NextJs 🎉
 
 <img src="https://github.com/10ryanna01/Portfolio-Revamp-Nextjs-PayloadCMS/blob/master/readme-screenshot-site.jpg?raw=true" alt="Lighthouse score"  width="50%" />
-## Deployed on Vercel [Try It Out @ Live Link](https://nextjs-frontend-dev-timeline.vercel.app/) ✨
+
+## Deployed on Vercel [Try It Out @ Live Link](https://nextjs-frontend-dev-timeline.vercel.app) ✨
 
 ## Lighthouse score
 
